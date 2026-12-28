@@ -1,7 +1,372 @@
 {
-  "4.3": [["ae", "ac"]],
-  "4.32": [["ae", "ac"]],
-  "5.7": [["ae", "ac"]],
-  "7.12": [["milli", "mihi"]],
-  "7.17": [["Drstinguendum", "Distinguendum"]]
+  "1.1": [
+    [
+      "nam eum",
+      "nam cum"
+    ]
+  ],
+  "1.3": [
+    [
+      "ineptus",
+      "ineptiis"
+    ],
+    [
+      "accipienda",
+      "accipiendi"
+    ]
+  ],
+  "1.10": [
+    [
+      "levissime",
+      "levissimo"
+    ]
+  ],
+  "2.1": [
+    [
+      "eum",
+      "cum"
+    ]
+  ],
+  "2.3": [
+    [
+      "Tune",
+      "Tunc"
+    ]
+  ],
+  "2.5": [
+    [
+      "eum",
+      "cum"
+    ]
+  ],
+  "2.6": [
+    [
+      "eligite",
+      "eligito"
+    ]
+  ],
+  "2.7": [
+    [
+      "dure",
+      "duro"
+    ],
+    [
+      "benefidum",
+      "beneficium"
+    ]
+  ],
+  "2.10": [
+    [
+      "iudicaturus",
+      "indicaturus"
+    ]
+  ],
+  "2.11": [
+    [
+      "pareamus",
+      "parcamus"
+    ]
+  ],
+  "2.17": [
+    [
+      "eum",
+      "cum"
+    ]
+  ],
+  "2.18": [
+    [
+      "debeat, eum",
+      "debeat, cum"
+    ]
+  ],
+  "2.20": [
+    [
+      "vellet, eum",
+      "vellet, cum"
+    ]
+  ],
+  "2.27": [
+    [
+      "infinite",
+      "infinito"
+    ]
+  ],
+  "2.31": [
+    [
+      "Nam eum",
+      "Nam cum"
+    ]
+  ],
+  "2.32": [
+    [
+      "remittendo",
+      "remittendi"
+    ]
+  ],
+  "3.6": [
+    [
+      "eum",
+      "cum"
+    ]
+  ],
+  "3.10": [
+    [
+      "pronuntiantur",
+      "pronuntiabitur"
+    ]
+  ],
+  "3.13": [
+    [
+      "aditum",
+      "adituri"
+    ]
+  ],
+  "3.15": [
+    [
+      "commentaque",
+      "conventaque"
+    ]
+  ],
+  "3.19": [
+    [
+      "ostendere",
+      "ostendero"
+    ]
+  ],
+  "3.23": [
+    [
+      "professes",
+      "professos"
+    ],
+    [
+      "mures",
+      "muros"
+    ],
+    [
+      "eum",
+      "cum"
+    ]
+  ],
+  "3.24": [
+    [
+      "inclutus",
+      "inclusus"
+    ]
+  ],
+  "3.27": [
+    [
+      "redderet",
+      "recideret"
+    ]
+  ],
+  "3.28": [
+    [
+      "perdueitur",
+      "perducitur"
+    ],
+    [
+      "infuleiunt",
+      "infulciunt"
+    ]
+  ],
+  "3.30": [
+    [
+      "eum",
+      "cum"
+    ],
+    [
+      "Die",
+      "Dic"
+    ]
+  ],
+  "3.31": [
+    [
+      "sentiente",
+      "sentienti"
+    ]
+  ],
+  "3.33": [
+    [
+      "duces eum",
+      "duces cum"
+    ]
+  ],
+  "3.35": [
+    [
+      "eum",
+      "cum"
+    ]
+  ],
+  "3.36": [
+    [
+      "eum",
+      "cum"
+    ]
+  ],
+  "3.37": [
+    [
+      "eum",
+      "cum"
+    ],
+    [
+      "remissuruin",
+      "remissurum"
+    ]
+  ],
+  "4.3": [
+    [
+      "ae",
+      "ac"
+    ]
+  ],
+  "4.5": [
+    [
+      "mercatorum",
+      "medicatorum"
+    ]
+  ],
+  "4.10": [
+    [
+      "eum",
+      "cum"
+    ]
+  ],
+  "4.12": [
+    [
+      "; eum",
+      "; cum"
+    ],
+    [
+      "insolubile, eum",
+      "insolubile, cum"
+    ],
+    [
+      "translation",
+      "translatione"
+    ]
+  ],
+  "4.13": [
+    [
+      "obiectare",
+      "oblectare"
+    ]
+  ],
+  "4.14": [
+    [
+      "eum",
+      "cum"
+    ]
+  ],
+  "4.21": [
+    [
+      "elusus",
+      "clusus"
+    ]
+  ],
+  "4.27": [
+    [
+      "repudiate",
+      "repudiato"
+    ],
+    [
+      "aeria",
+      "acria"
+    ]
+  ],
+  "4.31": [
+    [
+      "eum",
+      "cum"
+    ]
+  ],
+  "4.32": [
+    [
+      "ae",
+      "ac"
+    ]
+  ],
+  "4.35": [
+    [
+      "eum",
+      "cum"
+    ]
+  ],
+  "5.5": [
+    [
+      "eum",
+      "cum"
+    ]
+  ],
+  "5.7": [
+    [
+      "ae",
+      "ac"
+    ]
+  ],
+  "5.10": [
+    [
+      "eum",
+      "cum"
+    ]
+  ],
+  "5.20": [
+    [
+      "eum",
+      "cum"
+    ]
+  ],
+  "5.23": [
+    [
+      "aha",
+      "alia"
+    ]
+  ],
+  "5.24": [
+    [
+      "\" Merito/'",
+      "\" Merito,\""
+    ]
+  ],
+  "6.2": [
+    [
+      "eum",
+      "cum"
+    ]
+  ],
+  "6.15": [
+    [
+      "eum",
+      "cum"
+    ]
+  ],
+  "6.23": [
+    [
+      "eum",
+      "cum"
+    ]
+  ],
+  "7.12": [
+    [
+      "milli",
+      "mihi"
+    ]
+  ],
+  "7.17": [
+    [
+      "Drstinguendum",
+      "Distinguendum"
+    ]
+  ],
+  "7.29": [
+    [
+      "beneficti",
+      "beneficii"
+    ]
+  ],
+  "7.31": [
+    [
+      "eum",
+      "cum"
+    ]
+  ]
 }

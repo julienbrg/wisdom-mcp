@@ -3,13 +3,8 @@ import { test } from 'node:test';
 import { verseUnits } from '../dist/corpus/originals/gita.js';
 import { gitaRange, gitaVerses } from '../dist/corpus/originals/gita-verses.js';
 import { meditationsChapters } from '../dist/corpus/originals/meditations.js';
-import {
-  correct,
-  group,
-  parseCards,
-  parseStephanus,
-  parseTei,
-} from '../dist/corpus/originals/perseus.js';
+import { group, parseCards, parseStephanus, parseTei } from '../dist/corpus/originals/perseus.js';
+import { correct } from '../dist/corpus/originals/corrections.js';
 import { cleanVerse } from '../dist/corpus/originals/sefaria.js';
 import { paragraphsOf, versesOf } from '../dist/corpus/originals/suttacentral.js';
 

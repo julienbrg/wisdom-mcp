@@ -1,5 +1,5 @@
-import { readFileSync } from 'node:fs';
 import { cached } from '../cache.js';
+import { correct, loadCorrections } from './corrections.js';
 import { decodeEntities, squash, type SourceText } from './source.js';
 
 const RAW = {
@@ -117,7 +117,7 @@ const CARDS: Record<string, string> = {
  * printed reading only, the editor's deletions and additions in [ ] and ⟨ ⟩, and lacunae as
  * "* * *". Digits, carets and asterisks after a word are footnote marks the scan left.
  */
-export function latinText(xml: string): string {
+function latinText(xml: string): string {
   return decodeEntities(
     xml
       .replace(/<(?:note|head|bibl|label|sic|reg)\b[^>]*\/>/g, '')
@@ -138,22 +138,6 @@ export function latinText(xml: string): string {
     .map(squash)
     .filter(Boolean)
     .join('\n');
-}
-
-type Corrections = Record<string, [wrong: string, right: string][]>;
-
-const loadCorrections = (workId: string) =>
-  JSON.parse(
-    readFileSync(new URL(`../../../data/corrections/${workId}.json`, import.meta.url), 'utf-8'),
-  ) as Corrections;
-
-/** A unit with its misreadings corrected, each of which must be found once, as whole words. */
-export function correct(unit: string, body: string, corrections: Corrections): string {
-  return (corrections[unit] ?? []).reduce((text, [wrong, right]) => {
-    const parts = text.split(new RegExp(`(?<!\\w)${wrong.replace(/[.?]/g, '\\$&')}(?!\\w)`));
-    if (parts.length !== 2) throw new Error(`${unit}: "${wrong}" found ${parts.length - 1} times`);
-    return parts.join(right);
-  }, body);
 }
 
 /** Each card of a poem as its book and lines ("1.62-79"). */

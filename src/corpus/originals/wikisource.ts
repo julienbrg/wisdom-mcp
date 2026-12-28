@@ -1,9 +1,14 @@
 import { cached } from '../cache.js';
+import { correct, loadCorrections } from './corrections.js';
 import { decodeEntities, type SourceText } from './source.js';
 
-const API =
-  'https://zh.wikisource.org/w/api.php?action=parse&format=json&formatversion=2&prop=wikitext&page=';
+type Language = 'zh' | 'la';
+
+const SITE = (language: Language) => `https://${language}.wikisource.org`;
+const API = '/w/api.php?action=parse&format=json&formatversion=2&prop=wikitext&page=';
 const LICENSE = 'Public domain (Chinese Wikisource)';
+// Latin Wikisource names no other licence than its site's.
+const LATIN_LICENSE = 'CC BY-SA 4.0 (Latin Wikisource)';
 
 const TAO_TE_CHING = '道德經 (王弼本)';
 const ANALECTS = [
@@ -290,14 +295,43 @@ export function wingSections(wikitext: string, appendix: 'V' | 'VI' | 'VII'): Ma
   );
 }
 
-export async function wikitext(cacheDir: string, title: string): Promise<string> {
-  const file = `wikisource-${title.replace(/[/ ]/g, '_')}.json`;
+// Seneca's dialogues, by chapter: a level-2 heading each ("XII."), counted, with its sections
+// marked {{pn|XII.3|3}}, {{Ancora+|[3]}} or "3.", which open a line here as "(3)". Words the editor
+// supplies are in < >. Other authors' quotations, printed in the lacuna of On Anger 1.2, are left
+// out.
+export function latinChapters(wikitext: string, book?: number): Map<string, Section> {
+  const parts = wikitext.split(/^==\s*([IVXL]+\.)\s*==\s*$/m);
+  const units = new Map<string, Section>();
+  for (let i = 1; i < parts.length; i += 2) {
+    const chapter = (i + 1) / 2;
+    const marked = parts[i + 1]
+      .replace(/^Martin\. Bracarensis[\s\S]*?(?=\{\{pn\|)/m, '')
+      .replace(/<(?!\/?ref\b)([^<>/]+)>/g, '⟨$1⟩')
+      .replace(/\{\{(?:pn\|[^|{}]*\||Ancora\+\|\[)(\d+)\]?\}\}\s*/g, '\n($1) ')
+      .replace(/(^|\s)(\d+)\.\s+/g, '$1\n($2) ');
+    units.set(book ? `${book}.${chapter}` : `${chapter}`, {
+      anchor: parts[i],
+      body: cleanWikitext(marked),
+    });
+  }
+  return units;
+}
+
+export async function wikitext(
+  cacheDir: string,
+  title: string,
+  language: Language = 'zh',
+): Promise<string> {
+  const prefix = language === 'zh' ? 'wikisource' : `wikisource-${language}`;
+  const file = `${prefix}-${title.replace(/[/ ]/g, '_')}.json`;
   const res = JSON.parse(
-    (await cached(cacheDir, file, API + encodeURIComponent(title))).toString(),
+    (await cached(cacheDir, file, SITE(language) + API + encodeURIComponent(title))).toString(),
   );
   if (!res.parse) throw new Error(`Wikisource ${title}: ${JSON.stringify(res.error ?? res)}`);
   return res.parse.wikitext;
 }
+
+const LATIN = new Set(['on-anger', 'on-the-shortness-of-life']);
 
 export async function loadWikisource(workId: string, cacheDir: string): Promise<SourceText> {
   const pages: Record<string, { title: string; sections: (w: string) => Map<string, Section> }[]> =
@@ -325,14 +359,26 @@ export async function loadWikisource(workId: string, cacheDir: string): Promise<
       'doctrine-of-the-mean': [
         { title: DOCTRINE_OF_THE_MEAN, sections: (w) => zhangjuChapters(w, 1) },
       ],
+      'on-anger': ['I', 'II', 'III'].map((book, i) => ({
+        title: `De ira/Liber ${book}`,
+        sections: (w) => latinChapters(w, i + 1),
+      })),
+      'on-the-shortness-of-life': [
+        { title: 'De brevitate vitae', sections: (w) => latinChapters(w) },
+      ],
     };
 
+  const language = LATIN.has(workId) ? 'la' : 'zh';
+  const corrections = workId === 'on-the-shortness-of-life' ? loadCorrections(workId) : {};
   const units = new Map();
   for (const { title, sections } of pages[workId]) {
-    const base = `https://zh.wikisource.org/wiki/${encodeURI(title.replace(/ /g, '_'))}`;
-    for (const [unit, { anchor, body }] of sections(await wikitext(cacheDir, title))) {
-      units.set(unit, { body, url: anchor ? `${base}#${encodeURIComponent(anchor)}` : base });
+    const base = `${SITE(language)}/wiki/${encodeURI(title.replace(/ /g, '_'))}`;
+    for (const [unit, { anchor, body }] of sections(await wikitext(cacheDir, title, language))) {
+      units.set(unit, {
+        body: correct(unit, body, corrections),
+        url: anchor ? `${base}#${encodeURIComponent(anchor)}` : base,
+      });
     }
   }
-  return { license: LICENSE, units };
+  return { license: language === 'la' ? LATIN_LICENSE : LICENSE, units };
 }

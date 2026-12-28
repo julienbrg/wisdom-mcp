@@ -19,8 +19,8 @@ export class SearchPassagesTool implements McpTool {
         title: 'Search the wisdom corpus',
         description:
           'Keyword and semantic search over philosophical and spiritual texts. Search in ' +
-          'English whatever language the person writes in. The texts are old translations: ' +
-          'use older words ("slander", "backbiting") as well as modern ones, put phrases in ' +
+          'English whatever language the person writes in. Most texts are translations or ' +
+          'English works from before 1931: use older words ("slander", "backbiting") as well as modern ones, put phrases in ' +
           'double quotes, and run several searches for broad topics. Returns up to 20 hits ' +
           'with truncated snippets: always fetch the full text with read_passages before quoting.',
         inputSchema: z.object({ query: z.string().min(2).max(500) }),

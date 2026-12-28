@@ -979,4 +979,13 @@ export const PILOT_WORKS: Work[] = [
     year: 1927,
     source: 'https://archive.org/details/lightofsoulitssc00pata',
   },
+  {
+    ...ENGLISH_WORK,
+    id: 'treatise-on-cosmic-fire',
+    author: 'Alice A. Bailey',
+    title: 'A Treatise on Cosmic Fire',
+    tradition: 'hermetic-esoteric',
+    year: 1925,
+    source: 'https://archive.org/details/treatiseoncosmic0001alic',
+  },
 ];

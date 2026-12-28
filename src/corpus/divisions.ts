@@ -31,6 +31,25 @@ const numbered = (division: string, paragraph: number) =>
 const unpaged = (raw: string) => raw.replace(/\s*\[\d+\]\s*$/, '').replace(/\s*\[\d+\]/g, '');
 const SIGNED = /^(?:Alice A\. Bailey\.?|New York 1922\.|September|, 1922\.?)$/i;
 
+/** A scan's text without its stray symbols and the marks of its notes. */
+const scanned = (raw: string) =>
+  raw
+    .replace(/[‘“]{2,}/g, '“')
+    .replace(/[’”]{2,}/g, '”')
+    .replace(/¢(?=\.)/g, 'c')
+    .replace(/[®©™°§«»<>{}|\\~^¢¥=#%@*_]+(?:\d{0,3}[®©™°*>]+)*/g, '')
+    .replace(/(?<=\p{Ll}[.,;:?!’”]{1,3})\d{1,3}(?=\s|$)/gu, '')
+    .replace(/\b8S?(?=\. ?D\.)/g, 'S')
+    .replace(/(?<=\bD[.,]+ (?:[IVX]+, [\d, ]+; )?)(?:IT|TI)(?=[,.])/g, 'II')
+    .replace(/\b(?:ITI|TIT|IIT|TII)\b/g, 'III')
+    .replace(/(?<=\S)[^\S\n]+(?=[;?!,:](?:\s|$))/g, '')
+    .replace(/ *(?:\. ?){2,}\. */g, ' ... ')
+    .replace(/^(?:['’"\-—,:;)]+|\.(?!\.))\s+|^['’"-](?=\p{Ll})/u, '')
+    .replace(/(?<=\p{L}-)[ .:—-]+$|(?<!\.\.)\s+['’".:,—-]\s*$/u, '')
+    .replace(/(?<=\p{Ll}[,;]?) ['’.—-](?=\s+\p{Ll})/gu, '')
+    .replace(/(?<=\p{Ll}) ?\. ?\.(?= \p{Lu})/gu, '.')
+    .replace(/(?<=(?:^|\s)[“‘])\s+(?=\p{L})/gu, '');
+
 const RULE = /^(?:[*\s]+|[-‐]+|\\|\[Illustration.*\])$/;
 
 // Project Gutenberg's Emerson: a title, mottoes, then the title again over the essay. Mottoes
@@ -722,5 +741,17 @@ export const ENGLISH: Record<string, () => Divisions> = {
     read: () => 'text',
     clean: unpaged,
     corrected: true,
+  }),
+
+  // A scan of the first edition, whose footnotes, page heads and charts are listed by block.
+  'treatise-on-cosmic-fire': () => ({
+    start: /./,
+    cut: true,
+    left: true,
+    read: () => 'text',
+    clean: scanned,
+    hyphenated: true,
+    corrected: true,
+    join: (d, p) => (/\d$/.test(d) && /^[A-Z][a-z]/.test(d) ? dotted(d, p) : numbered(d, p)),
   }),
 };

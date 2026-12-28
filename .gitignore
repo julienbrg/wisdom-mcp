@@ -5,6 +5,7 @@ data/*
 !data/pinyin/
 !data/alignments/
 !data/corrections/
+!data/apparatus/
 !data/divisions/
 .env
 docs/notes/

@@ -7,6 +7,10 @@ import type { Original } from './index.js';
 const VOLUME_TWO: Record<string, (unit: string) => string | undefined> = {
   'principles-of-psychology': (unit) =>
     parseInt(unit, 10) > 16 ? 'https://www.gutenberg.org/ebooks/57634' : undefined,
+  'treatise-on-cosmic-fire': (unit) =>
+    /^(?:2D\.(?:II|III|IV)|2[EF]|3)/.test(unit)
+      ? 'https://archive.org/details/treatiseoncosmic0002alic'
+      : undefined,
 };
 
 /** What follows opening words in italics, which a file sets as a block of their own. */

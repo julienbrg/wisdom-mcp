@@ -77,6 +77,16 @@ const PROPHET: [RegExp, string][] = [
 const NOTE_END = (text: string, raw: string) =>
   !/^ /.test(raw) || /^(?:SECTION|CHAP\.|PART|CONSID|THE END)/.test(text);
 
+const PAGE_HEAD =
+  /^(?:\w{2,3} )?(?:PROCESS AND REALITY|SPECULATIVE PHILOSOPHY|THE CATEGORE?I?C?AL SCHEME|SOME DERIVATIVE NOTIONS|FACT AND FORM|THE EXTENSIVE CONTINUUM|THE ORDER OF NATURE|ORGANISMS AND ENVIRONMENT|LOCKE ?AND ?HUME|FROM DESCARTES TO KANT|THE SUBJECTIVIST PRINCIPLE|SYMBOLIC REFERENCE|THE PROPOSITIONS|PROCESS|THE THEORY OF FEELINGS|THE PRIMARY FEELINGS|THE TRANSMISSION OF FEELINGS|PROPOSITIONS AND FEELINGS|(?:THE )?HIGHER PHASES OF EXPERIENCE|COORDINATE DIVISION|E ?XTENSIVE CONNECTION|DIAGRAMS I+|FLAT LOCI|STRAINS|MEASUREMENT|THE IDEAL OPPOSITES|GOD AND THE WORLD),?(?: \d+)?$/;
+
+/** A note's number after a word or closing punctuation, but not one the text itself prints. */
+const NOTE_MARK =
+  /(?<!(?:Definition|Assumption|Section|Def\.|Ass\.|Def|Ass|July|paragraph|and|I,)\s?)(?<=\p{Ll}{2}|[a-z][.,;)][.,]?|[\]”’],?|’s)(?: ?\d(?: ?\d)?(?: \*)?| \*)(?=[\s.,;)])/gu;
+
+/** Without the spaces a scan leaves inside brackets and before a closing quotation mark. */
+const unspaced = (text: string) => text.replace(/(?<=\() (?=\p{L})|(?<=[\p{L}.]) (?=\))/gu, '');
+
 const chapterNumeral = (text: string, heading: RegExp) => {
   const m = text.match(heading);
   return m ? numeral(m[1]) : null;
@@ -229,6 +239,59 @@ export const ENGLISH: Record<string, () => Divisions> = {
           .replace(/(?<=\b(?:by|the))\.(?= \p{Ll})|(?<=\bpsycho-) /gu, ''),
       hyphenated: true,
       join: (d, p) => (/^\d/.test(d) ? dotted(d, p) : `${d} ${p}`),
+    };
+  },
+
+  'process-and-reality-1929': () => {
+    let [part, chapter, section] = [1, 1, 0];
+    let noting = false;
+    return {
+      start: /^SPECULATIVE PHILOSOPHY SECTION I$/,
+      end: /^Lir u\./,
+      whole: true,
+      read(text) {
+        if (/^\S{1,4}$/.test(text) || PAGE_HEAD.test(text)) {
+          noting = false;
+          return 'apparatus';
+        }
+        if (/^(?:PART |DISCUSSIONS AND APPLICATIONS$)/.test(text)) {
+          [part, chapter] = [part + 1, 0];
+          return { open: null };
+        }
+        if (/^CHAPTER /.test(text)) [chapter, section] = [chapter + 1, 0];
+        const heading = text.match(/(?:^| )SECTION ([IVXY]+)(?: The Categories)?$/);
+        if (heading && chapter) {
+          noting = false;
+          return { open: `${part}.${chapter}.${++section}` };
+        }
+        if (/^CHAPTER /.test(text)) {
+          return { open: text.endsWith('GOD AND THE WORLD') ? `5.2.${++section}` : null };
+        }
+        // The scan lost this heading; the table of contents gives "the Ultimate" to section II and
+        // "Rationalism and Dogmatism" to section III.
+        if (/^In its turn every philosophy will suffer/.test(text)) {
+          return { open: `1.1.${++section}`, text: true };
+        }
+        noting ||= /^(?:(?:\d ?\d?|[‘’*'•]) (?=[A-Z‘“])|(?:\S{1,2} ){0,2}\/?Cf\b)/.test(text);
+        // A note without its number.
+        noting ||= /^Since this sentence was written/.test(text);
+        return noting || !/\p{L}{3}/u.test(text) ? 'apparatus' : 'text';
+      },
+      clean: (raw) =>
+        unspaced(raw)
+          .replace(/ {2,}/g, ' ')
+          .replace(/\n\s*\d ?\d? ?Cf\. [\s\S]*$/, '')
+          .replace(/^\W*_ |[ .]_(?=\.?\s*$)| [_■<>] ?(?=\s)|[\^\\■]/g, '')
+          .replace(/(?<=\w|'\w+[.,])\*/g, '’')
+          .replace(/(?<=\p{L})\/(?=[\s’])’?/gu, ',’')
+          .replace(/ +([;:,.])/g, '$1')
+          .replace(/(?<=\p{L})\.\.(?=\s+\p{Lu}|\s*$)/gu, '.')
+          .replace(/\((?:3|\})(?=[ .,)])/g, 'β')
+          .replace(/wT(?=[a-z])/g, 'w')
+          .replace(/\bverce\b/g, 'verae')
+          .replace(NOTE_MARK, ''),
+      hyphenated: true,
+      corrected: true,
     };
   },
 

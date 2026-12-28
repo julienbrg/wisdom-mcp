@@ -805,4 +805,13 @@ export const PILOT_WORKS: Work[] = [
     year: 1920,
     source: 'https://www.gutenberg.org/ebooks/74203',
   },
+  {
+    ...ENGLISH_WORK,
+    id: 'process-and-reality-1929',
+    author: 'Alfred North Whitehead',
+    title: 'Process and Reality',
+    tradition: 'western-modern',
+    year: 1929,
+    source: 'https://archive.org/details/processrealityes00whit_1',
+  },
 ];

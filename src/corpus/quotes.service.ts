@@ -119,18 +119,17 @@ export class QuotesService {
     const workId = work ? this.resolveWork(work) : null;
     const grams = trigrams(q);
 
-    const matches: QuoteMatch[] = [];
-    const seen = new Set<string>();
+    const found = new Map<string, QuoteMatch>();
     const add = (rows: Row[], stored: QuoteMatch['text']) => {
       for (const r of rows) {
         // The passages of a work written in English are its original, already matched by unit.
         const text = r.language === 'en' ? 'original' : stored;
         const key = text === 'original' ? `${r.work}\0${r.unit}` : r.id;
-        if (!r.id || !key || seen.has(key)) continue;
-        seen.add(key);
+        if (!r.id || !key || found.get(key)?.score === 1) continue;
         const body = canonical(r.body);
         const score = body.includes(q) ? 1 : similarity(body, grams, q.length);
-        matches.push({ id: r.id, author: r.author, title: r.title, ref: r.ref, text, score });
+        if (score <= (found.get(key)?.score ?? -1)) continue;
+        found.set(key, { id: r.id, author: r.author, title: r.title, ref: r.ref, text, score });
       }
     };
 
@@ -169,6 +168,7 @@ export class QuotesService {
       );
     }
 
+    const matches = [...found.values()];
     const exact = matches.filter((m) => m.score === 1).slice(0, RETURNED);
     if (exact.length) return { exact, candidates: [] };
     const candidates = matches

@@ -25,7 +25,9 @@ function seed() {
       ('ecc:1', 'ecc:kjv', 'ecc', 0, '7:1', '7.1', 'x', 'A good name is better than precious ointment; and the day of death than the day of one''s birth.'),
       ('ira:1', 'ira:stewart', 'ira', 0, '1.1', '1.1', 'x', 'A short madness.'),
       ('song:1', 'song:original', 'song', 0, '1', '1', 'x', 'I celebrate myself, and sing myself,'),
-      ('song:2', 'song:original', 'song', 1, '1', '1', 'x', 'And what I assume you shall assume,');
+      ('song:2', 'song:original', 'song', 1, '1', '1', 'x', 'And what I assume you shall assume,'),
+      ('song:3', 'song:original', 'song', 2, '2', '2', 'x', 'Breath and smoke, breath, smoke, breath.'),
+      ('song:4', 'song:original', 'song', 3, '2', '2', 'x', 'The smoke of my own breath, echoes, ripples, buzz’d whispers, love-root, silk-thread, crotch and vine,');
     insert into originals (work_id, ref_unit, language, body, source_url, license) values
       ('tao', '63', 'lzh', '為無為，事無事，味無味。大小多少，報怨以德。', 'https://zh.wikisource.org/', 'CC BY-SA 4.0'),
       ('med', '1', 'grc', '(1.1) Παρὰ τοῦ πάππου Οὐήρου τὸ καλόηθες καὶ ἀόργητον. (2.1) Παρὰ τῆς δόξης καὶ μνήμης.', 'https://www.perseus.tufts.edu/', 'CC BY-SA 3.0'),
@@ -120,6 +122,14 @@ test('a work written in English matches once, as the original, across its passag
   assert.deepEqual(
     candidates.map((m) => [m.id, m.text]),
     [['song:1', 'original']],
+  );
+});
+
+test('a unit found by its passages alone gives the one that holds the quote', () => {
+  const { exact } = seed().check('smoke of my own breath');
+  assert.deepEqual(
+    exact.map((m) => [m.id, m.ref, m.text]),
+    [['song:4', '2', 'original']],
   );
 });
 

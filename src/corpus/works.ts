@@ -19,6 +19,14 @@ export interface Work {
   license?: string;
 }
 
+const ENGLISH_WORK = {
+  originalTitle: null,
+  originalLanguage: 'en',
+  translator: null,
+  original: 'english',
+  license: 'Public domain in the USA',
+} as const;
+
 export const PILOT_WORKS: Work[] = [
   {
     id: 'tao-te-ching',
@@ -706,5 +714,23 @@ export const PILOT_WORKS: Work[] = [
     year: 1913,
     source: 'https://www.gutenberg.org/ebooks/8547',
     original: 'sefaria',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'emerson-essays-first-series',
+    author: 'Ralph Waldo Emerson',
+    title: 'Essays: First Series',
+    tradition: 'western-modern',
+    year: 1841,
+    source: 'https://www.gutenberg.org/ebooks/2944',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'emerson-essays-second-series',
+    author: 'Ralph Waldo Emerson',
+    title: 'Essays: Second Series',
+    tradition: 'western-modern',
+    year: 1844,
+    source: 'https://www.gutenberg.org/ebooks/2945',
   },
 ];

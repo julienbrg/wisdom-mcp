@@ -546,3 +546,132 @@ test('bilara: a block across paragraphs spans their units; one not found or acro
     /not in the SuttaCentral/,
   );
 });
+
+test('letters to lucilius: sections by number, a letter ends with Farewell and its notes follow', () => {
+  const segs = segment('letters-to-lucilius', [
+    '## Letter 1',
+    'I. ON SAVING TIME',
+    '1. Continue to act thus. 2. What man can you show me?',
+    'Therefore, Lucilius, do as you write me. 3. Nothing is ours, except time.',
+    'Lands and cities are left astern,',
+    '4. You may desire to know. Farewell.',
+    'Hesiod, Works and Days, 369.',
+    '## Index of proper names',
+    'Academic School of Philosophy, xxix. 11',
+    '## Letter 87',
+    '1.Let us suppose. If not, let us speak more frankly.',
+    'i.e., on my journey I travelled.',
+    '## Letter 108',
+    '1. The topic. Farewell.',
+  ]);
+  assert.deepEqual(
+    segs.map((s) => s.ref),
+    [
+      ...[null, null, '1.1-2', '1.2-3', '1.3', '1.4', null, null, null],
+      ...[null, '87.1', null, null, '108.1-39'],
+    ],
+  );
+  assert.equal(segs[2].text, 'Continue to act thus. What man can you show me?');
+  assert.equal(
+    segs[3].text,
+    'Therefore, Lucilius, do as you write me. Nothing is ours, except time.',
+  );
+  assert.equal(segs[10].text, 'Let us suppose. If not, let us speak more frankly.');
+});
+
+test('lucretius: titles and lacunae left out, a passage out of order has two ranges', () => {
+  const segs = anchored(
+    'on-the-nature-of-things',
+    [
+      'PROEM',
+      '     Mother of Rome, delight of Gods and men,\n     Dear Venus',
+      '     *****',
+      '     *****\n     And since we mark the vital sense\n     And besides',
+      '     Again, how often',
+    ],
+    [
+      ['1.1-49', 'Mother of Rome,'],
+      ['1.50-61', 'And since we mark'],
+      ['1.62-79', '…And besides'],
+      ['1.136-145, 1.80-101', 'Again, how often'],
+    ],
+  );
+  assert.deepEqual(
+    segs.map((s) => s.ref),
+    [null, '1.1-49', null, '1.50-79', '1.136-145, 1.80-101'],
+  );
+  assert.equal(segs[3].text, '     And since we mark the vital sense\n     And besides');
+});
+
+test('stewart: chapters by number in each book, notes and page numbers left out', () => {
+  const segs = segment('on-anger', [
+    'OF ANGER.',
+    'Book I.',
+    'You have demanded of me, Novatus.',
+    'II. No plague has cost the human race {50} more dear:[1]',
+    '    “The boar his wrath forgets.”',
+    '[1] Here a leaf or more has been lost.',
+    'A note goes on.',
+    '{76}',
+    'Book II.',
+    'My first book, Novatus.',
+  ]);
+  assert.deepEqual(
+    segs.map((s) => s.ref),
+    [null, null, '1.1', '1.2', '1.2', null, null, null, null, '2.1'],
+  );
+  assert.equal(segs[3].text, 'No plague has cost the human race more dear:');
+  assert.deepEqual(
+    segment('on-the-shortness-of-life', [
+      'OF THE SHORTNESS OF LIFE.',
+      'I. The greater part of mankind, my Paulinus,',
+      'II. Why do we complain?',
+    ]).map((s) => s.ref),
+    [null, '1', '2'],
+  );
+  const benefits = segment('on-benefits', [
+    'BOOK I.',
+    'I.',
+    'Among the numerous faults',
+    'II. He leaves him behind: [Footnote: a dead heat.]',
+  ]);
+  assert.deepEqual(
+    benefits.map((s) => [s.ref, s.text]),
+    [
+      [null, 'BOOK I.'],
+      [null, 'I.'],
+      ['1.1', 'Among the numerous faults'],
+      ['1.2', 'He leaves him behind:'],
+    ],
+  );
+});
+
+test('consolation: prose and songs by number in each book, summaries and notes left out', () => {
+  const segs = segment('consolation-of-philosophy', [
+    'PREFACE.',
+    'BOOK I.',
+    '     SUMMARY.',
+    "     Boethius' complaint (Song I.).",
+    'BOOK I.',
+    'SONG I.[A]',
+    "BOETHIUS' COMPLAINT.",
+    '    Who wrought my studious numbers',
+    'I.',
+    'While I was thus mutely pondering[B]',
+    'FOOTNOTES:',
+    '[B] A note.',
+    'BOOK II.',
+    'II.',
+    'Then she.',
+    'EPILOGUE.',
+    'Within a short time',
+  ]);
+  assert.deepEqual(
+    segs.map((s) => s.ref),
+    [
+      ...[null, null, null, null, null, null, null, '1.M1', null, '1.P1'],
+      ...[null, null, null, null, '2.P2', null, null],
+    ],
+  );
+  assert.equal(segs[9].text, 'While I was thus mutely pondering');
+});

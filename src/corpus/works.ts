@@ -742,4 +742,22 @@ export const PILOT_WORKS: Work[] = [
     year: 1854,
     source: 'https://www.gutenberg.org/ebooks/205',
   },
+  {
+    ...ENGLISH_WORK,
+    id: 'the-prophet',
+    author: 'Kahlil Gibran',
+    title: 'The Prophet',
+    tradition: 'western-modern',
+    year: 1923,
+    source: 'https://www.gutenberg.org/ebooks/58585',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'song-of-myself',
+    author: 'Walt Whitman',
+    title: 'Song of Myself',
+    tradition: 'western-modern',
+    year: 1892,
+    source: 'https://www.gutenberg.org/ebooks/1322',
+  },
 ];

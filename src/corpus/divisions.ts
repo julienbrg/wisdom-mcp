@@ -36,6 +36,35 @@ function emerson(start: RegExp, title: RegExp, end?: RegExp): Divisions {
   };
 }
 
+const PROPHET: [RegExp, string][] = [
+  [/^Then said Almitra, Speak to us of _Love/, 'On Love'],
+  [/^Then Almitra spoke again/, 'On Marriage'],
+  [/_Children_/, 'On Children'],
+  [/_Giving_/, 'On Giving'],
+  [/_Eating and Drinking_/, 'On Eating and Drinking'],
+  [/_Work_/, 'On Work'],
+  [/_Joy and Sorrow_/, 'On Joy and Sorrow'],
+  [/_Houses_/, 'On Houses'],
+  [/_Clothes_/, 'On Clothes'],
+  [/_Buying and Selling_/, 'On Buying and Selling'],
+  [/_Crime and Punishment_/, 'On Crime and Punishment'],
+  [/_Laws_/, 'On Laws'],
+  [/_Freedom_/, 'On Freedom'],
+  [/_Reason and Passion_/, 'On Reason and Passion'],
+  [/_Pain_/, 'On Pain'],
+  [/_Self-Knowledge_/, 'On Self-Knowledge'],
+  [/_Teaching_/, 'On Teaching'],
+  [/_Friendship_/, 'On Friendship'],
+  [/_Talking_/, 'On Talking'],
+  [/_Time_/, 'On Time'],
+  [/_Good and Evil_/, 'On Good and Evil'],
+  [/_Prayer_/, 'On Prayer'],
+  [/_Pleasure_/, 'On Pleasure'],
+  [/_Beauty_/, 'On Beauty'],
+  [/_Religion_/, 'On Religion'],
+  [/_Death_/, 'On Death'],
+];
+
 const WALDEN =
   /^(?:Economy|Where I Lived, and What I Lived For|Reading|Sounds|Solitude|Visitors|The Bean-Field|The Village|The Ponds|Baker Farm|Higher Laws|Brute Neighbors|House-Warming|Former Inhabitants and Winter Visitors|Winter Animals|The Pond in Winter|Spring|Conclusion)$/;
 
@@ -55,5 +84,38 @@ export const ENGLISH: Record<string, () => Divisions> = {
       return WALDEN.test(text) ? { open: text } : 'text';
     },
     clean: (raw) => raw.replace(/\s\*(?: +\*)+(?=\s|$)/g, ''),
+  }),
+
+  'the-prophet': () => {
+    let speaking = false;
+    return {
+      start: /^Almustafa, the chosen and the beloved/,
+      whole: true,
+      read(text) {
+        if (RULE.test(text)) return 'apparatus';
+        const opens = PROPHET.find(([words]) => words.test(text));
+        if (!speaking) {
+          speaking = true;
+          return { open: 'The Coming of the Ship', text: true };
+        }
+        if (/^And now it was evening/.test(text)) return { open: 'The Farewell', text: true };
+        return opens ? { open: opens[1], text: true } : 'text';
+      },
+    };
+  },
+
+  'song-of-myself': () => ({
+    start: /^1 I celebrate myself/,
+    whole: true,
+    read(text) {
+      const section = text.match(/^(\d+) \S/);
+      return section ? { open: section[1], text: true } : 'text';
+    },
+    clean: (raw) =>
+      raw
+        .replace(/^ +(?=\d+\n)/, '')
+        .replace(/\n {5,}(?=\S)/g, ' ')
+        .replace(/^ +/gm, ''),
+    opening: (text) => text.replace(/^\d+\n/, ''),
   }),
 };

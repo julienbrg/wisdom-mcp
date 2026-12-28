@@ -823,4 +823,13 @@ export const PILOT_WORKS: Work[] = [
     year: 1896,
     source: 'https://archive.org/details/raajayogabeingle00viveuoft',
   },
+  {
+    ...ENGLISH_WORK,
+    id: 'shakti-and-shakta',
+    author: 'Arthur Avalon (Sir John Woodroffe)',
+    title: 'Shakti and Shâkta',
+    tradition: 'indian',
+    year: 1929,
+    source: 'https://archive.org/details/in.ernet.dli.2015.217317',
+  },
 ];

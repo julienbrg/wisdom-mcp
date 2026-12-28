@@ -332,6 +332,31 @@ export const ENGLISH: Record<string, () => Divisions> = {
     };
   },
 
+  'shakti-and-shakta': () => {
+    let chapter = 0;
+    return {
+      start: /^# Chapter One\./,
+      read(text) {
+        // Chapters V and X, and the notes to IV and VI, are by others.
+        if (/^NOTE TO CHAPTER/.test(text)) return { open: null };
+        if (/^# Chapter /.test(text)) {
+          chapter++;
+          return { open: chapter === 5 || chapter === 10 ? null : `${chapter}` };
+        }
+        return RULE.test(text) || /^\(J\. ?W\.\)$/.test(text) ? 'apparatus' : 'text';
+      },
+      clean: (raw) =>
+        raw
+          .replace(/\u00a0/g, ' ')
+          .replace(/[*~\\]/g, '')
+          .replace(/(?<!-)--(?!-)/g, '—')
+          .replace(/(?<=\p{L})\.\.(?=\s+\p{Lu}|\s*$)/gu, '.'),
+      hyphenated: true,
+      corrected: true,
+      join: dotted,
+    };
+  },
+
   'essentials-of-mysticism': () => ({
     start: /^THE ESSENTIALS OF MYSTICISM$/,
     end: /^PRINTED IN GREAT BRITAIN/,

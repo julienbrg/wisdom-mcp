@@ -12,6 +12,14 @@ function titled(heading: string): string {
     .replace(/(?<=[^:] )\p{L}+(?= )/gu, (w) => (SMALL.test(w) ? w.toLowerCase() : w));
 }
 
+const numeral = (s: string): number => {
+  const v: Record<string, number> = { I: 1, V: 5, X: 10, L: 50, C: 100 };
+  const n = [...s].map((c) => v[c]);
+  return n.reduce((sum, x, i) => sum + (x < (n[i + 1] ?? 0) ? -x : x), 0);
+};
+
+const dotted = (division: string, paragraph: number) => `${division}.${paragraph}`;
+
 const RULE = /^(?:[*\s]+|[-‐]+|\\|\[Illustration.*\])$/;
 
 // Project Gutenberg's Emerson: a title, mottoes, then the title again over the essay. Mottoes
@@ -64,6 +72,10 @@ const PROPHET: [RegExp, string][] = [
   [/_Religion_/, 'On Religion'],
   [/_Death_/, 'On Death'],
 ];
+
+/** Notes end at a block that isn't indented, or at a heading in capitals. */
+const NOTE_END = (text: string, raw: string) =>
+  !/^ /.test(raw) || /^(?:SECTION|CHAP\.|PART|CONSID|THE END)/.test(text);
 
 const WALDEN =
   /^(?:Economy|Where I Lived, and What I Lived For|Reading|Sounds|Solitude|Visitors|The Bean-Field|The Village|The Ponds|Baker Farm|Higher Laws|Brute Neighbors|House-Warming|Former Inhabitants and Winter Visitors|Winter Animals|The Pond in Winter|Spring|Conclusion)$/;
@@ -118,4 +130,28 @@ export const ENGLISH: Record<string, () => Divisions> = {
         .replace(/^ +/gm, ''),
     opening: (text) => text.replace(/^\d+\n/, ''),
   }),
+
+  'theory-of-moral-sentiments': () => {
+    let part = 0;
+    let section = 0;
+    const at = (chapter = '') => [part, section, chapter].filter(Boolean).join('.');
+    return {
+      start: /^PART I\. Of the PROPRIETY/,
+      end: /^(?:FINIS|TRANSCRIBER)/,
+      notes: [/^Footnote \d+:$/, NOTE_END],
+      read(text) {
+        if (/^PART [IVX]+\./.test(text)) {
+          [part, section] = [part + 1, 1];
+          return { open: null };
+        }
+        const heading = text.match(/^(SECTION|CHAP\.) ([IVX]+)\./);
+        if (heading?.[1] === 'SECTION') section = numeral(heading[2]);
+        if (heading) return { open: at(heading[1] === 'CHAP.' ? `${numeral(heading[2])}` : '') };
+        if (text === 'INTRODUCTION.') return { open: at('intro') };
+        if (/^CONSIDERATIONS Concerning the FIRST/.test(text)) return { open: 'Languages' };
+        return RULE.test(text) || /^(?:Consisting of|THE END\.)/i.test(text) ? 'apparatus' : 'text';
+      },
+      join: (d, p) => (d === 'Languages' ? `${d} ${p}` : dotted(d, p)),
+    };
+  },
 };

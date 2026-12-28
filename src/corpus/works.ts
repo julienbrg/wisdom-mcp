@@ -760,4 +760,13 @@ export const PILOT_WORKS: Work[] = [
     year: 1892,
     source: 'https://www.gutenberg.org/ebooks/1322',
   },
+  {
+    ...ENGLISH_WORK,
+    id: 'theory-of-moral-sentiments',
+    author: 'Adam Smith',
+    title: 'The Theory of Moral Sentiments',
+    tradition: 'western-modern',
+    year: 1759,
+    source: 'https://www.gutenberg.org/ebooks/67363',
+  },
 ];

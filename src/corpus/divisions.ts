@@ -77,6 +77,11 @@ const PROPHET: [RegExp, string][] = [
 const NOTE_END = (text: string, raw: string) =>
   !/^ /.test(raw) || /^(?:SECTION|CHAP\.|PART|CONSID|THE END)/.test(text);
 
+const chapterNumeral = (text: string, heading: RegExp) => {
+  const m = text.match(heading);
+  return m ? numeral(m[1]) : null;
+};
+
 const WALDEN =
   /^(?:Economy|Where I Lived, and What I Lived For|Reading|Sounds|Solitude|Visitors|The Bean-Field|The Village|The Ponds|Baker Farm|Higher Laws|Brute Neighbors|House-Warming|Former Inhabitants and Winter Visitors|Winter Animals|The Pond in Winter|Spring|Conclusion)$/;
 
@@ -154,4 +159,40 @@ export const ENGLISH: Record<string, () => Divisions> = {
       join: (d, p) => (d === 'Languages' ? `${d} ${p}` : dotted(d, p)),
     };
   },
+
+  'varieties-of-religious-experience': () => ({
+    start: /^LECTURE I\. RELIGION AND NEUROLOGY\.$/,
+    end: /^INDEX\.$/,
+    read(text) {
+      const lecture = text.match(/^LECTURES? ([IVX]+)(?:.*? AND ([IVX]+))?\. /);
+      if (lecture) {
+        const [from, to] = [lecture[1], lecture[2]].map((n) => n && numeral(n));
+        return { open: to ? `${from}-${to}` : `${from}` };
+      }
+      if (text === 'POSTSCRIPT.') return { open: 'Postscript' };
+      return RULE.test(text) || /^(?:Appendix|\(See note to p\..*|\d\.)$/.test(text)
+        ? 'apparatus'
+        : 'text';
+    },
+    clean: (raw) => raw.replace(/(?<=\S)\(\d{1,3}\)/g, '').replace(/‐/g, '-'),
+    join: (d, p) => (d === 'Postscript' ? `${d} ${p}` : dotted(d, p)),
+  }),
+
+  'principles-of-psychology': () => ({
+    start: /^PSYCHOLOGY\.$/,
+    end: /^THE END\.$/,
+    skip: [/^VOL II\.$/, /^PSYCHOLOGY\.$/],
+    notes: [/^(?:FOOTNOTES:|\[\d+\] )/, (text) => /^CHAPTER [IVX]+\./.test(text)],
+    read(text, raw) {
+      const chapter = chapterNumeral(text, /^CHAPTER ([IVX]+)\./);
+      if (chapter) return { open: `${chapter}` };
+      const heading = !LOWER.test(text) || /^_[^_]+_$/.test(text) || /^\[Illustration/.test(text);
+      const table = (raw.match(/\S {3,}\S/g)?.length ?? 0) > 1 || /[-=]{6}|\|.*\|/.test(raw);
+      return heading || table || RULE.test(text) || /^(?:_?FIG\.|Fig\.) ?\d+/i.test(text)
+        ? 'apparatus'
+        : 'text';
+    },
+    clean: (raw) => raw.replace(/\[\d+\]/g, ''),
+    join: dotted,
+  }),
 };

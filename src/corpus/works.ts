@@ -769,4 +769,22 @@ export const PILOT_WORKS: Work[] = [
     year: 1759,
     source: 'https://www.gutenberg.org/ebooks/67363',
   },
+  {
+    ...ENGLISH_WORK,
+    id: 'varieties-of-religious-experience',
+    author: 'William James',
+    title: 'The Varieties of Religious Experience',
+    tradition: 'western-modern',
+    year: 1902,
+    source: 'https://www.gutenberg.org/ebooks/621',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'principles-of-psychology',
+    author: 'William James',
+    title: 'The Principles of Psychology',
+    tradition: 'consciousness-science',
+    year: 1890,
+    source: 'https://www.gutenberg.org/ebooks/57628',
+  },
 ];

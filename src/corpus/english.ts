@@ -60,6 +60,8 @@ const CLOSED = /[.!?…][^\p{L}\p{N}]*$/u;
 const continues = (text: string, raw: string, before: string) =>
   !!before && (/^\s/.test(raw) || OPENS_LOW.test(text) || !CLOSED.test(before));
 
+const PREFIX = /^(?:self (?!ish|less|same)|non (?!sens|entit))/;
+
 /**
  * Joins the words a file breaks at line ends. The hyphen stays when the work writes the word with
  * one elsewhere, only ever writes its halves apart, or opens it with a letter (Φ-structure).
@@ -67,20 +69,38 @@ const continues = (text: string, raw: string, before: string) =>
 export function dehyphenator(texts: string[]) {
   const seen = new Set<string>();
   for (const text of texts) {
-    const whole = text.replace(/[\p{L}-]+(?:-|¬)\s*\n\s*[\p{L}-]+/gu, ' ');
+    const whole = text.replace(/[\p{L}-]+(?:-|¬)\s*(?:\n\s*[\p{L}-]+|$)/gu, ' ');
     for (const [w] of whole.toLowerCase().matchAll(/\p{L}+(?:-\p{L}+)*/gu)) seen.add(w);
   }
-  const join = (a: string, b: string) => {
+  const join = (a: string, b: string, halves: boolean) => {
     const [x, y] = [a.toLowerCase(), b.toLowerCase()];
     if (seen.has(x + y)) return a + b;
-    return x.length === 1 || seen.has(`${x}-${y}`) || (seen.has(x) && seen.has(y))
+    return x.length === 1 ||
+      seen.has(`${x}-${y}`) ||
+      PREFIX.test(`${x} ${y}`) ||
+      (halves && seen.has(x) && seen.has(y))
       ? `${a}-${b}`
       : a + b;
   };
   return (text: string) =>
     text
-      .replace(/(\p{L}+)¬\s*(?=\p{L})/gu, '$1')
-      .replace(/(\p{L}+)-[^\S\n]*\n\s*(\p{L}+)/gu, (_, a: string, b: string) => join(a, b));
+      .replace(/(\p{L}+)¬\s*(\p{L}+)/gu, (_, a: string, b: string) => join(a, b, false))
+      .replace(/(\p{L}+)-[^\S\n]*\n\s*(\p{L}+)/gu, (_, a: string, b: string) => join(a, b, true))
+      .replace(/(?<=\p{L}[–—])[^\S\n]*\n\s*(?=\p{L})/gu, '');
+}
+
+/** Gives a word that a page break cuts in two back to the passage it starts in. */
+function mend(segments: Segment[], rejoin: (text: string) => string) {
+  const kept = segments.filter((s) => !s.apparatus);
+  kept.slice(1).forEach((next, i) => {
+    const head = kept[i].text.match(/\p{L}+[-¬]\s*$/u);
+    const tail = head && next.text.match(/^\p{L}+(?:[.,;:!?)’”]+(?=\s|$))?/u);
+    if (!tail) return;
+    const word = rejoin(`${head[0].trimEnd()}\n${tail[0]}`);
+    kept[i].text = kept[i].text.slice(0, head.index) + word;
+    next.text = next.text.slice(tail[0].length).trimStart();
+    if (!next.text) Object.assign(next, { ref: null, refUnit: null, apparatus: true });
+  });
 }
 
 interface Piece {
@@ -174,5 +194,6 @@ export function english(workId: string, blocks: string[], divisions: Divisions):
     return { ...out(p, body), ref, refUnit: ref, apparatus: false, verse: verseLines(body) };
   });
   if (!started) throw new Error(`${workId}: main text start not found`);
+  if (hyphenated) mend(segments, rejoin);
   return segments;
 }

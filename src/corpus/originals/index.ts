@@ -112,13 +112,27 @@ export function stephanusRange(units: ReadonlyMap<string, unknown>, refUnit: str
   return a >= 0 && b > a ? keys.slice(a, b + 1) : [refUnit];
 }
 
+// "1.62-101" is every card of lines from the one that starts at 1.62 to the one that ends at 1.101.
+// A passage whose lines are not in the source's order has several: "1.136-145, 1.50-61".
+export function cardRange(units: ReadonlyMap<string, unknown>, refUnit: string): string[] {
+  const keys = [...units.keys()];
+  return refUnit.split(', ').flatMap((lines) => {
+    const [from, to] = lines.split('-');
+    const a = keys.findIndex((k) => k.startsWith(`${from}-`));
+    const b = keys.indexOf(keys.find((k, i) => i >= a && k.endsWith(`-${to}`)) ?? '');
+    return a >= 0 && b >= a ? keys.slice(a, b + 1) : [lines];
+  });
+}
+
 export function loadOriginals(work: Work, refUnits: string[], source: SourceText): Original[] {
   return refUnits.map((refUnit) => {
     const units = source.segments
       ? paragraphRange(source.units, refUnit)
       : source.stephanus
         ? stephanusRange(source.units, refUnit)
-        : sourceUnits(work.id, refUnit);
+        : source.cards
+          ? cardRange(source.units, refUnit)
+          : sourceUnits(work.id, refUnit);
     const parts = units.map((unit) => {
       const part = source.units.get(unit);
       if (!part) throw new Error(`${work.id} ${refUnit}: no original for source unit ${unit}`);

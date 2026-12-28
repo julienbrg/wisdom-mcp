@@ -18,6 +18,8 @@ export interface SourceText {
   segments?: BilaraSegment[];
   /** Units are Stephanus sections, and ranges run over them. */
   stephanus?: boolean;
+  /** Units are cards of a poem, named by their lines, and ranges run over them. */
+  cards?: boolean;
 }
 
 const ENTITIES: Record<string, string> = {

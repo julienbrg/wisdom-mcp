@@ -1,18 +1,22 @@
-type OriginalSource = 'wikisource' | 'suttacentral' | 'gita' | 'perseus' | 'sefaria';
+type OriginalSource = 'wikisource' | 'suttacentral' | 'gita' | 'perseus' | 'sefaria' | 'english';
 
 export interface Work {
   id: string;
   author: string;
   title: string;
-  originalTitle: string;
+  /** Null for a work written in English. */
+  originalTitle: string | null;
   originalLanguage: string;
   tradition: string;
-  translator: string;
+  /** Null for a work written in English. */
+  translator: string | null;
   year: number;
   source: string;
   original: OriginalSource;
   /** Another translation of the same text, whose original and readings this one shares. */
   originalOf?: string;
+  /** The licence of a work written in English, whose text is its own original. */
+  license?: string;
 }
 
 export const PILOT_WORKS: Work[] = [

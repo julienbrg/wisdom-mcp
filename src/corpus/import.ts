@@ -1,5 +1,6 @@
 import type { Db } from '../database/database.module.js';
 import { isVerse, normalize } from './normalize.js';
+import { englishOriginals } from './originals/english.js';
 import { loadOriginals, loadSource, type Original } from './originals/index.js';
 import { segment, type Segment } from './references.js';
 import { transcribeOriginals } from './transcription/index.js';
@@ -32,8 +33,14 @@ export async function prepareWorks(works: Work[], cacheDir: string, refresh = fa
   );
   const prepared: { work: Work; segments: Segment[]; originals: Original[] }[] = [];
   for (const work of works) {
+    const blocks = splitPassages(records.get(work.id)!.text);
+    if (work.original === 'english') {
+      const segments = segment(work.id, blocks);
+      prepared.push({ work, segments, originals: englishOriginals(work, segments) });
+      continue;
+    }
     const source = await loadSource(work, cacheDir);
-    const segments = segment(work.id, splitPassages(records.get(work.id)!.text), source);
+    const segments = segment(work.id, blocks, source);
     const units = [...new Set(segments.flatMap((s) => (s.apparatus ? [] : [s.refUnit!])))];
     prepared.push({ work, segments, originals: loadOriginals(work, units, source) });
   }
@@ -79,7 +86,7 @@ export async function importWorks(
     deleteWorks.run(...ids);
 
     const stats = prepared.map(({ work, segments, originals }, w) => {
-      const textId = `${work.id}:${slug(work.translator)}`;
+      const textId = `${work.id}:${slug(work.translator ?? 'original')}`;
       insertWork.run(
         work.id,
         work.author,
@@ -98,7 +105,7 @@ export async function importWorks(
           s.ref,
           s.refUnit,
           s.raw,
-          normalize(s.text, isVerse(s.raw)),
+          normalize(s.text, s.verse ?? isVerse(s.raw)),
           s.apparatus ? 1 : 0,
         ),
       );

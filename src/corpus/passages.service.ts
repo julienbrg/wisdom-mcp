@@ -10,6 +10,7 @@ const LANGUAGES: Record<string, string> = {
   san: 'Sanskrit',
   grc: 'Ancient Greek',
   hbo: 'Ancient Hebrew',
+  lat: 'Latin',
 };
 
 const SCHEMES: Record<string, string> = {

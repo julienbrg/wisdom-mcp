@@ -1,12 +1,18 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { paragraphRange, sourceUnits, stephanusRange } from '../dist/corpus/originals/index.js';
+import {
+  cardRange,
+  paragraphRange,
+  sourceUnits,
+  stephanusRange,
+} from '../dist/corpus/originals/index.js';
 import {
   analectsChapters,
   artOfWarChapters,
   cleanWikitext,
   cnum,
   hexagramSections,
+  latinChapters,
   menciusChapters,
   paragraphs,
   taoChapters,
@@ -237,6 +243,35 @@ test('i ching: the 繫辭 by Legge’s chapters, and the other wings', () => {
   );
 });
 
+test('latin dialogues: a chapter per heading, a line per section however it is marked', () => {
+  const wikitext = `{{titulus2
+|OperaeTitulus= De ira
+}}
+== I. ==
+{{pn|I.1|1}}Exegisti a me, <T.> Nouate. {{Ancora+|[2]}} Quidam<ref>quidam ''A''</ref> itaque
+== II. ==
+1. Primus liber <non> insciis [ira]. 2. Debet autem.
+{{Liber
+|Ante = Liber I
+}}
+[[en:On Anger]]`;
+  assert.deepEqual(
+    [...latinChapters(wikitext, 3)],
+    [
+      ['3.1', { anchor: 'I.', body: '(1) Exegisti a me, ⟨T.⟩ Nouate.\n(2) Quidam itaque' }],
+      ['3.2', { anchor: 'II.', body: '(1) Primus liber ⟨non⟩ insciis [ira].\n(2) Debet autem.' }],
+    ],
+  );
+  assert.deepEqual([...latinChapters(wikitext).keys()], ['1', '2']);
+
+  const quoted =
+    '== II. ==\n{{pn|II.3|3}}damna<tos> * * * ?\n\nMartin. Bracarensis de ira 2\n\n3(fr1).1\n\nIra omnia mutat.\n\n{{pn|II.4|4}}* * * tamquam';
+  assert.equal(
+    latinChapters(quoted, 1).get('1.1')!.body,
+    '(3) damna⟨tos⟩ * * * ?\n(4) * * * tamquam',
+  );
+});
+
 test('translation units map onto source units', () => {
   assert.deepEqual(sourceUnits('dhammapada', '58-59'), ['58', '59']);
   assert.deepEqual(sourceUnits('dhammapada', '183'), ['183']);
@@ -292,4 +327,12 @@ test('a Bekker range covers every column between its ends', () => {
 test('a range of chapters or Encheiridion sections, as the anchors make them', () => {
   assert.deepEqual(sourceUnits('enneads', '1.6.3-4'), ['1.6.3', '1.6.4']);
   assert.deepEqual(sourceUnits('discourses-selection', 'Ench. 50-51'), ['Ench. 50', 'Ench. 51']);
+});
+
+test('a card range covers every card between its lines, or several runs of them', () => {
+  const units = new Map(['1.1-49', '1.50-61', '1.62-79', '2.1-61'].map((u) => [u, u]));
+  assert.deepEqual(cardRange(units, '1.50-61'), ['1.50-61']);
+  assert.deepEqual(cardRange(units, '1.1-61'), ['1.1-49', '1.50-61']);
+  assert.deepEqual(cardRange(units, '1.62-79, 1.50-61'), ['1.62-79', '1.50-61']);
+  assert.deepEqual(cardRange(units, '1.2-61'), ['1.2-61']);
 });

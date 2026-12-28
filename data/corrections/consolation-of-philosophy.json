@@ -1,0 +1,778 @@
+{
+  "1.M1": [
+    [
+      "falleret",
+      "faueret"
+    ]
+  ],
+  "1.P1": [
+    [
+      "umido",
+      "uiuido"
+    ],
+    [
+      "adstitisse milli",
+      "adstitisse mihi"
+    ]
+  ],
+  "1.P2": [
+    [
+      "siceauit",
+      "siccauit"
+    ]
+  ],
+  "1.P3": [
+    [
+      "diripiendam",
+      "diripiendas"
+    ]
+  ],
+  "1.M4": [
+    [
+      "minaequc",
+      "minaeque"
+    ]
+  ],
+  "1.P4": [
+    [
+      "de-scriberes",
+      "describeres"
+    ],
+    [
+      "profligatum",
+      "profligatura"
+    ],
+    [
+      "me-ruerunt",
+      "meruerunt"
+    ],
+    [
+      "praeniissa",
+      "praemissa"
+    ],
+    [
+      "leliqua",
+      "reliqua"
+    ],
+    [
+      "moi iretur",
+      "moliretur"
+    ],
+    [
+      "dicerentur, piaesentem",
+      "diceremur, praesentem"
+    ],
+    [
+      "perferant",
+      "perferunt"
+    ],
+    [
+      "uidcor",
+      "uideor"
+    ]
+  ],
+  "1.M5": [
+    [
+      "ullis",
+      "uilis"
+    ]
+  ],
+  "1.P5": [
+    [
+      "nitro",
+      "uitro"
+    ]
+  ],
+  "1.P6": [
+    [
+      "Iocatus",
+      "Locatus"
+    ],
+    [
+      "piopriis",
+      "propriis"
+    ],
+    [
+      "fanis",
+      "finis"
+    ],
+    [
+      "ruentium",
+      "mentium"
+    ],
+    [
+      "at-tenuare",
+      "attenuare"
+    ]
+  ],
+  "2.P1": [
+    [
+      "tranquillitas",
+      "tranquillitatis"
+    ],
+    [
+      "retinere conaris? .At",
+      "retinere conaris? At"
+    ]
+  ],
+  "2.M2": [
+    [
+      "barenas",
+      "harenas"
+    ]
+  ],
+  "2.P2": [
+    [
+      "indulgentia",
+      "indulgentius"
+    ],
+    [
+      "milli",
+      "mihi"
+    ],
+    [
+      "conquerens",
+      "conquereris"
+    ],
+    [
+      "iuborrescere",
+      "inhorrescere"
+    ],
+    [
+      "Iudicia",
+      "Ludicri"
+    ],
+    [
+      "liberius",
+      "uberius"
+    ],
+    [
+      "Iocatus",
+      "Locatus"
+    ],
+    [
+      "cognoscunt j",
+      "cognoscunt;"
+    ]
+  ],
+  "2.M3": [
+    [
+      "procella",
+      "procellas"
+    ]
+  ],
+  "2.P3": [
+    [
+      "penetrant",
+      "penetrent"
+    ],
+    [
+      "affiniatem",
+      "affinitatem"
+    ],
+    [
+      "felicitate",
+      "felicitatis"
+    ],
+    [
+      "in-sidentibus",
+      "insidentibus"
+    ]
+  ],
+  "2.P4": [
+    [
+      "iulaesum",
+      "inlaesum"
+    ],
+    [
+      "carior",
+      "cariora"
+    ],
+    [
+      "prosternite",
+      "prosternitur"
+    ],
+    [
+      "possessio",
+      "posse sic"
+    ],
+    [
+      "uenit",
+      "uehit"
+    ],
+    [
+      "concordat j",
+      "concordat;"
+    ]
+  ],
+  "2.M5": [
+    [
+      "Geminasque",
+      "Gemmasque"
+    ]
+  ],
+  "2.P5": [
+    [
+      "distmgueris",
+      "distingueris"
+    ],
+    [
+      "iniucnndum",
+      "iniucundum"
+    ],
+    [
+      "excellente",
+      "excellentis"
+    ],
+    [
+      "auditum j",
+      "auditum;"
+    ]
+  ],
+  "2.P6": [
+    [
+      "dignitates",
+      "dignitatibus"
+    ],
+    [
+      "eructuantibus",
+      "eructantibus"
+    ]
+  ],
+  "2.P7": [
+    [
+      "eum",
+      "cum"
+    ]
+  ],
+  "2.P8": [
+    [
+      "eum",
+      "cum"
+    ],
+    [
+      "coque",
+      "eoque"
+    ]
+  ],
+  "3.P1": [
+    [
+      "adnue",
+      "adhuc"
+    ],
+    [
+      "per-horresco",
+      "perhorresco"
+    ]
+  ],
+  "3.M2": [
+    [
+      "Cantent",
+      "Captent"
+    ]
+  ],
+  "3.P2": [
+    [
+      "constituat",
+      "constituant"
+    ],
+    [
+      "zahi",
+      "hi"
+    ]
+  ],
+  "3.P3": [
+    [
+      "honorum",
+      "bonorum"
+    ],
+    [
+      "augerer",
+      "angerer"
+    ],
+    [
+      "desiderabis",
+      "desiderabas"
+    ],
+    [
+      "expietur",
+      "expletur"
+    ],
+    [
+      "auantiae",
+      "auaritiae"
+    ]
+  ],
+  "3.P4": [
+    [
+      "confingere",
+      "contingere"
+    ]
+  ],
+  "3.M5": [
+    [
+      "nosse",
+      "posse"
+    ]
+  ],
+  "3.P5": [
+    [
+      "mutaueruit",
+      "mutauerint"
+    ],
+    [
+      "iecit, intortunium",
+      "fecit, infortunium"
+    ]
+  ],
+  "3.P6": [
+    [
+      "nideat",
+      "uideat"
+    ]
+  ],
+  "3.P8": [
+    [
+      "potentis",
+      "poteritis"
+    ],
+    [
+      "aestimat e",
+      "aestimate"
+    ],
+    [
+      "polluentur",
+      "pollicentur"
+    ]
+  ],
+  "3.P9": [
+    [
+      "sufficicntiam",
+      "sufficientiam"
+    ],
+    [
+      "uoluntatibus",
+      "uoluptatibus"
+    ],
+    [
+      "nolumus",
+      "uolumus"
+    ],
+    [
+      "diuitiae",
+      "diuitias"
+    ],
+    [
+      "polluentur",
+      "pollicentur"
+    ],
+    [
+      "ei eduntur",
+      "creduntur"
+    ]
+  ],
+  "3.M10": [
+    [
+      "Terrenus",
+      "Terrenas"
+    ],
+    [
+      "legitur",
+      "regitur"
+    ]
+  ],
+  "3.P10": [
+    [
+      "coinponant",
+      "componant"
+    ],
+    [
+      "sal ut is",
+      "salutis"
+    ],
+    [
+      "est. .Accipio",
+      "est. Accipio"
+    ],
+    [
+      "annectendum . esse",
+      "annectendum esse"
+    ],
+    [
+      "nee reapse",
+      "nec reapse"
+    ],
+    [
+      "nee deo",
+      "nec deo"
+    ]
+  ],
+  "3.M11": [
+    [
+      "perspieacius",
+      "perspicacius"
+    ]
+  ],
+  "3.P11": [
+    [
+      "intentum",
+      "interitum"
+    ],
+    [
+      "multiplicat",
+      "multiplicato"
+    ],
+    [
+      "leuitas uenit",
+      "leuitas uehit"
+    ],
+    [
+      "re-formidat",
+      "reformidat"
+    ],
+    [
+      "Infinita, inquam",
+      "Infinito, inquam"
+    ]
+  ],
+  "3.M12": [
+    [
+      "numina",
+      "flumina"
+    ]
+  ],
+  "3.P12": [
+    [
+      "deprecabantur",
+      "deprecabamur"
+    ],
+    [
+      "Pia tone",
+      "Platone"
+    ],
+    [
+      "contrahe",
+      "contraire"
+    ]
+  ],
+  "4.P1": [
+    [
+      "similiterque",
+      "suauiterque"
+    ],
+    [
+      "infinita",
+      "infiniti"
+    ],
+    [
+      "confingere",
+      "contingere"
+    ]
+  ],
+  "4.P2": [
+    [
+      "compelli",
+      "compellit"
+    ]
+  ],
+  "4.M3": [
+    [
+      "lecta",
+      "tecta"
+    ],
+    [
+      "ineant",
+      "meant"
+    ]
+  ],
+  "4.P3": [
+    [
+      "deferat",
+      "deterat"
+    ],
+    [
+      "lingnam",
+      "linguam"
+    ],
+    [
+      "in-temperans",
+      "intemperans"
+    ],
+    [
+      "Cernis",
+      "Ceruis"
+    ]
+  ],
+  "4.P4": [
+    [
+      "aes timent",
+      "aestiment"
+    ],
+    [
+      "demonstrat",
+      "demonstret"
+    ],
+    [
+      "sauciat",
+      "sanciat"
+    ],
+    [
+      "in lator",
+      "inlator"
+    ],
+    [
+      "finiret. .Etenim",
+      "finiret. Etenim"
+    ],
+    [
+      "igituir",
+      "igitur"
+    ]
+  ],
+  "4.M5": [
+    [
+      "fundere",
+      "tundere"
+    ]
+  ],
+  "4.P5": [
+    [
+      "maline",
+      "maliue"
+    ],
+    [
+      "i egentium",
+      "regentium"
+    ],
+    [
+      "M in us",
+      "Minus"
+    ],
+    [
+      "tu in iniustae",
+      "tam iniustae"
+    ]
+  ],
+  "4.P6": [
+    [
+      "quaesiti",
+      "quaesitu"
+    ],
+    [
+      "cunctisque",
+      "cunctusque"
+    ],
+    [
+      "gerendam",
+      "gerendarum"
+    ],
+    [
+      "nobilem",
+      "mobilem"
+    ],
+    [
+      "nero",
+      "uero"
+    ],
+    [
+      "premat",
+      "promat"
+    ],
+    [
+      "diei",
+      "dici"
+    ],
+    [
+      "salutatis",
+      "sanitatis"
+    ],
+    [
+      "ae",
+      "ac"
+    ],
+    [
+      "Qui eum",
+      "Qui cum"
+    ],
+    [
+      "miraculum, eum",
+      "miraculum, cum"
+    ],
+    [
+      "comparatis",
+      "comparans"
+    ],
+    [
+      "inopia j",
+      "inopia;"
+    ],
+    [
+      "Hie igitur",
+      "Hic igitur"
+    ],
+    [
+      "compositamultiplicem",
+      "composita multiplicem"
+    ]
+  ],
+  "4.P7": [
+    [
+      "considerent",
+      "considerem"
+    ],
+    [
+      "subsiste",
+      "subsistit"
+    ]
+  ],
+  "5.P1": [
+    [
+      "disputatione",
+      "disputationis"
+    ],
+    [
+      "illa . Morem",
+      "illa: Morem"
+    ]
+  ],
+  "5.P2": [
+    [
+      "Anmiaduerto",
+      "Animaduerto"
+    ]
+  ],
+  "5.P3": [
+    [
+      "difficilior",
+      "difficiliore"
+    ],
+    [
+      "aduersari ae",
+      "aduersari ac"
+    ],
+    [
+      "euius",
+      "cuius"
+    ],
+    [
+      "praeseientiane",
+      "praescientiane"
+    ],
+    [
+      "laboretur, ae",
+      "laboretur, ac"
+    ],
+    [
+      "incuitabiliter",
+      "ineuitabiliter"
+    ],
+    [
+      "praestiteris",
+      "praestiterit"
+    ],
+    [
+      "indisereta",
+      "indiscreta"
+    ],
+    [
+      "sceleratus",
+      "sceleratius"
+    ],
+    [
+      "honorum",
+      "bonorum"
+    ],
+    [
+      "prousisae",
+      "prouisae"
+    ],
+    [
+      "firmi ter",
+      "firmiter"
+    ]
+  ],
+  "5.M4": [
+    [
+      "ingens",
+      "uigens"
+    ],
+    [
+      "uocaus",
+      "uocans"
+    ],
+    [
+      "ex teris",
+      "exteris"
+    ]
+  ],
+  "5.P4": [
+    [
+      "firmi ter",
+      "firmiter"
+    ],
+    [
+      "nee sensibus",
+      "nec sensibus"
+    ],
+    [
+      "praeuotio",
+      "praenotio"
+    ]
+  ],
+  "5.P5": [
+    [
+      "perfectumque",
+      "perfectiorique"
+    ],
+    [
+      "pro-ueniat",
+      "proueniat"
+    ],
+    [
+      "lationi",
+      "rationi"
+    ]
+  ],
+  "5.P6": [
+    [
+      "iutueamur",
+      "intueamur"
+    ],
+    [
+      "aeterni tus",
+      "aeternitas"
+    ],
+    [
+      "ae",
+      "ac"
+    ],
+    [
+      "implete",
+      "implere"
+    ],
+    [
+      "seeundum",
+      "secundum"
+    ],
+    [
+      "praescntiae",
+      "praesentiae"
+    ],
+    [
+      "uouit",
+      "nouit"
+    ],
+    [
+      "di uinum",
+      "diuinum"
+    ],
+    [
+      "uero considerat",
+      "uero considerata"
+    ],
+    [
+      "conprehendentimn",
+      "conprehendentium"
+    ]
+  ]
+}

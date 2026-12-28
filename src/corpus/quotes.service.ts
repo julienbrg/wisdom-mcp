@@ -31,13 +31,18 @@ interface Row {
 
 export class QuoteError extends Error {}
 
-/** Lowercased, without section markers, whitespace or punctuation; diacritics are kept. */
+/**
+ * Lowercased, without section markers, whitespace or punctuation; diacritics are kept. Latin
+ * editions write "brevem" or "breuem", "iam" or "jam", so v is read as u and j as i.
+ */
 export function canonical(text: string): string {
   return text
     .normalize('NFKC')
     .replace(/\(\d+(?:\.\d+)*\)/g, '')
     .toLowerCase()
-    .replace(/[\p{P}\p{S}\p{Z}\s]/gu, '');
+    .replace(/[\p{P}\p{S}\p{Z}\s]/gu, '')
+    .replace(/v/g, 'u')
+    .replace(/j/g, 'i');
 }
 
 function trigrams(text: string): Set<string> {
@@ -109,8 +114,15 @@ export class QuotesService {
     };
 
     // Trigrams within each run of letters, so an altered word still finds its neighbours.
-    const runs = quote.normalize('NFKC').split(/[\p{P}\p{S}\p{Z}\s]+/u);
-    const segments = new Set(runs.flatMap((r) => [...trigrams(r)]));
+    const runs = quote
+      .normalize('NFKC')
+      .toLowerCase()
+      .split(/[\p{P}\p{S}\p{Z}\s]+/u);
+    const spellings = runs.flatMap((r) => {
+      const folded = canonical(r);
+      return [r, folded, folded.replace(/u/g, 'v')];
+    });
+    const segments = new Set(spellings.flatMap((r) => [...trigrams(r)]));
     if (segments.size) {
       add(
         this.originals.all({

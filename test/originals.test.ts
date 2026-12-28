@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import { verseUnits } from '../dist/corpus/originals/gita.js';
 import { gitaRange, gitaVerses } from '../dist/corpus/originals/gita-verses.js';
 import { meditationsChapters } from '../dist/corpus/originals/meditations.js';
-import { group, parseStephanus, parseTei } from '../dist/corpus/originals/perseus.js';
+import { group, parseCards, parseStephanus, parseTei } from '../dist/corpus/originals/perseus.js';
+import { correct } from '../dist/corpus/originals/corrections.js';
 import { cleanVerse } from '../dist/corpus/originals/sefaria.js';
 import { paragraphsOf, versesOf } from '../dist/corpus/originals/suttacentral.js';
 
@@ -89,6 +90,40 @@ test('perseus: Bekker columns from page milestone to page milestone, a column re
       ['1110a', { path: '3.1', body: 'δή' }],
     ],
   );
+});
+
+test('perseus: a Latin edition keeps its verses, corrections and lacunae, not its notes', () => {
+  const xml = `<body><div type="edition"><div type="textpart" subtype="letter" n="1"><p>Magno
+<choice><sic>milli</sic> <corr>mihi</corr></choice> animo<note n="1"/> ue-<milestone n="5"/>
+nit,1<note>uenit <gap/> <hi>Hense</hi></note> <del>et</del> ait: <quote><l>Ferrum <add>acuant</add>^</l>
+<l>portis*.</l></quote> <gap reason="lost"/></p></div></div></body>`;
+  assert.deepEqual(
+    [...parseTei(xml, true)],
+    [['1', 'Magno mihi animo uenit, [et] ait:\nFerrum ⟨acuant⟩\nportis. * * *']],
+  );
+});
+
+test('perseus: a card is named by its first and last lines', () => {
+  const xml = `<body><div type="edition"><div type="textpart" subtype="book" n="1"><head>Liber</head>
+<milestone unit="card" n="1"/><l n="1">a</l><l n="2">b</l>
+<milestone unit="card" n="4"/><l n="3">c</l><l n="4">d</l></div>
+<div type="textpart" subtype="book" n="2"><milestone unit="card" n="1"/><l n="1">e</l><l>f</l>
+<l n="3a">g</l></div></div></body>`;
+  assert.deepEqual(
+    [...parseCards(xml)],
+    [
+      ['1.1-2', 'a\nb'],
+      ['1.3-4', 'c\nd'],
+      ['2.1-3', 'e\nf\ng'],
+    ],
+  );
+});
+
+test("perseus: a scan's misreading is corrected where it stands once, as a whole word", () => {
+  const corrections: Record<string, [string, string][]> = { '1.P1': [['nitro', 'uitro']] };
+  assert.equal(correct('1.P1', 'nitro nitroque', corrections), 'uitro nitroque');
+  assert.equal(correct('1.P2', 'nitro', corrections), 'nitro');
+  assert.throws(() => correct('1.P1', 'uitro', corrections), /1\.P1: "nitro" found 0 times/);
 });
 
 test('sefaria: paragraph markers and tags are dropped, ketiv and qere kept', () => {

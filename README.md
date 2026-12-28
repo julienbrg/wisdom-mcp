@@ -1,4 +1,4 @@
-[![Corpus](https://img.shields.io/badge/corpus-51%20texts%20%C2%B7%2069%2C700%20passages-45a2f8?labelColor=8c1c84)](#corpus)
+[![Corpus](https://img.shields.io/badge/corpus-57%20texts%20%C2%B7%2074%2C483%20passages-45a2f8?labelColor=8c1c84)](#corpus)
 [![CI](https://github.com/julienbrg/wisdom-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/julienbrg/wisdom-mcp/actions/workflows/ci.yml)
 [![NestJS](https://img.shields.io/badge/NestJS-v12-E0234E?logo=nestjs)](https://nestjs.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript)](https://www.typescriptlang.org/)
@@ -52,7 +52,7 @@ Over either rate limit, `/mcp` answers 429 with a JSON-RPC error and a `Retry-Af
 pnpm corpus:import
 ```
 
-This imports the 51 pilot works from the Wisdom Context Window, with their original-language texts, and its concept graph: 208 concepts, each with a summary, key passages and links to parallel, opposing, related and broader concepts. Downloads are cached in `CORPUS_CACHE`, so later runs work offline, and each run replaces the works and concepts it imports.
+This imports the 57 pilot works from the Wisdom Context Window, with their original-language texts, and its concept graph: 208 concepts, each with a summary, key passages and links to parallel, opposing, related and broader concepts. Downloads are cached in `CORPUS_CACHE`, so later runs work offline, and each run replaces the works and concepts it imports.
 
 The cached Wisdom Context Window dump is never downloaded again on its own. To see what changed on the site first:
 
@@ -117,6 +117,12 @@ The corpus badge at the top of this README is static: after an import changes th
 | Enneads                   | Kenneth Sylvan Guthrie     | ennead.treatise.chapter | First1KGreek (Volkmann)     |
 | Enneads                   | Stephen MacKenna           | ennead.treatise.chapter | First1KGreek (Volkmann)     |
 | Outlines of Pyrrhonism    | Mary Mills Patrick         | book.section            | First1KGreek (Mutschmann)   |
+| On the Nature of Things   | William Ellery Leonard     | book.lines              | Perseus                     |
+| Letters to Lucilius       | Richard M. Gummere         | letter.section          | Perseus (Gummere)           |
+| On Anger                  | Aubrey Stewart             | book.chapter            | Latin Wikisource            |
+| On Benefits               | Aubrey Stewart             | book.chapter            | Perseus (Basore)            |
+| On the Shortness of Life  | Aubrey Stewart             | chapter                 | Latin Wikisource (Basore)   |
+| Consolation of Philosophy | H. R. James                | book.prose or poem      | Perseus (Stewart, Rand)     |
 | Sermon on the Mount       | King James Version         | chapter:verse           | Perseus                     |
 | Ecclesiastes              | King James Version         | chapter:verse           | Sefaria                     |
 | Job                       | King James Version         | chapter:verse           | Sefaria                     |
@@ -138,6 +144,8 @@ Plato's works go by Stephanus section (`514a`), and their Greek is Burnet's, spl
 
 Aristotle's works go by Bekker column (`1094a`), and their Greek is Bywater's Ethics and Ross's Metaphysics, Politics and Rhetoric, split at the Bekker page milestones of the Perseus edition. The translations are aligned in `data/alignments/<work>.json` like Plato's, on the milestones of the Perseus English translation (Rackham, Tredennick, Freese); where Ellis prints a column in brackets (`[1256a]`) near where the alignment puts it, his mark wins. A passage over several columns takes a range (`1094a-b`, `1094b-1095a`). Ross's Metaphysics is a scan: its page heads and stray letters are flagged `is_apparatus`, and its footnotes, found by their marks and citations and by sharing no words with Tredennick's translation, are left out by `null` anchors. Diogenes Laertius and the letters of Epicurus go by book and section (`10.124`), aligned on Hicks's translation; the Outlines of Pyrrhonism the same way (`1.12`), on Bury's in First1KGreek, with Mutschmann's Greek from First1KGreek. Long's selection from the Discourses goes by chapter (`1.1`), the finest unit his translation shares with the Greek, and his Encheiridion by Encheiridion section (`Ench. 5`), his L covering the Greek 50 and 51. The Enneads go by ennead, treatise and chapter (`1.6.9`), with Volkmann's Greek from First1KGreek: Guthrie's chapter numbers are read where they agree with Volkmann's, and his treatises 3.5, 3.7, 3.9, 4.3, 6.1, 6.4 and 6.8, which divide some chapters otherwise, are mapped onto Volkmann's by hand; MacKenna's scan is aligned on Guthrie's chapters, and his own chapter numbers win where the OCR reads them a few paragraphs away at most. Burnet's Early Greek Philosophy is left out: it is mostly Burnet's own account, and its fragments have no open Greek edition to take them from.
 
+The Latin works go by the numbers their translations print: Seneca's letters by section (`47.1`, `1.2-3`), his On Benefits, On Anger and On the Shortness of Life by chapter (`3.17`, `7`), and Boethius by prose chapter or poem (`2.P4`, `2.M5`). Leonard's Lucretius has no numbers, so it is aligned in `data/alignments/on-the-nature-of-things.json` on the cards of the Perseus edition, runs of lines (`3.830-869`); where he follows an editor who moves lines, a passage takes a wider range, or two (`1.136-145, 1.50-61`). Editors' deletions are in [ ] and their additions in ⟨ ⟩. The Latin of Perseus's Letters, On Benefits and Boethius is a scan with misreadings (_eum_ for _cum_, _aha_ for _alia_), corrected in `data/corrections/<work>.json`: per unit, the words as printed there and as they should read, each of which must be found exactly once or the import fails. Most were confirmed on another scan of the same edition and on an independent text; some misreadings may remain. `check_quote` reads v as u and j as i, so either spelling of a Latin quote is found.
+
 Ecclesiastes, Job, Proverbs and Psalms go by KJV chapter and verse, and their Hebrew is Sefaria's Miqra according to the Masorah. Where the KJV numbers verses differently, each verse takes the Hebrew one it translates: the Hebrew counts most psalm titles as a verse, or two, which the KJV leaves unnumbered and the Wisdom Context Window leaves out, Ecclesiastes 5:1 is the Hebrew 4:17, and Job 41:1-8 the Hebrew 40:25-32. Pirkei Avot keeps Gorfinkle's saying numbers (`2:5`), which follow Taylor's, and each saying takes the mishnayot of Sefaria's Torat Emet edition it falls in (`2:4`), or a range of them (`5:8-9`). His notes, and the sayings recited before and after each chapter (“All Israel have a portion…”, “Rabbi Chanania…”), are flagged `is_apparatus`.
 
 ### Transcriptions
@@ -151,6 +159,7 @@ Ecclesiastes, Job, Proverbs and Psalms go by KJV chapter and verse, and their He
 | Ancient Hebrew (`hbo`)    | SBL general-purpose style, read from the points: v, kh, f for spirants, dagesh forte doubled     |
 | Sanskrit (`san`)          | IAST                                                                                             |
 | Pali (`pli`)              | None, already in Latin script                                                                    |
+| Latin (`lat`)             | None                                                                                             |
 
 Pinyin libraries guess polyphones from modern usage, which is often wrong for classical texts: 不亦說乎 is _bù yì yuè hū_, not _shuō_. So every occurrence of a polyphone whose classical reading depends on its sense (說, 樂, 為, 好, 惡, 知, 行, 長, 見, 食…) takes its reading from `data/pinyin/<work>.json`, keyed by reference and character position. The import fails and lists every occurrence that has no reviewed reading.
 
@@ -208,7 +217,7 @@ pnpm eval
 
 This runs `search_passages` on each situation in `test/eval/situations.json` and reports Recall@10: the share of the passages judged relevant that appear in the first 10 hits, per situation and on average. It needs a built corpus and `MISTRAL_API_KEY`, so it is not part of CI. Run it before each launch; the target is 0.7.
 
-The set has 88 situations written as a person would ask them, each with 3 to 6 passages judged relevant by hand, at most 3 per work since search returns at most 3 hits per work. A hit counts only if it is the same passage, not another passage of the same reference.
+The set has 94 situations written as a person would ask them, each with 3 to 6 passages judged relevant by hand, at most 3 per work since search returns at most 3 hits per work. A hit counts only if it is the same passage, not another passage of the same reference.
 
 | Date       | Recall@10 | Situations |
 | ---------- | --------- | ---------- |
@@ -249,7 +258,7 @@ No IP address, client name or session id is stored. After 30 days, a job that ru
 ## Credits
 
 - [Kevin Owocki](https://github.com/owocki), for the [Wisdom Context Window](https://wisdom.owocki.com/): the corpus of texts, summaries and concept graph this server searches.
-- [Chinese Wikisource](https://zh.wikisource.org/), [Perseus Digital Library](https://www.perseus.tufts.edu/), [SuttaCentral](https://suttacentral.net/), [Sefaria](https://www.sefaria.org/) and the [gita/gita](https://github.com/gita/gita) dataset, for the original-language texts.
+- [Chinese](https://zh.wikisource.org/) and [Latin Wikisource](https://la.wikisource.org/), [Perseus Digital Library](https://www.perseus.tufts.edu/), [SuttaCentral](https://suttacentral.net/), [Sefaria](https://www.sefaria.org/) and the [gita/gita](https://github.com/gita/gita) dataset, for the original-language texts.
 - 陸德明《經典釋文》, 朱熹《四書章句集注》 and 殷敬順's 列子釋文 (四庫全書本), as transcribed on Chinese Wikisource, and [ytenx](https://github.com/BYVoid/ytenx) by BYVoid, for the 廣韻 sound classes behind the pinyin readings.
 - [pinyin-pro](https://github.com/zh-lx/pinyin-pro), for the base pinyin.
 - [sqlite-vec](https://github.com/asg017/sqlite-vec) by Alex Garcia, for vector search inside SQLite.

@@ -321,6 +321,100 @@ function pirkeiAvot(): Scheme {
   };
 }
 
+// Stewart's Seneca numbers his chapters in each book; the first may have no number, or its number a
+// block of its own. The Dialogues print page numbers in braces ("{50}") and notes after each book,
+// and On Benefits has its notes in the text, in brackets.
+const stewart = (start: RegExp) => (): Scheme => {
+  let book = 0;
+  let ch = 0;
+  let notes = false;
+  return {
+    start,
+    read(piece) {
+      const head = piece.match(/^book ([IVX]+)\.$/i);
+      if (head) [book, ch, notes] = [roman(head[1]), 1, false];
+      notes ||= /^\[\d+\] /.test(piece);
+      if (head || notes || /^(?:\{\d+\}|[\s*]+)$/.test(piece)) return { heading: true };
+      const m = piece.match(/^([IVXL]+)\.(?:\s+|$)/);
+      const n = m ? roman(m[1]) : 0;
+      let text = piece;
+      if (m && (n === ch + 1 || n === ch)) {
+        ch = n;
+        text = piece.slice(m[0].length);
+      }
+      text = text.replace(/\{\d+\}\s?|\s?\[[^\]]*\]/g, '');
+      return text ? { text } : { heading: true };
+    },
+    ref() {
+      const unit = book ? `${book}.${ch}` : `${ch}`;
+      return ch ? { ref: unit, refUnit: unit } : null;
+    },
+  };
+};
+
+// Gummere's sections are numbered within each letter, several to a block at times. His notes
+// follow the letter, which ends with "Farewell", but for letter 87.
+function lucilius(): Scheme {
+  let letter = 0;
+  let secs: [number, number] | null = null;
+  let ended = false;
+  return {
+    start: /^## Letter 1$/,
+    read(piece) {
+      const head = piece.match(/^## (?:Letter (\d+))?/);
+      if (head) [letter, secs, ended] = [+(head[1] ?? 0), null, !head[1]];
+      ended ||= letter === 87 && piece.startsWith('i.e., on my journey');
+      if (head || ended) return { heading: true };
+      let last = secs?.[1] ?? 0;
+      const starts = piece.startsWith(`${last + 1}.`);
+      if (!last && !starts) return { heading: true };
+      const first = starts ? last + 1 : last;
+      let text = '';
+      let rest = piece;
+      for (;;) {
+        const next = rest.match(new RegExp(`(?:^|(?<=\\s))${last + 1}\\.(?!\\d)\\s*`));
+        if (!next) break;
+        text += rest.slice(0, next.index);
+        rest = rest.slice(next.index! + next[0].length);
+        last++;
+      }
+      text += rest;
+      ended = /Farewell\W*$/.test(piece);
+      // Letter 108's last section has no number.
+      if (ended && letter === 108) last = 39;
+      secs = [first, last];
+      return { text };
+    },
+    ref() {
+      if (!letter || !secs) return null;
+      const [from, to] = secs;
+      const unit = from === to ? `${letter}.${from}` : `${letter}.${from}-${to}`;
+      return { ref: unit, refUnit: unit };
+    },
+  };
+}
+
+// James numbers the prose chapters ("IV.") and the songs ("SONG IV.") of each book: "1.P4" and
+// "1.M4". Each book opens with a summary, and notes follow a chapter.
+function consolation(): Scheme {
+  let book = 0;
+  let unit = '';
+  return {
+    start: /^BOOK I\.$/,
+    end: /^EPILOGUE\.$/,
+    read(piece) {
+      const head = piece.match(/^BOOK ([IV]+)\.$/);
+      const m = piece.match(/^(SONG )?([IVX]+)\.(?:\[[A-Z]\])?$/);
+      if (head) [book, unit] = [roman(head[1]), ''];
+      else if (m) unit = `${book}.${m[1] ? 'M' : 'P'}${roman(m[2])}`;
+      else if (piece === 'FOOTNOTES:') unit = '';
+      const text = piece.replace(/\[[A-Z]\]/g, '');
+      return head || m || !LOWER.test(text) ? { heading: true } : { text };
+    },
+    ref: () => (unit ? { ref: unit, refUnit: unit } : null),
+  };
+}
+
 const SCHEMES: Record<string, () => Scheme> = {
   'tao-te-ching': taoTeChing,
   analects,
@@ -335,6 +429,11 @@ const SCHEMES: Record<string, () => Scheme> = {
   proverbs: bible,
   psalms: bible,
   'pirkei-avot': pirkeiAvot,
+  'letters-to-lucilius': lucilius,
+  'on-benefits': stewart(/^BOOK I\.$/),
+  'on-anger': stewart(/^Book I\.$/),
+  'on-the-shortness-of-life': stewart(/^I\. The greater part of mankind/),
+  'consolation-of-philosophy': consolation,
 };
 
 // Texts with no numbers, where each Chinese paragraph is followed by Legge's translation of it.
@@ -401,6 +500,8 @@ interface Layout {
   /** A section left out, from the first heading up to the second. */
   skip?: [RegExp, RegExp];
   apparatus(text: string, raw: string): boolean;
+  /** What a block says, without what the edition prints around it. */
+  clean?(raw: string): string;
   /**
    * A scan's footnotes, which run from the first one on a page to the next page head, but for the
    * blocks of text that open like a note by margin noise, or follow one the scan misplaced.
@@ -600,6 +701,12 @@ const ANCHORED: Record<string, Layout> = {
     /^(?:NOTE ON THE ORDER OF THE TRACTATES|ACKNOWLEDGEMENTS?$)/,
     /^THE \w+:? ENNEAD$/,
   ]),
+  // Titles are not indented, and rows of asterisks stand for lacunae, some right above a verse.
+  'on-the-nature-of-things': {
+    start: /^Mother of Rome, delight of Gods/,
+    apparatus: (text, raw) => !raw.startsWith(' ') || !text,
+    clean: (raw) => raw.replace(/^ *\*+ *(?:\n|$)/gm, ''),
+  },
   'outlines-of-pyrrhonism': {
     start: /^It is probable that those who seek after anything/,
     apparatus: (text) => !LOWER.test(text) || /^_.*_$/.test(text),
@@ -624,6 +731,13 @@ function span(from: string, to: string): string {
       throw new Error(`no range from ${from} to ${to}`);
     return `${from}-${t[1] === f[1] ? t[2] : to}`;
   }
+  // Cards of a poem, named by their lines: "1.62-79" to "1.80-101" is "1.62-101".
+  const cards = [from, to].map((u) => u.match(/^(\d+)\.(\d+)-(\d+)$/));
+  if (cards[0] && cards[1]) {
+    const [[, book, first], [, book2, , last]] = cards as RegExpMatchArray[];
+    if (book !== book2 || +last <= +first) throw new Error(`no range from ${from} to ${to}`);
+    return `${book}.${first}-${last}`;
+  }
   const [, prefix, a] = from.match(/^(.*?)(\d+)$/)!;
   const [, prefix2, b] = to.match(/^(.*?)(\d+)$/)!;
   if (prefix !== prefix2 || +b <= +a) throw new Error(`no range from ${from} to ${to}`);
@@ -636,7 +750,8 @@ function span(from: string, to: string): string {
  */
 export function anchored(workId: string, blocks: string[], anchors: Anchor[]): Segment[] {
   const layout = ANCHORED[workId];
-  const texts = blocks.map(squash);
+  const cleaned = blocks.map((b) => layout.clean?.(b) ?? b);
+  const texts = cleaned.map(squash);
   const start = texts.findIndex((t) => layout.start.test(t));
   if (start < 0) throw new Error(`${workId}: main text start not found`);
   let k = 0;
@@ -681,7 +796,7 @@ export function anchored(workId: string, blocks: string[], anchors: Anchor[]): S
       }
       if (!left && unit) ref = from === unit ? unit : span(from!, unit);
     }
-    return { n, part: 0, raw, text: raw, ref, refUnit: ref, apparatus: !ref };
+    return { n, part: 0, raw, text: cleaned[n], ref, refUnit: ref, apparatus: !ref };
   });
   if (k < anchors.length) throw new Error(`${workId}: anchor not found: ${anchors[k].join(' ')}`);
   return segments;

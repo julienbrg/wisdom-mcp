@@ -9,19 +9,23 @@ function seed() {
     insert into works (id, author, title, original_title, original_language, tradition) values
       ('tao', 'Laozi', 'Tao Te Ching', '道德經', 'lzh', 'chinese'),
       ('med', 'Marcus Aurelius', 'Meditations', 'Τὰ εἰς ἑαυτόν', 'grc', 'stoic'),
-      ('ecc', 'Qoheleth', 'Ecclesiastes', 'קֹהֶלֶת', 'hbo', 'abrahamic');
+      ('ecc', 'Qoheleth', 'Ecclesiastes', 'קֹהֶלֶת', 'hbo', 'abrahamic'),
+      ('ira', 'Seneca', 'On Anger', 'De ira', 'lat', 'stoic');
     insert into texts (id, work_id, translator, year, language) values
       ('tao:legge', 'tao', 'James Legge', 1891, 'en'),
       ('med:casaubon', 'med', 'Meric Casaubon', 1634, 'en'),
-      ('ecc:kjv', 'ecc', 'King James Version', 1611, 'en');
+      ('ecc:kjv', 'ecc', 'King James Version', 1611, 'en'),
+      ('ira:stewart', 'ira', 'Aubrey Stewart', 1889, 'en');
     insert into passages (id, text_id, work_id, position, ref, ref_unit, raw, body) values
       ('tao:228', 'tao:legge', 'tao', 1, '63.1', '63', 'x', 'It is the way of the Tao to act without acting.'),
       ('tao:229', 'tao:legge', 'tao', 2, '63.2', '63', 'x', 'He recompenses injury with kindness.'),
       ('med:54', 'med:casaubon', 'med', 0, '1.1', '1', 'x', 'Of my grandfather Verus I have learned to be gentle and meek.'),
-      ('ecc:1', 'ecc:kjv', 'ecc', 0, '7:1', '7.1', 'x', 'A good name is better than precious ointment; and the day of death than the day of one''s birth.');
+      ('ecc:1', 'ecc:kjv', 'ecc', 0, '7:1', '7.1', 'x', 'A good name is better than precious ointment; and the day of death than the day of one''s birth.'),
+      ('ira:1', 'ira:stewart', 'ira', 0, '1.1', '1.1', 'x', 'A short madness.');
     insert into originals (work_id, ref_unit, language, body, source_url, license) values
       ('tao', '63', 'lzh', '為無為，事無事，味無味。大小多少，報怨以德。', 'https://zh.wikisource.org/', 'CC BY-SA 4.0'),
-      ('med', '1', 'grc', '(1.1) Παρὰ τοῦ πάππου Οὐήρου τὸ καλόηθες καὶ ἀόργητον. (2.1) Παρὰ τῆς δόξης καὶ μνήμης.', 'https://www.perseus.tufts.edu/', 'CC BY-SA 3.0');
+      ('med', '1', 'grc', '(1.1) Παρὰ τοῦ πάππου Οὐήρου τὸ καλόηθες καὶ ἀόργητον. (2.1) Παρὰ τῆς δόξης καὶ μνήμης.', 'https://www.perseus.tufts.edu/', 'CC BY-SA 3.0'),
+      ('ira', '1.1', 'lat', '(1) breuem insaniam, iam uix ⟨iuvat⟩', 'https://la.wikisource.org/', 'CC BY-SA 4.0');
     insert into originals_fts (originals_fts) values ('rebuild');
     insert into passages_fts (passages_fts) values ('rebuild');
   `);
@@ -32,6 +36,17 @@ test('canonical drops whitespace, punctuation and section markers but keeps diac
   assert.equal(canonical('為無為， 事無事。'), '為無為事無事');
   assert.equal(canonical('(1.1) Παρὰ τοῦ πάππου'), 'παρὰτοῦπάππου');
   assert.equal(canonical('A good  name, is "better"!'), 'agoodnameisbetter');
+});
+
+test('a Latin quote is found whether it writes u or v, i or j', () => {
+  const service = seed();
+  for (const quote of ['brevem insaniam', 'BREVEM', 'jam vix iuuat', 'breuem insaniam iam uix']) {
+    assert.deepEqual(
+      service.check(quote).exact.map((m) => m.id),
+      ['ira:1'],
+      quote,
+    );
+  }
 });
 
 test('an exact Chinese quote returns its reference whatever the punctuation', () => {

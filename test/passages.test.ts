@@ -89,3 +89,32 @@ test('read cuts the aid translation first, then the original, within about 6,000
   assert.match(text, /Preacher\.\n\[Cut at a sentence boundary; reference 7\.1 continues\.\]/);
   assert.match(text, /\[Aid translation left out to stay within the size limit\.\]/);
 });
+
+test('read gives a work written in English once, as the original', () => {
+  const db = seed();
+  const text = 'The mass of men lead lives of quiet desperation. ';
+  db.exec(`
+    insert into works (id, author, title, original_language, tradition)
+      values ('walden', 'Thoreau', 'Walden', 'en', 'transcendentalist');
+    insert into texts (id, work_id, year, language) values ('walden:original', 'walden', 1854, 'en');
+    insert into passages (id, text_id, work_id, position, ref, ref_unit, raw, body)
+      values ('walden:23', 'walden:original', 'walden', 0, 'Economy 11', 'Economy 11', 'x', 'x');`);
+  db.prepare(
+    `insert into originals (work_id, ref_unit, language, body, source_url, license)
+     values ('walden', 'Economy 11', 'en', ?, 'https://www.gutenberg.org/ebooks/205', 'Public domain')`,
+  ).run(text.repeat(400).trim());
+  const passages = new PassagesService(db);
+
+  const alone = passages.read(['walden:23']);
+  assert.equal(alone.truncated, false);
+  assert.equal(countWords(alone.text.split('ORIGINAL (quote this)\n')[1].split('\n')[0]), 3600);
+  assert.match(alone.text, /^Thoreau, Walden, Economy 11\n/);
+  assert.match(alone.text, /Original language: English\./);
+  assert.match(alone.text, /Passages written in English need no translation/);
+  assert.doesNotMatch(alone.text, /AID TRANSLATION|Aid translation|No authorised/);
+
+  const mixed = passages.read(['walden:23', 'tao:228']).text;
+  assert.match(mixed, /AID TRANSLATION \(James Legge/);
+  assert.match(mixed, /is stored for the passages in other languages: translate/);
+  assert.match(mixed, /Passages written in English need no translation/);
+});

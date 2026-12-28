@@ -970,4 +970,13 @@ export const PILOT_WORKS: Work[] = [
     year: 1894,
     source: 'https://www.gutenberg.org/ebooks/35895',
   },
+  {
+    ...ENGLISH_WORK,
+    id: 'light-of-the-soul',
+    author: 'Alice A. Bailey',
+    title: 'The Light of the Soul',
+    tradition: 'hermetic-esoteric',
+    year: 1927,
+    source: 'https://archive.org/details/lightofsoulitssc00pata',
+  },
 ];

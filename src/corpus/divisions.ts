@@ -713,4 +713,14 @@ export const ENGLISH: Record<string, () => Divisions> = {
       corrected: true,
     };
   },
+
+  // A sutra and its commentary are one unit. The file holds the text three times; one is kept.
+  'light-of-the-soul': () => ({
+    start: /./,
+    cut: true,
+    whole: true,
+    read: () => 'text',
+    clean: unpaged,
+    corrected: true,
+  }),
 };

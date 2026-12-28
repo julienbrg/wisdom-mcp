@@ -357,6 +357,24 @@ export const ENGLISH: Record<string, () => Divisions> = {
     };
   },
 
+  'book-of-tea': () => ({
+    start: /^I\. The Cup of Humanity$/,
+    read(text) {
+      const chapter = chapterNumeral(text, /^([IVX]+)\. [A-Z][\w -]+\.?$/);
+      return chapter ? { open: `${chapter}` } : 'text';
+    },
+    join: dotted,
+  }),
+
+  bushido: () => ({
+    start: /^BUSHIDO AS AN ETHICAL SYSTEM\.$/,
+    end: /^明治/,
+    notes: [/^\[Footnote \d+:/, () => true],
+    read: (text) =>
+      LOWER.test(text) ? 'text' : { open: titled(text).replace('Sword the', 'Sword, the') },
+    clean: (raw) => raw.replace(/\*(?: \*)+/g, '…'),
+  }),
+
   'essentials-of-mysticism': () => ({
     start: /^THE ESSENTIALS OF MYSTICISM$/,
     end: /^PRINTED IN GREAT BRITAIN/,

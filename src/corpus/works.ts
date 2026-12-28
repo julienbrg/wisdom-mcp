@@ -832,4 +832,22 @@ export const PILOT_WORKS: Work[] = [
     year: 1929,
     source: 'https://archive.org/details/in.ernet.dli.2015.217317',
   },
+  {
+    ...ENGLISH_WORK,
+    id: 'book-of-tea',
+    author: 'Okakura Kakuzō',
+    title: 'The Book of Tea',
+    tradition: 'japanese',
+    year: 1906,
+    source: 'https://www.gutenberg.org/ebooks/769',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'bushido',
+    author: 'Inazō Nitobe',
+    title: 'Bushido: The Soul of Japan',
+    tradition: 'japanese',
+    year: 1899,
+    source: 'https://www.gutenberg.org/ebooks/12096',
+  },
 ];

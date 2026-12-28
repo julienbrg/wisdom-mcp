@@ -894,4 +894,15 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://doi.org/10.3390/philosophies11050161',
     license: 'CC BY 4.0',
   },
+  {
+    ...ENGLISH_WORK,
+    id: 'iit-4-0',
+    author: 'Larissa Albantakis, Giulio Tononi et al.',
+    title:
+      'Integrated Information Theory (IIT) 4.0: Formulating the Properties of Phenomenal Existence in Physical Terms',
+    tradition: 'consciousness-science',
+    year: 2023,
+    source: 'https://doi.org/10.1371/journal.pcbi.1011465',
+    license: 'CC BY 4.0',
+  },
 ];

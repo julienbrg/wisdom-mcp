@@ -542,4 +542,16 @@ export const ENGLISH: Record<string, () => Divisions> = {
       join: (d, p) => (d === 'Abstract' ? d : `${d} ¶${p}`),
     };
   },
+
+  'iit-4-0': () => ({
+    start: /./,
+    cut: true,
+    read: (text) => (page(text) ? 'apparatus' : 'text'),
+    clean: (raw) =>
+      printed(raw.replace(/(?:^|\n)PLOS COMPUTATIONAL BIOLOGY\n[^]*/, '')).replace(
+        'causeeffect',
+        'cause–effect',
+      ),
+    hyphenated: true,
+  }),
 };

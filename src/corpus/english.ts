@@ -33,6 +33,8 @@ export interface Divisions {
   corrected?: boolean;
   /** Units in `data/divisions/<work>.json`, for a text whose blocks are not paragraphs. */
   cut?: boolean;
+  /** Blocks left out, first and last, in `data/apparatus/<work>.json`. */
+  left?: boolean;
   /** Joins a division and a paragraph number. */
   join?: (division: string, paragraph: number) => string;
 }
@@ -155,6 +157,7 @@ export function english(workId: string, blocks: string[], divisions: Divisions):
     ? cutBlocks(workId, blocks, load<Cut[]>('divisions', workId))
     : blocks.map((raw, n) => ({ n, part: 0, raw }));
   const corrections = divisions.corrected ? loadCorrections(workId) : {};
+  const left = divisions.left ? load<[first: number, last: number][]>('apparatus', workId) : [];
   const rejoin = hyphenated ? dehyphenator(blocks) : (s: string) => s;
   const cleaned = pieces.map((p) => {
     const text = rejoin(divisions.clean?.(p.raw) ?? p.raw);
@@ -174,6 +177,7 @@ export function english(workId: string, blocks: string[], divisions: Divisions):
     started ||= start.test(text);
     ended ||= started && !!end?.test(text);
     if (!started || ended) return out(p);
+    if (left.some(([first, last]) => p.n >= first && p.n <= last)) return out(p);
     if (skip?.[0].test(text)) skipping = true;
     else if (skip?.[1].test(text)) skipping = false;
     if (skipping) return out(p);

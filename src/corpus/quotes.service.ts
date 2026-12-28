@@ -12,7 +12,7 @@ export interface QuoteMatch {
   title: string;
   ref: string;
   text: 'original' | 'translation';
-  /** Share of the quote's character trigrams found in the passage, from 0 to 1. */
+  /** 1 for an exact match, or the share of the quote's character trigrams found close together. */
   score: number;
 }
 
@@ -23,6 +23,9 @@ export interface QuoteCheck {
 
 interface Row {
   id: string | null;
+  work: string;
+  unit: string;
+  language: string;
   author: string;
   title: string;
   ref: string;
@@ -52,6 +55,21 @@ function trigrams(text: string): Set<string> {
   return set;
 }
 
+/**
+ * The largest share of the trigrams found close together. A long text holds most of them
+ * somewhere, so they count only within twice the length of the quote; never 1, as it isn't exact.
+ */
+function similarity(body: string, grams: Set<string>, length: number): number {
+  let best = 0;
+  for (let at = 0; at === 0 || at + length < body.length; at += length) {
+    const near = body.slice(at, at + 2 * length);
+    let found = 0;
+    for (const g of grams) if (near.includes(g)) found++;
+    best = Math.max(best, found / grams.size);
+  }
+  return Math.min(best, 0.99);
+}
+
 const phrase = (s: string) => `"${s.replace(/"/g, '""')}"`;
 
 @Injectable()
@@ -66,6 +84,7 @@ export class QuotesService {
                where p.work_id = o.work_id and p.ref_unit = o.ref_unit
                  and p.is_apparatus = 0 and t.quotable = 1
                order by p.position limit 1) as id,
+              o.work_id as work, o.ref_unit as unit, w.original_language as language,
               w.author, w.title, o.ref_unit as ref, o.body
        from originals_fts
        join originals o on o.id = originals_fts.rowid
@@ -75,7 +94,8 @@ export class QuotesService {
        limit @limit`,
     );
     this.translations = db.prepare<{ match: string; work: string | null; limit: number }, Row>(
-      `select p.id, w.author, w.title, coalesce(p.ref, p.ref_unit) as ref, p.body
+      `select p.id, p.work_id as work, p.ref_unit as unit, w.original_language as language,
+              w.author, w.title, coalesce(p.ref, p.ref_unit) as ref, p.body
        from passages_fts
        join passages p on p.rowid = passages_fts.rowid
        join texts t on t.id = p.text_id
@@ -101,14 +121,15 @@ export class QuotesService {
 
     const matches: QuoteMatch[] = [];
     const seen = new Set<string>();
-    const add = (rows: Row[], text: QuoteMatch['text']) => {
+    const add = (rows: Row[], stored: QuoteMatch['text']) => {
       for (const r of rows) {
-        if (!r.id || seen.has(`${text}\0${r.id}`)) continue;
-        seen.add(`${text}\0${r.id}`);
+        // The passages of a work written in English are its original, already matched by unit.
+        const text = r.language === 'en' ? 'original' : stored;
+        const key = text === 'original' ? `${r.work}\0${r.unit}` : r.id;
+        if (!r.id || !key || seen.has(key)) continue;
+        seen.add(key);
         const body = canonical(r.body);
-        let found = 0;
-        for (const g of grams) if (body.includes(g)) found++;
-        const score = body.includes(q) ? 1 : found / grams.size;
+        const score = body.includes(q) ? 1 : similarity(body, grams, q.length);
         matches.push({ id: r.id, author: r.author, title: r.title, ref: r.ref, text, score });
       }
     };

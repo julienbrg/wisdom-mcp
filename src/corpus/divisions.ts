@@ -295,6 +295,43 @@ export const ENGLISH: Record<string, () => Divisions> = {
     };
   },
 
+  'raja-yoga': () => {
+    let sutras = 0;
+    let aphorism = 0;
+    return {
+      start: /^RÂJA YOGA$/,
+      end: /^APPENDIX\.$/,
+      read(text) {
+        const chapter = chapterNumeral(text, /^CHAPTER ([IVX]+)\.?$/);
+        if (/^PATANJALI’S$/.test(text)) sutras = -1;
+        if (sutras === -1 && text === 'INTRODUCTION.') return { open: 'Aphorisms, introduction' };
+        if (chapter) {
+          [sutras, aphorism] = [sutras ? chapter : 0, 0];
+          return { open: sutras ? null : `${chapter}` };
+        }
+        if (!LOWER.test(text.replace('â', '')) || /^\*/.test(text)) return 'apparatus';
+        const m = sutras > 0 && text.match(/^(\d+)[.,]? /);
+        if (m && +m[1] === aphorism + 1) {
+          return { open: `Sutra ${sutras}.${++aphorism}`, text: true };
+        }
+        return 'text';
+      },
+      clean: (raw) =>
+        unspaced(raw)
+          .replace(/(?<=\d[.,]?)\t/g, ' ')
+          .replace(/\t */g, ' ')
+          .replace(/ +(?=[;:?!,.])/g, '')
+          .replace(/(?<=“) +/g, '')
+          .replace(/(?<=\b[Pp]uru)[śfs]?ṣ?(?=as?\b)/g, 'ṣ')
+          .replace(/\bSuumnâ+/g, 'Suṣumnâ')
+          .replace(/(?<=\bPrâ)(?:ii)?(?=a\b)/g, 'ṇ')
+          .replace(/(?<=\bYogî)(?=[a-z]{2}|a\b)/g, ' '),
+      opening: (text) => text.replace(/^\d+[.,]? */, ''),
+      corrected: true,
+      join: (d, p) => (/^\d/.test(d) ? dotted(d, p) : /intro/.test(d) ? `${d} ${p}` : d),
+    };
+  },
+
   'essentials-of-mysticism': () => ({
     start: /^THE ESSENTIALS OF MYSTICISM$/,
     end: /^PRINTED IN GREAT BRITAIN/,

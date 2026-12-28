@@ -814,4 +814,13 @@ export const PILOT_WORKS: Work[] = [
     year: 1929,
     source: 'https://archive.org/details/processrealityes00whit_1',
   },
+  {
+    ...ENGLISH_WORK,
+    id: 'raja-yoga',
+    author: 'Swami Vivekananda',
+    title: 'Râja Yoga',
+    tradition: 'indian',
+    year: 1896,
+    source: 'https://archive.org/details/raajayogabeingle00viveuoft',
+  },
 ];

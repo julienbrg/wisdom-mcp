@@ -36,10 +36,24 @@ function emerson(start: RegExp, title: RegExp, end?: RegExp): Divisions {
   };
 }
 
+const WALDEN =
+  /^(?:Economy|Where I Lived, and What I Lived For|Reading|Sounds|Solitude|Visitors|The Bean-Field|The Village|The Ponds|Baker Farm|Higher Laws|Brute Neighbors|House-Warming|Former Inhabitants and Winter Visitors|Winter Animals|The Pond in Winter|Spring|Conclusion)$/;
+
 /** Each work's divisions, made anew for each reading, since they count as they go. */
 export const ENGLISH: Record<string, () => Divisions> = {
   'emerson-essays-first-series': () =>
     emerson(/^HISTORY$|^I\. HISTORY$/, /^[IVX]+\. ([^\p{Ll}]+)$/u),
 
   'emerson-essays-second-series': () => emerson(/^THE POET\.$/, /^(?![IVX]+\. )([A-Z’ ,-]+\.)$/),
+
+  walden: () => ({
+    start: /^Economy$/,
+    read(text) {
+      if (/^(?:COMPLEMENTAL VERSES|THE END)$/.test(text)) return { open: null };
+      if (text === 'ON THE DUTY OF CIVIL DISOBEDIENCE') return { open: 'Civil Disobedience' };
+      if (RULE.test(text) || /^walden_pond_map$/.test(text)) return 'apparatus';
+      return WALDEN.test(text) ? { open: text } : 'text';
+    },
+    clean: (raw) => raw.replace(/\s\*(?: +\*)+(?=\s|$)/g, ''),
+  }),
 };

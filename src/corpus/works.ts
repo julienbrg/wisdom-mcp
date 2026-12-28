@@ -733,4 +733,13 @@ export const PILOT_WORKS: Work[] = [
     year: 1844,
     source: 'https://www.gutenberg.org/ebooks/2945',
   },
+  {
+    ...ENGLISH_WORK,
+    id: 'walden',
+    author: 'Henry David Thoreau',
+    title: 'Walden, and On the Duty of Civil Disobedience',
+    tradition: 'western-modern',
+    year: 1854,
+    source: 'https://www.gutenberg.org/ebooks/205',
+  },
 ];

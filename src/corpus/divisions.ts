@@ -224,7 +224,9 @@ export const ENGLISH: Record<string, () => Divisions> = {
           .replace(/\\/g, '')
           .replace(/---/g, '—')
           .replace(/\*/g, '')
-          .replace(/\u00a0/g, ' '),
+          .replace(/\u00a0/g, ' ')
+          .replace(/(?<=\p{Ll}{3}\.)(?=\p{Lu}\p{Ll})/gu, ' ')
+          .replace(/(?<=\b(?:by|the))\.(?= \p{Ll})|(?<=\bpsycho-) /gu, ''),
       hyphenated: true,
       join: (d, p) => (/^\d/.test(d) ? dotted(d, p) : `${d} ${p}`),
     };

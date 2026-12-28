@@ -132,6 +132,27 @@ test('get_concept maps key passages in the corpus to passage ids and lists the o
   assert.equal(concepts.get('wu-wei').passages[0].id, null);
 });
 
+test('a key passage in a block cut in parts is the part that holds the quote', async () => {
+  const db = corpusDb();
+  await importConcepts(db, conceptsCache());
+  const part = db.prepare(
+    `insert into passages (id, text_id, work_id, position, ref, ref_unit, raw, body, is_apparatus)
+     values (?, 'tao-te-ching:legge', 'tao-te-ching', ?, ?, '37', 'r', ?, ?)`,
+  );
+  part.run('tao-te-ching:1b', 2, '37.2', 'The Tao does nothing,\nyet', 0);
+  part.run('tao-te-ching:10', 3, '40.1', 'nothing is undone', 0);
+  const id = () => new ConceptsService(db).get('wu-wei').passages[0].id;
+  assert.equal(id(), 'tao-te-ching:1');
+
+  const quote = db.prepare(`update concept_passages set quote = ? where idx = 1`);
+  quote.run('does nothing, yet');
+  assert.equal(id(), 'tao-te-ching:1b');
+  quote.run('nothing is undone');
+  assert.equal(id(), 'tao-te-ching:1');
+  db.exec("update passages set is_apparatus = 1 where id = 'tao-te-ching:1'");
+  assert.equal(id(), 'tao-te-ching:1b');
+});
+
 const words = (from: number, to: number) =>
   Array.from({ length: to - from + 1 }, (_, i) => `w${from + i}`).join(' ');
 

@@ -609,5 +609,47 @@
       "outlines-of-pyrrhonism:39",
       "outlines-of-pyrrhonism:42"
     ]
+  },
+  {
+    "id": "imagining-the-worst",
+    "situation": "My mind keeps running ahead to everything that could go wrong, and I suffer over things that have not happened.",
+    "relevant": ["letters-to-lucilius:153", "letters-to-lucilius:155", "letters-to-lucilius:156"]
+  },
+  {
+    "id": "cool-down-first",
+    "situation": "I am furious with a colleague and about to send a message I may regret. How do I get hold of myself?",
+    "relevant": ["on-anger:81", "on-anger:90", "on-anger:150"]
+  },
+  {
+    "id": "ungrateful-friend",
+    "situation": "I helped a friend a great deal, and they never even thanked me. Should I stop helping people?",
+    "relevant": ["on-benefits:355", "on-benefits:357", "on-benefits:358"]
+  },
+  {
+    "id": "life-too-short",
+    "situation": "The years are flying by and I have the feeling I have wasted most of them. Is life really too short?",
+    "relevant": [
+      "on-the-shortness-of-life:2",
+      "on-the-shortness-of-life:3",
+      "on-the-shortness-of-life:6"
+    ]
+  },
+  {
+    "id": "cannot-stay-put",
+    "situation": "I am always changing places and plans to get away from my unease, and it follows me everywhere.",
+    "relevant": [
+      "on-the-nature-of-things:174",
+      "letters-to-lucilius:368",
+      "letters-to-lucilius:370"
+    ]
+  },
+  {
+    "id": "fall-from-success",
+    "situation": "I had success, money and standing, and I have lost it all. How do I live with the memory of better days?",
+    "relevant": [
+      "consolation-of-philosophy:126",
+      "consolation-of-philosophy:131",
+      "consolation-of-philosophy:149"
+    ]
   }
 ]

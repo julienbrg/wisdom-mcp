@@ -73,6 +73,75 @@ const PROPHET: [RegExp, string][] = [
   [/_Death_/, 'On Death'],
 ];
 
+/** What the papers' PDF files print around the text: page heads and feet, addresses, marginalia. */
+const PAGE = new RegExp(
+  `^(?:${[
+    '(?:\\S{1,2} )*\\S{1,2}$',
+    '\\((?:cid:35|\\w{1,3})\\)$',
+    '\\*',
+    '1 3$',
+    '\\d{3,4}$',
+    'Vol\\.:',
+    'Animal Cognition \\(2023\\)',
+    '(?:\\d* ?)Page \\d+ of 33',
+    'Darwin’s agential materials: evolutionary implications of .*…',
+    'M\\. Levin$',
+    'https://doi',
+    'Philosophies 2026',
+    '\\d+ of 53$',
+    '© 2022 The Linnean',
+    'This is an Open Access article',
+    'out by a process of neural decoding',
+    '\\d+ W\\. P\\. CLAWSON',
+    'ENGINEERING NOVEL BODIES',
+    '(?:334 Research|Ave\\., Suite|\\d Allen Discovery|\\d Wyss|at Harvard University)',
+    '(?:ADDITIONAL )?KEYWORDS',
+    'Keywords',
+  ].join('|')})`,
+);
+const page = (text: string) => PAGE.test(text);
+
+const printed = (raw: string) =>
+  raw
+    .replace(/(?:^|\n)1 3\s*(?:\f|$)/g, '\n')
+    .replace(/[\u00a0\f]/g, ' ')
+    .replace(/\s*\[\d+(?:[-–,\s]+\d+)*\]/g, '')
+    // A citation that goes on in the next block.
+    .replace(/\s*\[\d[\d–,\s-]*$|^[\d\s,–-]+\]/g, '')
+    .replace(/(?<=\S) {2,}/g, ' ');
+
+const CAPTION = /^(?:Fig\.|Figure) \d+/;
+
+/**
+ * A paper: its sections by their titles, shortened, each found by the title's opening words.
+ * `split` captions go on in the next block.
+ */
+function paper(
+  start: RegExp,
+  end: RegExp,
+  sections: [RegExp, string][],
+  split?: RegExp,
+): Divisions {
+  let caption = '';
+  return {
+    start,
+    end,
+    notes: [/^Table \d/, (text) => page(text) || /^creating a new behaviour in/.test(text)],
+    read(text) {
+      const section = sections.find(([title]) => title.test(text));
+      if (section) {
+        return { open: section[1], text: /^(?:Abstract|The) ./.test(text) || undefined };
+      }
+      const goesOn = split?.test(caption);
+      caption = CAPTION.test(text) ? text : '';
+      return caption || goesOn || page(text) ? 'apparatus' : 'text';
+    },
+    clean: printed,
+    opening: (text) => text.replace(/^Abstract\n/, ''),
+    hyphenated: true,
+  };
+}
+
 /** Notes end at a block that isn't indented, or at a heading in capitals. */
 const NOTE_END = (text: string, raw: string) =>
   !/^ /.test(raw) || /^(?:SECTION|CHAP\.|PART|CONSID|THE END)/.test(text);
@@ -386,4 +455,91 @@ export const ENGLISH: Record<string, () => Divisions> = {
       return { open: title.replace('De L’enfant', 'de l’Enfant') };
     },
   }),
+
+  'bioelectric-networks-levin': () => ({
+    ...paper(
+      /^Abstract/,
+      /^Acknowledgements/,
+      [
+        [/^Abstract /, 'Abstract'],
+        [/^Introduction: from/, 'Introduction'],
+        [/^Beyond standard model organisms/, 'Beyond standard model organisms'],
+        [/^Bioelectricity: the ancient/, 'Bioelectricity'],
+        [/^Basal cognition without neurons/, 'Basal cognition without neurons'],
+        [/^Memory and target morphology$/, 'Memory and target morphology'],
+        [/^Re.writing morphogenetic memories/, 'Re-writing morphogenetic memories'],
+        [/^Reprogrammability, external/, 'Reprogrammability'],
+        [/^Creative problem.solving by/, 'Creative problem-solving'],
+        [/^Navigation: an invariant/, 'Navigation'],
+        [/^E pluribus unum$/, 'E pluribus unum'],
+        [/^Interfacing with the collective/, 'Interfacing with the collective intelligence'],
+        [/^Conclusion$/, 'Conclusion'],
+      ],
+      CAPTION,
+    ),
+    corrected: true,
+  }),
+
+  'darwins-agential-materials': () => ({
+    ...paper(
+      /^Abstract/,
+      /^Acknowledgements/,
+      [
+        [/^Abstract /, 'Abstract'],
+        [/^Introduction$/, 'Introduction'],
+        [/^From genotype to phenotype/, 'From genotype to phenotype'],
+        [/^Insights from collective intelligence/, 'Insights from collective intelligence'],
+        [/^Developmental plasticity and evolution/, 'Developmental plasticity'],
+        [/^Intelligence and evolution: the/, 'Intelligence and evolution'],
+        [/^Scaling up from cellular competency/, 'Scaling up'],
+        [/^Bioelectric control: a mechanism/, 'Bioelectric control'],
+        [/^Morphogenetic control as a/, 'Morphogenetic control'],
+        [/^Bioelectric networks as reprogrammable/, 'Bioelectric networks'],
+        [/^Multiple modalities for/, 'Multiple modalities'],
+        [/^Beginner’s mind: self/, 'Beginner’s mind'],
+        [/^An evolutionary intelligence ratchet$/, 'An evolutionary intelligence ratchet'],
+        [/^Implications of multiscale competency/, 'Implications of multiscale competency'],
+        [/^Conclusion$/, 'Conclusion'],
+        [/^Future directions for research$/, 'Future directions'],
+        [/^Impacts beyond evolutionary biology$/, 'Impacts beyond evolutionary biology'],
+      ],
+      /^Fig\. 1 /,
+    ),
+    corrected: true,
+  }),
+
+  'endless-forms-2': () => ({
+    ...paper(/^The rich variety of biological/, /^ACKNOWLEDGEMENTS/, [
+      [/^The rich variety of biological/, 'Abstract'],
+      [/^INTRODUCTION: OPEN/, 'Introduction'],
+      [/^THE NEED TO GO BEYOND/, 'The need to go beyond standard model species'],
+      [/^SYNTHETIC BEINGS: EXPANDING/, 'Synthetic beings'],
+      [/^BASAL COGNITION AND DIVERSE/, 'Basal cognition and diverse intelligences'],
+      [/^MULTI-SCALE COMPETENCY/, 'Multi-scale competency potentiates evolution'],
+      [/^EVOLUTION HAS ALREADY/, 'Evolution has already learned to generalize'],
+      [/^CHIMAERISM HELPS/, 'Chimaerism helps to dissolve outdated concepts'],
+      [/^WHAT IS NEXT/, 'What is next'],
+      [/^TOWARDS A NEW ETHICS/, 'Towards a new ethics'],
+      [/^CONCLUSION/, 'Conclusion'],
+    ]),
+    skip: [/^My son, if you would/, /^Examples of novel/],
+    corrected: true,
+  }),
+
+  'ingressing-minds': () => {
+    const divisions = paper(/^Abstract$/, /^Funding:/, [[/^Abstract$/, 'Abstract']]);
+    return {
+      ...divisions,
+      notes: [/^(?:Table \d|Academic Editors)/, (text) => page(text) || /^1\. Overview/.test(text)],
+      read(text, raw) {
+        const section = text.match(/^(\d(?:\.\d)?)\. [A-Z].*[^.]$/);
+        return section && text.length < 120
+          ? { open: `§${section[1]}` }
+          : divisions.read(text, raw);
+      },
+      clean: (raw) => printed(raw).replace(/(?<=\p{Ll}{4})\d{1,2}(?=[\s.,;:)—–])/gu, ''),
+      corrected: true,
+      join: (d, p) => (d === 'Abstract' ? d : `${d} ¶${p}`),
+    };
+  },
 };

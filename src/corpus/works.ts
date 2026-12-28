@@ -850,4 +850,48 @@ export const PILOT_WORKS: Work[] = [
     year: 1899,
     source: 'https://www.gutenberg.org/ebooks/12096',
   },
+  {
+    ...ENGLISH_WORK,
+    id: 'bioelectric-networks-levin',
+    author: 'Michael Levin',
+    title:
+      'Bioelectric Networks: The Cognitive Glue Enabling Evolutionary Scaling from Physiology to Mind',
+    tradition: 'consciousness-science',
+    year: 2023,
+    source: 'https://doi.org/10.1007/s10071-023-01780-3',
+    license: 'CC BY 4.0',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'darwins-agential-materials',
+    author: 'Michael Levin',
+    title:
+      'Darwin’s Agential Materials: Evolutionary Implications of Multiscale Competency in Developmental Biology',
+    tradition: 'consciousness-science',
+    year: 2023,
+    source: 'https://doi.org/10.1007/s00018-023-04790-z',
+    license: 'CC BY 4.0',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'endless-forms-2',
+    author: 'Wesley P. Clawson and Michael Levin',
+    title:
+      'Endless Forms Most Beautiful 2.0: Teleonomy and the Bioengineering of Chimaeric and Synthetic Organisms',
+    tradition: 'consciousness-science',
+    year: 2022,
+    source: 'https://doi.org/10.1093/biolinnean/blac073',
+    license: 'CC BY 4.0',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'ingressing-minds',
+    author: 'Michael Levin',
+    title:
+      'Ingressing Minds: Causal, Non-Physical Patterns In-Form Natural, Synthetic, and Hybrid Embodiments',
+    tradition: 'consciousness-science',
+    year: 2026,
+    source: 'https://doi.org/10.3390/philosophies11050161',
+    license: 'CC BY 4.0',
+  },
 ];

@@ -554,4 +554,25 @@ export const ENGLISH: Record<string, () => Divisions> = {
       ),
     hyphenated: true,
   }),
+
+  'claudes-constitution': () => ({
+    start: /./,
+    cut: true,
+    read: () => 'text',
+    clean: (raw) =>
+      raw
+        .replace(/(?:^|\n) *Claude’s Constitution—January 2026[^\n]*(?:\n\f?|$)/g, '\n')
+        .replace(/[\f]/g, '')
+        .replace(/big-\s+(?=picture)/, 'big-')
+        .replace(/^ {12}/gm, ''),
+    hyphenated: true,
+  }),
+
+  'openai-model-spec': () => ({
+    start: /./,
+    cut: true,
+    whole: true,
+    read: () => 'text',
+    clean: (raw) => raw.replace(/\*+(?=\S)|(?<=\S)\*+/g, '').replace(/(?<!\S)\* /g, '• '),
+  }),
 };

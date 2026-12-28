@@ -925,4 +925,22 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://model-spec.openai.com/2026-08-18.html',
     license: 'CC0 1.0',
   },
+  {
+    ...ENGLISH_WORK,
+    id: 'consciousness-of-the-atom',
+    author: 'Alice A. Bailey',
+    title: 'The Consciousness of the Atom',
+    tradition: 'hermetic-esoteric',
+    year: 1922,
+    source: 'https://archive.org/details/consciousnessofa00bail',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'soul-and-its-mechanism',
+    author: 'Alice A. Bailey',
+    title: 'The Soul and Its Mechanism',
+    tradition: 'hermetic-esoteric',
+    year: 1930,
+    source: 'https://catalog.hathitrust.org/Record/000583339',
+  },
 ];

@@ -20,6 +20,14 @@ const numeral = (s: string): number => {
 
 const dotted = (division: string, paragraph: number) => `${division}.${paragraph}`;
 
+/** A numbered division as "3.2", a named one as "Foreword 2". */
+const numbered = (division: string, paragraph: number) =>
+  /^\d/.test(division) ? dotted(division, paragraph) : `${division} ${paragraph}`;
+
+/** What Alice Bailey's texts print around the words: page numbers, and signatures with a date. */
+const unpaged = (raw: string) => raw.replace(/\s*\[\d+\]\s*$/, '').replace(/\s*\[\d+\]/g, '');
+const SIGNED = /^(?:Alice A\. Bailey\.?|New York 1922\.|September|, 1922\.?)$/i;
+
 const RULE = /^(?:[*\s]+|[-‐]+|\\|\[Illustration.*\])$/;
 
 // Project Gutenberg's Emerson: a title, mottoes, then the title again over the essay. Mottoes
@@ -578,5 +586,38 @@ export const ENGLISH: Record<string, () => Divisions> = {
     whole: true,
     read: () => 'text',
     clean: (raw) => raw.replace(/\*+(?=\S)|(?<=\S)\*+/g, '').replace(/(?<!\S)\* /g, '• '),
+  }),
+
+  'consciousness-of-the-atom': () => ({
+    start: /^FOREWORD$/,
+    read(text) {
+      const lecture = chapterNumeral(text, /^LECTURE ([IVX]+)$/);
+      if (lecture) return { open: `${lecture}` };
+      if (text === 'FOREWORD') return { open: 'Foreword' };
+      return SIGNED.test(text) ? 'apparatus' : 'text';
+    },
+    clean: unpaged,
+    join: numbered,
+  }),
+
+  'soul-and-its-mechanism': () => ({
+    start: /^CHAPTER I - INTRODUCTION$/,
+    end: /^BIBLIOGRAPHY$/,
+    // Two tables of the glands, and an extract from another author.
+    skip: [
+      /^(?:Name|CENTRES|The following extract from a recent publication .*)$/,
+      /^(?:Thus we have distributed|A second fact, even more|It has been interesting to note)/,
+    ],
+    read(text) {
+      const chapter = chapterNumeral(text, /^CHAPTER ([IVX]+) - /);
+      if (chapter) return { open: `${chapter}` };
+      if (text === 'APPENDIX') return { open: 'Appendix' };
+      return /^\d+$/.test(text) ? 'apparatus' : 'text';
+    },
+    clean: (raw) =>
+      unpaged(raw)
+        .replace(/\s*[[{][ivxlc]+[\]}]\s*\d+/g, '')
+        .replace(/`/g, "'"),
+    join: numbered,
   }),
 };

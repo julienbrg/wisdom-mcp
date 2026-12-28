@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- `hono` 4.13.28, `@hono/node-server` 2.2.0 and `es-toolkit` 1.53.2 fix nine advisories, one of them high-severity (GHSA-mc5p-3gj7-h877); `@hono/node-server` is set through `pnpm.overrides` because GHSA-rmxm-3fg6-px4f is only fixed from 2.1.3.
 - `body-parser` 2.4.0 and `multer` 2.5.0 fix two high-severity denial-of-service advisories (GHSA-27r3-jxmh-p828, GHSA-q7qp-rjg7-q26m); `multer` is set through `pnpm.overrides` because `@nestjs/platform-express` pins 2.4.0.
 - `/mcp` rejects JSON-RPC batches with 400, which let a single request run any number of tool calls past the rate limits.
 - `/mcp` rejects a present `Origin` header whose host is not `PUBLIC_URL`'s, so websites can't make their visitors' browsers call the tools.
@@ -19,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Dependencies bumped: `@nestjs/common`, `@nestjs/core` and `@nestjs/platform-express` 12.7.6, `@nestjs/config` 12.1.2, `@nestjs/swagger` 12.2.0, `@nestjs/throttler` 6.8.0, `@modelcontextprotocol/server` 2.6.0, `eslint` 10.17.0, `typescript-eslint` 8.78.0 and `globals` 17.15.1.
 - `read_passages` labels `hbo` originals Ancient Hebrew instead of Biblical Hebrew, since Pirkei Avot is Mishnaic Hebrew.
 - `typescript-eslint` bumped to 8.72.0 and `knip` to 6.43.0.
 - `@nestjs/common`, `@nestjs/core` and `@nestjs/platform-express` bumped to 12.2.0 together, since none of them works with the others on 12.1.3; Dependabot now groups `@nestjs/*` updates into one pull request.

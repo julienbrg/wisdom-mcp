@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs';
+import { ENGLISH } from './divisions.js';
+import { english } from './english.js';
 import { gitaRange } from './originals/gita-verses.js';
 import { squash, type BilaraSegment, type SourceText } from './originals/source.js';
 
@@ -10,6 +12,8 @@ export interface Segment {
   ref: string | null;
   refUnit: string | null;
   apparatus: boolean;
+  /** Whether the lines are kept, where the block itself doesn't tell. */
+  verse?: boolean;
 }
 
 type Ref = { ref: string; refUnit: string };
@@ -858,6 +862,7 @@ export function segment(
   blocks: string[],
   source?: Pick<SourceText, 'units' | 'segments'>,
 ): Segment[] {
+  if (ENGLISH[workId]) return english(workId, blocks, ENGLISH[workId]());
   if (ANCHORED[workId]) return anchored(workId, blocks, loadAnchors(workId));
   if (source?.segments) return bilara(workId, blocks, source.segments);
   if (ALIGNED.has(workId)) {

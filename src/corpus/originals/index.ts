@@ -30,6 +30,8 @@ export function loadSource(work: Work, cacheDir: string): Promise<SourceText> {
       return loadSefaria(id, cacheDir);
     case 'gita':
       return loadGita(cacheDir);
+    case 'english':
+      throw new Error(`${id} is its own original: it has no source to load`);
   }
 }
 

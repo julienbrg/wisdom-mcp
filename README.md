@@ -1,4 +1,4 @@
-[![Corpus](https://img.shields.io/badge/corpus-57%20texts%20%C2%B7%2074%2C483%20passages-45a2f8?labelColor=8c1c84)](#corpus)
+[![Corpus](https://img.shields.io/badge/corpus-79%20texts%20%C2%B7%20101%2C589%20passages-45a2f8?labelColor=8c1c84)](#corpus)
 [![CI](https://github.com/julienbrg/wisdom-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/julienbrg/wisdom-mcp/actions/workflows/ci.yml)
 [![NestJS](https://img.shields.io/badge/NestJS-v12-E0234E?logo=nestjs)](https://nestjs.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript)](https://www.typescriptlang.org/)
@@ -52,7 +52,7 @@ Over either rate limit, `/mcp` answers 429 with a JSON-RPC error and a `Retry-Af
 pnpm corpus:import
 ```
 
-This imports the 57 pilot works from the Wisdom Context Window, with their original-language texts, and its concept graph: 208 concepts, each with a summary, key passages and links to parallel, opposing, related and broader concepts. Downloads are cached in `CORPUS_CACHE`, so later runs work offline, and each run replaces the works and concepts it imports.
+This imports the 79 pilot works from the Wisdom Context Window, with their original-language texts, and its concept graph: 208 concepts, each with a summary, key passages and links to parallel, opposing, related and broader concepts. Downloads are cached in `CORPUS_CACHE`, so later runs work offline, and each run replaces the works and concepts it imports.
 
 The cached Wisdom Context Window dump is never downloaded again on its own. To see what changed on the site first:
 
@@ -70,65 +70,87 @@ pnpm corpus:import --refresh
 
 The corpus badge at the top of this README is static: after an import changes the counts, update it with `select count(*) from texts` and `select count(*) from passages`.
 
-| Work                      | Translation                | Reference               | Original                    |
-| ------------------------- | -------------------------- | ----------------------- | --------------------------- |
-| Tao Te Ching              | James Legge                | chapter.para            | Chinese Wikisource (王弼本) |
-| Sayings of Lao Tzŭ        | Lionel Giles               | chapter                 | Chinese Wikisource (王弼本) |
-| Analects                  | James Legge                | book.chapter            | Chinese Wikisource          |
-| Great Learning            | James Legge                | chapter                 | Chinese Wikisource (章句)   |
-| Doctrine of the Mean      | James Legge                | chapter                 | Chinese Wikisource (章句)   |
-| Mencius                   | James Legge                | book.chapter            | Chinese Wikisource (集注)   |
-| Chuang Tzŭ                | Herbert A. Giles           | chapter.para            | Chinese Wikisource          |
-| Book of Lieh Tzŭ          | Lionel Giles               | book.para               | Chinese Wikisource          |
-| Yi King (I Ching)         | James Legge                | hexagram, App.          | Chinese Wikisource          |
-| Art of War                | Lionel Giles               | chapter.para            | Chinese Wikisource          |
-| Works of Motse            | Yi-Pao Mei                 | chapter.para            | Chinese Wikisource          |
-| Works of Hsüntze          | Homer H. Dubs              | book.para               | Chinese Wikisource          |
-| Dhammapada                | F. Max Müller              | verse                   | SuttaCentral                |
-| Core Suttas               | Bhikkhu Sujato             | segment range           | SuttaCentral (bilara)       |
-| Sutta Nipāta              | Bhikkhu Sujato             | segment range           | SuttaCentral (bilara)       |
-| Udāna                     | Bhikkhu Sujato             | segment range           | SuttaCentral (bilara)       |
-| Itivuttaka                | Bhikkhu Sujato             | segment range           | SuttaCentral (bilara)       |
-| Bhagavad Gita             | Edwin Arnold               | chapter.verses          | gita/gita dataset, by verse |
-| Enchiridion               | Thomas Wentworth Higginson | section                 | Perseus                     |
-| Meditations               | Meric Casaubon             | book.section            | Perseus, by section         |
-| Euthyphro                 | Benjamin Jowett            | Stephanus               | Perseus (Burnet)            |
-| Apology                   | Benjamin Jowett            | Stephanus               | Perseus (Burnet)            |
-| Crito                     | Benjamin Jowett            | Stephanus               | Perseus (Burnet)            |
-| Phaedo                    | Benjamin Jowett            | Stephanus               | Perseus (Burnet)            |
-| Theaetetus                | Benjamin Jowett            | Stephanus               | Perseus (Burnet)            |
-| Symposium                 | Benjamin Jowett            | Stephanus               | Perseus (Burnet)            |
-| Phaedrus                  | Benjamin Jowett            | Stephanus               | Perseus (Burnet)            |
-| Alcibiades I              | Benjamin Jowett            | Stephanus               | Perseus (Burnet)            |
-| Protagoras                | Benjamin Jowett            | Stephanus               | Perseus (Burnet)            |
-| Gorgias                   | Benjamin Jowett            | Stephanus               | Perseus (Burnet)            |
-| Meno                      | Benjamin Jowett            | Stephanus               | Perseus (Burnet)            |
-| Republic                  | Benjamin Jowett            | Stephanus               | Perseus (Burnet)            |
-| Timaeus                   | Benjamin Jowett            | Stephanus               | Perseus (Burnet)            |
-| Laws                      | Benjamin Jowett            | Stephanus               | Perseus (Burnet)            |
-| Seventh Letter            | George Burges              | Stephanus               | Perseus (Burnet)            |
-| Metaphysics               | W. D. Ross                 | Bekker                  | Perseus (Ross)              |
-| Nicomachean Ethics        | D. P. Chase                | Bekker                  | Perseus (Bywater)           |
-| Politics                  | William Ellis              | Bekker                  | Perseus (Ross)              |
-| Rhetoric                  | John Henry Freese          | Bekker                  | Perseus (Ross)              |
-| Discourses (selection)    | George Long                | book.chapter            | Perseus (Schenkl)           |
-| Letters of Epicurus       | C. D. Yonge                | book.section            | Perseus (Hicks)             |
-| Lives of the Philosophers | C. D. Yonge                | book.section            | Perseus (Hicks)             |
-| Enneads                   | Kenneth Sylvan Guthrie     | ennead.treatise.chapter | First1KGreek (Volkmann)     |
-| Enneads                   | Stephen MacKenna           | ennead.treatise.chapter | First1KGreek (Volkmann)     |
-| Outlines of Pyrrhonism    | Mary Mills Patrick         | book.section            | First1KGreek (Mutschmann)   |
-| On the Nature of Things   | William Ellery Leonard     | book.lines              | Perseus                     |
-| Letters to Lucilius       | Richard M. Gummere         | letter.section          | Perseus (Gummere)           |
-| On Anger                  | Aubrey Stewart             | book.chapter            | Latin Wikisource            |
-| On Benefits               | Aubrey Stewart             | book.chapter            | Perseus (Basore)            |
-| On the Shortness of Life  | Aubrey Stewart             | chapter                 | Latin Wikisource (Basore)   |
-| Consolation of Philosophy | H. R. James                | book.prose or poem      | Perseus (Stewart, Rand)     |
-| Sermon on the Mount       | King James Version         | chapter:verse           | Perseus                     |
-| Ecclesiastes              | King James Version         | chapter:verse           | Sefaria                     |
-| Job                       | King James Version         | chapter:verse           | Sefaria                     |
-| Proverbs                  | King James Version         | chapter:verse           | Sefaria                     |
-| Psalms                    | King James Version         | chapter:verse           | Sefaria                     |
-| Pirkei Avot               | Joseph I. Gorfinkle        | chapter:saying          | Sefaria (Torat Emet)        |
+| Work                                 | Translation                | Reference                 | Original                    |
+| ------------------------------------ | -------------------------- | ------------------------- | --------------------------- |
+| Tao Te Ching                         | James Legge                | chapter.para              | Chinese Wikisource (王弼本) |
+| Sayings of Lao Tzŭ                   | Lionel Giles               | chapter                   | Chinese Wikisource (王弼本) |
+| Analects                             | James Legge                | book.chapter              | Chinese Wikisource          |
+| Great Learning                       | James Legge                | chapter                   | Chinese Wikisource (章句)   |
+| Doctrine of the Mean                 | James Legge                | chapter                   | Chinese Wikisource (章句)   |
+| Mencius                              | James Legge                | book.chapter              | Chinese Wikisource (集注)   |
+| Chuang Tzŭ                           | Herbert A. Giles           | chapter.para              | Chinese Wikisource          |
+| Book of Lieh Tzŭ                     | Lionel Giles               | book.para                 | Chinese Wikisource          |
+| Yi King (I Ching)                    | James Legge                | hexagram, App.            | Chinese Wikisource          |
+| Art of War                           | Lionel Giles               | chapter.para              | Chinese Wikisource          |
+| Works of Motse                       | Yi-Pao Mei                 | chapter.para              | Chinese Wikisource          |
+| Works of Hsüntze                     | Homer H. Dubs              | book.para                 | Chinese Wikisource          |
+| Dhammapada                           | F. Max Müller              | verse                     | SuttaCentral                |
+| Core Suttas                          | Bhikkhu Sujato             | segment range             | SuttaCentral (bilara)       |
+| Sutta Nipāta                         | Bhikkhu Sujato             | segment range             | SuttaCentral (bilara)       |
+| Udāna                                | Bhikkhu Sujato             | segment range             | SuttaCentral (bilara)       |
+| Itivuttaka                           | Bhikkhu Sujato             | segment range             | SuttaCentral (bilara)       |
+| Bhagavad Gita                        | Edwin Arnold               | chapter.verses            | gita/gita dataset, by verse |
+| Enchiridion                          | Thomas Wentworth Higginson | section                   | Perseus                     |
+| Meditations                          | Meric Casaubon             | book.section              | Perseus, by section         |
+| Euthyphro                            | Benjamin Jowett            | Stephanus                 | Perseus (Burnet)            |
+| Apology                              | Benjamin Jowett            | Stephanus                 | Perseus (Burnet)            |
+| Crito                                | Benjamin Jowett            | Stephanus                 | Perseus (Burnet)            |
+| Phaedo                               | Benjamin Jowett            | Stephanus                 | Perseus (Burnet)            |
+| Theaetetus                           | Benjamin Jowett            | Stephanus                 | Perseus (Burnet)            |
+| Symposium                            | Benjamin Jowett            | Stephanus                 | Perseus (Burnet)            |
+| Phaedrus                             | Benjamin Jowett            | Stephanus                 | Perseus (Burnet)            |
+| Alcibiades I                         | Benjamin Jowett            | Stephanus                 | Perseus (Burnet)            |
+| Protagoras                           | Benjamin Jowett            | Stephanus                 | Perseus (Burnet)            |
+| Gorgias                              | Benjamin Jowett            | Stephanus                 | Perseus (Burnet)            |
+| Meno                                 | Benjamin Jowett            | Stephanus                 | Perseus (Burnet)            |
+| Republic                             | Benjamin Jowett            | Stephanus                 | Perseus (Burnet)            |
+| Timaeus                              | Benjamin Jowett            | Stephanus                 | Perseus (Burnet)            |
+| Laws                                 | Benjamin Jowett            | Stephanus                 | Perseus (Burnet)            |
+| Seventh Letter                       | George Burges              | Stephanus                 | Perseus (Burnet)            |
+| Metaphysics                          | W. D. Ross                 | Bekker                    | Perseus (Ross)              |
+| Nicomachean Ethics                   | D. P. Chase                | Bekker                    | Perseus (Bywater)           |
+| Politics                             | William Ellis              | Bekker                    | Perseus (Ross)              |
+| Rhetoric                             | John Henry Freese          | Bekker                    | Perseus (Ross)              |
+| Discourses (selection)               | George Long                | book.chapter              | Perseus (Schenkl)           |
+| Letters of Epicurus                  | C. D. Yonge                | book.section              | Perseus (Hicks)             |
+| Lives of the Philosophers            | C. D. Yonge                | book.section              | Perseus (Hicks)             |
+| Enneads                              | Kenneth Sylvan Guthrie     | ennead.treatise.chapter   | First1KGreek (Volkmann)     |
+| Enneads                              | Stephen MacKenna           | ennead.treatise.chapter   | First1KGreek (Volkmann)     |
+| Outlines of Pyrrhonism               | Mary Mills Patrick         | book.section              | First1KGreek (Mutschmann)   |
+| On the Nature of Things              | William Ellery Leonard     | book.lines                | Perseus                     |
+| Letters to Lucilius                  | Richard M. Gummere         | letter.section            | Perseus (Gummere)           |
+| On Anger                             | Aubrey Stewart             | book.chapter              | Latin Wikisource            |
+| On Benefits                          | Aubrey Stewart             | book.chapter              | Perseus (Basore)            |
+| On the Shortness of Life             | Aubrey Stewart             | chapter                   | Latin Wikisource (Basore)   |
+| Consolation of Philosophy            | H. R. James                | book.prose or poem        | Perseus (Stewart, Rand)     |
+| Sermon on the Mount                  | King James Version         | chapter:verse             | Perseus                     |
+| Ecclesiastes                         | King James Version         | chapter:verse             | Sefaria                     |
+| Job                                  | King James Version         | chapter:verse             | Sefaria                     |
+| Proverbs                             | King James Version         | chapter:verse             | Sefaria                     |
+| Psalms                               | King James Version         | chapter:verse             | Sefaria                     |
+| Pirkei Avot                          | Joseph I. Gorfinkle        | chapter:saying            | Sefaria (Torat Emet)        |
+| Emerson, Essays: First Series        | None, written in English   | essay para                | Project Gutenberg           |
+| Emerson, Essays: Second Series       | None, written in English   | essay para                | Project Gutenberg           |
+| Walden, Civil Disobedience           | None, written in English   | chapter para              | Project Gutenberg           |
+| The Prophet                          | None, written in English   | chapter                   | Project Gutenberg           |
+| Song of Myself                       | None, written in English   | section                   | Project Gutenberg           |
+| Theory of Moral Sentiments           | None, written in English   | part.section.chapter.para | Project Gutenberg           |
+| Varieties of Religious Experience    | None, written in English   | lecture.para              | Project Gutenberg           |
+| Principles of Psychology             | None, written in English   | chapter.para              | Project Gutenberg           |
+| Underhill, Mysticism                 | None, written in English   | part.chapter.para         | Internet Archive scan       |
+| Essentials of Mysticism              | None, written in English   | essay para                | Project Gutenberg           |
+| Process and Reality                  | None, written in English   | part.chapter.section      | Internet Archive scan       |
+| Raja Yoga                            | None, written in English   | chapter.para or sutra     | Internet Archive scan       |
+| Shakti and Shakta                    | None, written in English   | chapter.para              | Internet Archive scan       |
+| The Book of Tea                      | None, written in English   | chapter.para              | Project Gutenberg           |
+| Bushido                              | None, written in English   | chapter para              | Project Gutenberg           |
+| Levin, Bioelectric Networks          | None, written in English   | section para              | Publisher (CC BY 4.0)       |
+| Levin, Darwin’s Agential Materials   | None, written in English   | section para              | Publisher (CC BY 4.0)       |
+| Clawson and Levin, Endless Forms 2.0 | None, written in English   | section para              | Publisher (CC BY 4.0)       |
+| Levin, Ingressing Minds              | None, written in English   | section para              | Publisher (CC BY 4.0)       |
+| IIT 4.0                              | None, written in English   | section para              | Publisher (CC BY 4.0)       |
+| Claude’s Constitution                | None, written in English   | section para              | Anthropic (CC0 1.0)         |
+| OpenAI Model Spec                    | None, written in English   | section                   | OpenAI (CC0 1.0)            |
 
 Every quotable passage has a reference and an original. Front matter, translators' notes, indexes and headings are kept but flagged `is_apparatus`.
 
@@ -147,6 +169,8 @@ Aristotle's works go by Bekker column (`1094a`), and their Greek is Bywater's Et
 The Latin works go by the numbers their translations print: Seneca's letters by section (`47.1`, `1.2-3`), his On Benefits, On Anger and On the Shortness of Life by chapter (`3.17`, `7`), and Boethius by prose chapter or poem (`2.P4`, `2.M5`). Leonard's Lucretius has no numbers, so it is aligned in `data/alignments/on-the-nature-of-things.json` on the cards of the Perseus edition, runs of lines (`3.830-869`); where he follows an editor who moves lines, a passage takes a wider range, or two (`1.136-145, 1.50-61`). Editors' deletions are in [ ] and their additions in ⟨ ⟩. The Latin of Perseus's Letters, On Benefits and Boethius is a scan with misreadings (_eum_ for _cum_, _aha_ for _alia_), corrected in `data/corrections/<work>.json`: per unit, the words as printed there and as they should read, each of which must be found exactly once or the import fails. Most were confirmed on another scan of the same edition and on an independent text; some misreadings may remain. `check_quote` reads v as u and j as i, so either spelling of a Latin quote is found.
 
 Ecclesiastes, Job, Proverbs and Psalms go by KJV chapter and verse, and their Hebrew is Sefaria's Miqra according to the Masorah. Where the KJV numbers verses differently, each verse takes the Hebrew one it translates: the Hebrew counts most psalm titles as a verse, or two, which the KJV leaves unnumbered and the Wisdom Context Window leaves out, Ecclesiastes 5:1 is the Hebrew 4:17, and Job 41:1-8 the Hebrew 40:25-32. Pirkei Avot keeps Gorfinkle's saying numbers (`2:5`), which follow Taylor's, and each saying takes the mishnayot of Sefaria's Torat Emet edition it falls in (`2:4`), or a range of them (`5:8-9`). His notes, and the sayings recited before and after each chapter (“All Israel have a portion…”, “Rabbi Chanania…”), are flagged `is_apparatus`.
+
+The works written in English are their own originals, so their text comes from the Wisdom Context Window, is stored as `en`, and is never repeated as a translation; the table names the edition it was made from, which `originals.source_url` links to. They go by the author's own divisions, and within one by paragraph, counted from its start (`Self-Reliance 7`, `Economy 11`, `2.9.7`); a quotation set apart, or a paragraph a page break cuts in two, goes with the paragraph it belongs to. The Prophet, Song of Myself, Process and Reality and the Model Spec take a whole chapter or section (`On Children`, `6`, `5.1.4`). The sutras in Raja Yoga go by number (`Sutra 1.33`), and lectures James gave as one go together (`6-7.41`). How each work is divided is in `src/corpus/divisions.ts`, or, for the three whose headings the text doesn't mark, in `data/divisions/<work>.json`. Front matter, contents, headings, notes, captions, page heads, bibliographies and chapters by other hands are flagged `is_apparatus`. Words broken at line ends are joined, and misreadings are corrected by passage in `data/corrections/<work>.json`; in the scans, some may remain. The works from before 1931 are in the public domain in the USA; the licence of each is in `originals.license`.
 
 ### Transcriptions
 
@@ -183,15 +207,15 @@ This writes search keywords for each quotable passage, rebuilds the keyword inde
 
 ## Tools
 
-| Tool              | Input            | Returns                                                                                    |
-| ----------------- | ---------------- | ------------------------------------------------------------------------------------------ |
-| `search_passages` | `query`          | Up to 20 hits (id, author, work, reference, snippet), at most 3 per work                   |
-| `read_passages`   | `ids` (max 10)   | Each reference unit once: the original to quote, its source, and the translation as an aid |
-| `check_quote`     | `quote`, `work`? | The exact match (id, work, reference), or the closest candidates                           |
-| `list_concepts`   | `filter`?        | Concepts (id, name, original term, gloss, tradition, school), optionally filtered          |
-| `get_concept`     | `id`             | Summary, key passages with their passage ids, and parallels, tensions and related concepts |
+| Tool              | Input            | Returns                                                                                                   |
+| ----------------- | ---------------- | --------------------------------------------------------------------------------------------------------- |
+| `search_passages` | `query`          | Up to 20 hits (id, author, work, reference, snippet), at most 3 per work                                  |
+| `read_passages`   | `ids` (max 10)   | Each reference unit once: the original to quote, its source, and the translation as an aid, if it has one |
+| `check_quote`     | `quote`, `work`? | The exact match (id, work, reference), or the closest candidates                                          |
+| `list_concepts`   | `filter`?        | Concepts (id, name, original term, gloss, tradition, school), optionally filtered                         |
+| `get_concept`     | `id`             | Summary, key passages with their passage ids, and parallels, tensions and related concepts                |
 
-Search is hybrid: an FTS5 keyword index over passage text and keywords, and a vector index over Mistral embeddings, merged with reciprocal rank fusion. When too few passages contain every term, keyword search adds passages that contain any of them, ignoring common English stop words. If the embedding call fails or takes more than 5 seconds, search returns keyword results only and says so. `read_passages` stops at about 6,000 words. `check_quote` compares quotes with whitespace and punctuation removed but diacritics kept, through the trigram index on originals and the keyword index on translations. `list_concepts` matches its filter against a concept's id, name, gloss, tradition, school and domains. `get_concept` resolves a key passage to a passage id when its work is in the corpus, and lists the others by work as context only, with a 40-word snippet of each. The server sends its quoting rules to the client as MCP `instructions`.
+Search is hybrid: an FTS5 keyword index over passage text and keywords, and a vector index over Mistral embeddings, merged with reciprocal rank fusion. When too few passages contain every term, keyword search adds passages that contain any of them, ignoring common English stop words. If the embedding call fails or takes more than 5 seconds, search returns keyword results only and says so. `read_passages` stops at about 6,000 words. A work written in English is returned once, as its own original. `check_quote` compares quotes with whitespace and punctuation removed but diacritics kept, through the trigram index on originals and the keyword index on translations. A quote that isn't exact is scored by the share of its trigrams found close together, within twice its length, and a work written in English is matched once per reference unit. `list_concepts` matches its filter against a concept's id, name, gloss, tradition, school and domains. `get_concept` resolves a key passage to a passage id when its work is in the corpus, and lists the others by work as context only, with a 40-word snippet of each. The server sends its quoting rules to the client as MCP `instructions`.
 
 ## Endpoints
 
@@ -217,7 +241,7 @@ pnpm eval
 
 This runs `search_passages` on each situation in `test/eval/situations.json` and reports Recall@10: the share of the passages judged relevant that appear in the first 10 hits, per situation and on average. It needs a built corpus and `MISTRAL_API_KEY`, so it is not part of CI. Run it before each launch; the target is 0.7.
 
-The set has 94 situations written as a person would ask them, each with 3 to 6 passages judged relevant by hand, at most 3 per work since search returns at most 3 hits per work. A hit counts only if it is the same passage, not another passage of the same reference.
+The set has 118 situations written as a person would ask them, each with 3 to 6 passages judged relevant by hand, at most 3 per work since search returns at most 3 hits per work. A hit counts only if it is the same passage, not another passage of the same reference.
 
 | Date       | Recall@10 | Situations |
 | ---------- | --------- | ---------- |

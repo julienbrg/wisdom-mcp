@@ -93,8 +93,14 @@ export class ConceptsService {
     >(
       `select cp.work_slug, cp.text, cp.quote, p.id, w.author, w.title, p.ref
        from concept_passages cp
-       left join passages p on p.id = cp.work_slug || ':' || cp.idx and p.is_apparatus = 0
-         and p.ref_unit is not null
+       left join passages p on p.id = (
+         -- a block cut in parts has lettered ids: the part with the quote, or else the first
+         select id from passages
+         where (id = cp.work_slug || ':' || cp.idx
+             or (id > cp.work_slug || ':' || cp.idx || 'a' and id < cp.work_slug || ':' || cp.idx || '{'))
+           and is_apparatus = 0 and ref_unit is not null
+         order by instr(replace(body, char(10), ' '), coalesce(cp.quote, '')) = 0, position
+         limit 1)
        left join works w on w.id = p.work_id
        where cp.concept_id = ? order by cp.position`,
     );

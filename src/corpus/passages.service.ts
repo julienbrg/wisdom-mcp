@@ -4,6 +4,8 @@ import { DB, type Db } from '../database/database.module.js';
 export const MAX_IDS = 10;
 const MAX_WORDS = 6000;
 
+const ENGLISH = 'en';
+
 const LANGUAGES: Record<string, string> = {
   lzh: 'Classical Chinese',
   pli: 'Pali',
@@ -11,6 +13,7 @@ const LANGUAGES: Record<string, string> = {
   grc: 'Ancient Greek',
   hbo: 'Ancient Hebrew',
   lat: 'Latin',
+  [ENGLISH]: 'English',
 };
 
 const SCHEMES: Record<string, string> = {
@@ -95,13 +98,24 @@ export class PassagesService {
       return block.text;
     });
     if (missing.length) blocks.push(`Not found or not quotable: ${missing.join(', ')}.`);
-    if (units.size) {
+    const isEnglish = [...units.values()].map((u) => this.isEnglish(u.workId));
+    if (isEnglish.includes(false)) {
       blocks.push(
-        'No authorised modern translation is stored for these passages: translate the ' +
-          'original yourself and label the translation as your own.',
+        `No authorised modern translation is stored for ${isEnglish.includes(true) ? 'the passages in other languages' : 'these passages'}: ` +
+          'translate the original yourself and label the translation as your own.',
+      );
+    }
+    if (isEnglish.includes(true)) {
+      blocks.push(
+        'Passages written in English need no translation: quote them as they stand. For a ' +
+          'reader of another language, add your own translation, labelled as such.',
       );
     }
     return { text: blocks.join('\n\n'), truncated, missing };
+  }
+
+  private isEnglish(workId: string) {
+    return this.unit.get(workId)!.original_language === ENGLISH;
   }
 
   private format(u: Unit, share: number) {
@@ -136,6 +150,8 @@ export class PassagesService {
     const transcription = original.transcription
       ? cutWords(original.transcription, countWords(orig.text)).text
       : '';
+    // The stored text of a work written in English is its original, not a translation.
+    if (w.original_language === ENGLISH) aid = '';
     const aidBudget = Math.max(share - countWords(orig.text) - countWords(transcription), 0);
     const aidCut = cutWords(aid, aidBudget);
     aid = aidCut.text;

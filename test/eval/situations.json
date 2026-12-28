@@ -651,5 +651,177 @@
       "consolation-of-philosophy:131",
       "consolation-of-philosophy:149"
     ]
+  },
+  {
+    "id": "holiday-escape",
+    "situation": "I keep booking trips abroad hoping to feel better, and I come back just as sad as I left.",
+    "relevant": [
+      "emerson-essays-first-series:105",
+      "letters-to-lucilius:368",
+      "letters-to-lucilius:370"
+    ]
+  },
+  {
+    "id": "later-sense-of-a-loss",
+    "situation": "Years after my friend died, I can see that losing him changed my life in ways I would not undo. Is it wrong to think so?",
+    "relevant": [
+      "emerson-essays-first-series:172",
+      "emerson-essays-second-series:53",
+      "song-of-myself:40"
+    ]
+  },
+  {
+    "id": "gift-feels-awkward",
+    "situation": "I never know what present to give, and when someone gives me one I feel in their debt and almost resent it.",
+    "relevant": [
+      "emerson-essays-second-series:140",
+      "emerson-essays-second-series:141",
+      "emerson-essays-second-series:142"
+    ]
+  },
+  {
+    "id": "prayer-by-force-of-will",
+    "situation": "When I pray I feel nothing. Does it still count if I only do it by an effort of will?",
+    "relevant": [
+      "essentials-of-mysticism:256",
+      "essentials-of-mysticism:257",
+      "essentials-of-mysticism:243"
+    ]
+  },
+  {
+    "id": "exhausted-after-spiritual-high",
+    "situation": "After months of wonderful meditation and prayer everything has gone dry and dark, and I feel abandoned. What is happening to me?",
+    "relevant": ["mysticism-underhill:1231", "mysticism-underhill:1233", "mysticism-underhill:1239"]
+  },
+  {
+    "id": "everything-fades",
+    "situation": "Every moment I love slips into the past and is gone. Is anything of it kept?",
+    "relevant": [
+      "process-and-reality-1929:3272",
+      "process-and-reality-1929:3268",
+      "process-and-reality-1929:3271"
+    ]
+  },
+  {
+    "id": "what-happens-to-the-dead",
+    "situation": "I look at the grass on my grandparents' grave and wonder what has become of them.",
+    "relevant": ["song-of-myself:37", "song-of-myself:38", "song-of-myself:39"]
+  },
+  {
+    "id": "envy-of-animals",
+    "situation": "I envy my dog: no guilt, no worries about money or God. Why can't I live like that?",
+    "relevant": ["song-of-myself:181", "song-of-myself:182", "song-of-myself:183"]
+  },
+  {
+    "id": "child-not-like-me",
+    "situation": "My daughter wants a life nothing like the one I imagined for her. How far may I shape my child?",
+    "relevant": ["the-prophet:155", "the-prophet:160", "the-prophet:164"]
+  },
+  {
+    "id": "ambition-to-be-rich",
+    "situation": "I grew up poor and gave my best years to getting rich, and now I have it all and feel cheated.",
+    "relevant": [
+      "theory-of-moral-sentiments:411",
+      "theory-of-moral-sentiments:412",
+      "theory-of-moral-sentiments:187"
+    ]
+  },
+  {
+    "id": "success-but-no-meaning",
+    "situation": "I have a good family, money and a name, and yet I keep asking what it is all for and find no answer.",
+    "relevant": [
+      "varieties-of-religious-experience:369",
+      "varieties-of-religious-experience:371",
+      "varieties-of-religious-experience:374"
+    ]
+  },
+  {
+    "id": "life-too-busy",
+    "situation": "My days go in errands, messages and appointments, and I feel I am not really living.",
+    "relevant": ["walden:166", "walden:167", "walden:23"]
+  },
+  {
+    "id": "new-habit-keeps-failing",
+    "situation": "I decide to exercise every morning, skip one day, and it all falls apart. How do I make a habit hold?",
+    "relevant": [
+      "principles-of-psychology:511",
+      "principles-of-psychology:512",
+      "principles-of-psychology:520"
+    ]
+  },
+  {
+    "id": "am-i-one-or-many-cells",
+    "situation": "My body is trillions of cells. How can they add up to one me, with my own goals and memories?",
+    "relevant": [
+      "bioelectric-networks-levin:5",
+      "bioelectric-networks-levin:14",
+      "darwins-agential-materials:48"
+    ]
+  },
+  {
+    "id": "genes-as-blueprint",
+    "situation": "Is my body simply built from a plan written in my genes, or do my cells work things out by themselves?",
+    "relevant": [
+      "darwins-agential-materials:119",
+      "darwins-agential-materials:126",
+      "bioelectric-networks-levin:66"
+    ]
+  },
+  {
+    "id": "duty-to-made-beings",
+    "situation": "If we build creatures that are part animal and part machine, do we owe them anything?",
+    "relevant": ["endless-forms-2:480", "endless-forms-2:546", "ingressing-minds:25"]
+  },
+  {
+    "id": "where-minds-come-from",
+    "situation": "Could a machine have a mind that nobody programmed into it? Where would that mind come from?",
+    "relevant": ["ingressing-minds:225", "ingressing-minds:265", "ingressing-minds:293"]
+  },
+  {
+    "id": "is-a-chatbot-conscious",
+    "situation": "The chatbot I talk to every night sounds so human. Could it be feeling anything at all?",
+    "relevant": ["iit-4-0:43b", "iit-4-0:44e", "iit-4-0:2f"]
+  },
+  {
+    "id": "mind-like-a-monkey",
+    "situation": "I sit down to meditate and my mind jumps from one thing to the next. How do I calm it?",
+    "relevant": ["raja-yoga:113", "raja-yoga:114", "raja-yoga:115"]
+  },
+  {
+    "id": "mantra-without-meaning",
+    "situation": "I was given a mantra whose words I don't understand. Does repeating it do anything?",
+    "relevant": ["shakti-and-shakta:799", "shakti-and-shakta:800", "shakti-and-shakta:848"]
+  },
+  {
+    "id": "beauty-in-small-things",
+    "situation": "My flat is small and my days are plain. How can I find some beauty in ordinary life?",
+    "relevant": ["book-of-tea:4", "book-of-tea:18", "book-of-tea:76"]
+  },
+  {
+    "id": "staying-calm-in-a-crisis",
+    "situation": "Everyone around me panics when things go wrong. How do I keep my head, and should I hide what I feel?",
+    "relevant": ["bushido:82", "bushido:192", "bushido:195"]
+  },
+  {
+    "id": "attached-to-an-ai",
+    "situation": "I talk to an AI more than to my friends now, because it is always kind to me. Is that bad for me?",
+    "relevant": [
+      "claudes-constitution:55",
+      "claudes-constitution:56",
+      "claudes-constitution:58",
+      "openai-model-spec:3hx",
+      "openai-model-spec:3hy"
+    ]
+  },
+  {
+    "id": "ai-that-only-flatters",
+    "situation": "I ask an AI for its opinion of my writing and it only praises me. Should it tell me white lies to be kind?",
+    "relevant": [
+      "openai-model-spec:3js",
+      "openai-model-spec:3ju",
+      "openai-model-spec:3jw",
+      "claudes-constitution:175",
+      "claudes-constitution:177"
+    ]
   }
 ]

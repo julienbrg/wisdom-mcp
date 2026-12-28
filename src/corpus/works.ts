@@ -1,19 +1,31 @@
-type OriginalSource = 'wikisource' | 'suttacentral' | 'gita' | 'perseus' | 'sefaria';
+type OriginalSource = 'wikisource' | 'suttacentral' | 'gita' | 'perseus' | 'sefaria' | 'english';
 
 export interface Work {
   id: string;
   author: string;
   title: string;
-  originalTitle: string;
+  /** Null for a work written in English. */
+  originalTitle: string | null;
   originalLanguage: string;
   tradition: string;
-  translator: string;
+  /** Null for a work written in English. */
+  translator: string | null;
   year: number;
   source: string;
   original: OriginalSource;
   /** Another translation of the same text, whose original and readings this one shares. */
   originalOf?: string;
+  /** The licence of a work written in English, whose text is its own original. */
+  license?: string;
 }
+
+const ENGLISH_WORK = {
+  originalTitle: null,
+  originalLanguage: 'en',
+  translator: null,
+  original: 'english',
+  license: 'Public domain in the USA',
+} as const;
 
 export const PILOT_WORKS: Work[] = [
   {
@@ -702,5 +714,215 @@ export const PILOT_WORKS: Work[] = [
     year: 1913,
     source: 'https://www.gutenberg.org/ebooks/8547',
     original: 'sefaria',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'emerson-essays-first-series',
+    author: 'Ralph Waldo Emerson',
+    title: 'Essays: First Series',
+    tradition: 'western-modern',
+    year: 1841,
+    source: 'https://www.gutenberg.org/ebooks/2944',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'emerson-essays-second-series',
+    author: 'Ralph Waldo Emerson',
+    title: 'Essays: Second Series',
+    tradition: 'western-modern',
+    year: 1844,
+    source: 'https://www.gutenberg.org/ebooks/2945',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'walden',
+    author: 'Henry David Thoreau',
+    title: 'Walden, and On the Duty of Civil Disobedience',
+    tradition: 'western-modern',
+    year: 1854,
+    source: 'https://www.gutenberg.org/ebooks/205',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'the-prophet',
+    author: 'Kahlil Gibran',
+    title: 'The Prophet',
+    tradition: 'western-modern',
+    year: 1923,
+    source: 'https://www.gutenberg.org/ebooks/58585',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'song-of-myself',
+    author: 'Walt Whitman',
+    title: 'Song of Myself',
+    tradition: 'western-modern',
+    year: 1892,
+    source: 'https://www.gutenberg.org/ebooks/1322',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'theory-of-moral-sentiments',
+    author: 'Adam Smith',
+    title: 'The Theory of Moral Sentiments',
+    tradition: 'western-modern',
+    year: 1759,
+    source: 'https://www.gutenberg.org/ebooks/67363',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'varieties-of-religious-experience',
+    author: 'William James',
+    title: 'The Varieties of Religious Experience',
+    tradition: 'western-modern',
+    year: 1902,
+    source: 'https://www.gutenberg.org/ebooks/621',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'principles-of-psychology',
+    author: 'William James',
+    title: 'The Principles of Psychology',
+    tradition: 'consciousness-science',
+    year: 1890,
+    source: 'https://www.gutenberg.org/ebooks/57628',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'mysticism-underhill',
+    author: 'Evelyn Underhill',
+    title: 'Mysticism',
+    tradition: 'western-modern',
+    year: 1930,
+    source: 'https://archive.org/details/in.ernet.dli.2015.24525',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'essentials-of-mysticism',
+    author: 'Evelyn Underhill',
+    title: 'The Essentials of Mysticism and Other Essays',
+    tradition: 'western-modern',
+    year: 1920,
+    source: 'https://www.gutenberg.org/ebooks/74203',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'process-and-reality-1929',
+    author: 'Alfred North Whitehead',
+    title: 'Process and Reality',
+    tradition: 'western-modern',
+    year: 1929,
+    source: 'https://archive.org/details/processrealityes00whit_1',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'raja-yoga',
+    author: 'Swami Vivekananda',
+    title: 'Râja Yoga',
+    tradition: 'indian',
+    year: 1896,
+    source: 'https://archive.org/details/raajayogabeingle00viveuoft',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'shakti-and-shakta',
+    author: 'Arthur Avalon (Sir John Woodroffe)',
+    title: 'Shakti and Shâkta',
+    tradition: 'indian',
+    year: 1929,
+    source: 'https://archive.org/details/in.ernet.dli.2015.217317',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'book-of-tea',
+    author: 'Okakura Kakuzō',
+    title: 'The Book of Tea',
+    tradition: 'japanese',
+    year: 1906,
+    source: 'https://www.gutenberg.org/ebooks/769',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'bushido',
+    author: 'Inazō Nitobe',
+    title: 'Bushido: The Soul of Japan',
+    tradition: 'japanese',
+    year: 1899,
+    source: 'https://www.gutenberg.org/ebooks/12096',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'bioelectric-networks-levin',
+    author: 'Michael Levin',
+    title:
+      'Bioelectric Networks: The Cognitive Glue Enabling Evolutionary Scaling from Physiology to Mind',
+    tradition: 'consciousness-science',
+    year: 2023,
+    source: 'https://doi.org/10.1007/s10071-023-01780-3',
+    license: 'CC BY 4.0',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'darwins-agential-materials',
+    author: 'Michael Levin',
+    title:
+      'Darwin’s Agential Materials: Evolutionary Implications of Multiscale Competency in Developmental Biology',
+    tradition: 'consciousness-science',
+    year: 2023,
+    source: 'https://doi.org/10.1007/s00018-023-04790-z',
+    license: 'CC BY 4.0',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'endless-forms-2',
+    author: 'Wesley P. Clawson and Michael Levin',
+    title:
+      'Endless Forms Most Beautiful 2.0: Teleonomy and the Bioengineering of Chimaeric and Synthetic Organisms',
+    tradition: 'consciousness-science',
+    year: 2022,
+    source: 'https://doi.org/10.1093/biolinnean/blac073',
+    license: 'CC BY 4.0',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'ingressing-minds',
+    author: 'Michael Levin',
+    title:
+      'Ingressing Minds: Causal, Non-Physical Patterns In-Form Natural, Synthetic, and Hybrid Embodiments',
+    tradition: 'consciousness-science',
+    year: 2026,
+    source: 'https://doi.org/10.3390/philosophies11050161',
+    license: 'CC BY 4.0',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'iit-4-0',
+    author: 'Larissa Albantakis, Giulio Tononi et al.',
+    title:
+      'Integrated Information Theory (IIT) 4.0: Formulating the Properties of Phenomenal Existence in Physical Terms',
+    tradition: 'consciousness-science',
+    year: 2023,
+    source: 'https://doi.org/10.1371/journal.pcbi.1011465',
+    license: 'CC BY 4.0',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'claudes-constitution',
+    author: 'Anthropic',
+    title: 'Claude’s Constitution (January 2026)',
+    tradition: 'machine-minds',
+    year: 2026,
+    source: 'https://github.com/anthropics/claude-constitution/blob/main/20260120-constitution.md',
+    license: 'CC0 1.0',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'openai-model-spec',
+    author: 'OpenAI',
+    title: 'OpenAI Model Spec (2026-08-18)',
+    tradition: 'machine-minds',
+    year: 2026,
+    source: 'https://model-spec.openai.com/2026-08-18.html',
+    license: 'CC0 1.0',
   },
 ];

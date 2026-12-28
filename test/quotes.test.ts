@@ -10,22 +10,31 @@ function seed() {
       ('tao', 'Laozi', 'Tao Te Ching', '道德經', 'lzh', 'chinese'),
       ('med', 'Marcus Aurelius', 'Meditations', 'Τὰ εἰς ἑαυτόν', 'grc', 'stoic'),
       ('ecc', 'Qoheleth', 'Ecclesiastes', 'קֹהֶלֶת', 'hbo', 'abrahamic'),
-      ('ira', 'Seneca', 'On Anger', 'De ira', 'lat', 'stoic');
+      ('ira', 'Seneca', 'On Anger', 'De ira', 'lat', 'stoic'),
+      ('song', 'Whitman', 'Song of Myself', null, 'en', 'poetry');
     insert into texts (id, work_id, translator, year, language) values
       ('tao:legge', 'tao', 'James Legge', 1891, 'en'),
       ('med:casaubon', 'med', 'Meric Casaubon', 1634, 'en'),
       ('ecc:kjv', 'ecc', 'King James Version', 1611, 'en'),
-      ('ira:stewart', 'ira', 'Aubrey Stewart', 1889, 'en');
+      ('ira:stewart', 'ira', 'Aubrey Stewart', 1889, 'en'),
+      ('song:original', 'song', null, 1892, 'en');
     insert into passages (id, text_id, work_id, position, ref, ref_unit, raw, body) values
       ('tao:228', 'tao:legge', 'tao', 1, '63.1', '63', 'x', 'It is the way of the Tao to act without acting.'),
       ('tao:229', 'tao:legge', 'tao', 2, '63.2', '63', 'x', 'He recompenses injury with kindness.'),
       ('med:54', 'med:casaubon', 'med', 0, '1.1', '1', 'x', 'Of my grandfather Verus I have learned to be gentle and meek.'),
       ('ecc:1', 'ecc:kjv', 'ecc', 0, '7:1', '7.1', 'x', 'A good name is better than precious ointment; and the day of death than the day of one''s birth.'),
-      ('ira:1', 'ira:stewart', 'ira', 0, '1.1', '1.1', 'x', 'A short madness.');
+      ('ira:1', 'ira:stewart', 'ira', 0, '1.1', '1.1', 'x', 'A short madness.'),
+      ('song:1', 'song:original', 'song', 0, '1', '1', 'x', 'I celebrate myself, and sing myself,'),
+      ('song:2', 'song:original', 'song', 1, '1', '1', 'x', 'And what I assume you shall assume,'),
+      ('song:3', 'song:original', 'song', 2, '2', '2', 'x', 'Breath and smoke, breath, smoke, breath.'),
+      ('song:4', 'song:original', 'song', 3, '2', '2', 'x', 'The smoke of my own breath, echoes, ripples, buzz’d whispers, love-root, silk-thread, crotch and vine,');
     insert into originals (work_id, ref_unit, language, body, source_url, license) values
       ('tao', '63', 'lzh', '為無為，事無事，味無味。大小多少，報怨以德。', 'https://zh.wikisource.org/', 'CC BY-SA 4.0'),
       ('med', '1', 'grc', '(1.1) Παρὰ τοῦ πάππου Οὐήρου τὸ καλόηθες καὶ ἀόργητον. (2.1) Παρὰ τῆς δόξης καὶ μνήμης.', 'https://www.perseus.tufts.edu/', 'CC BY-SA 3.0'),
-      ('ira', '1.1', 'lat', '(1) breuem insaniam, iam uix ⟨iuvat⟩', 'https://la.wikisource.org/', 'CC BY-SA 4.0');
+      ('ira', '1.1', 'lat', '(1) breuem insaniam, iam uix ⟨iuvat⟩', 'https://la.wikisource.org/', 'CC BY-SA 4.0'),
+      ('song', '1', 'en', 'I celebrate myself, and sing myself,
+
+And what I assume you shall assume,', 'https://www.gutenberg.org/ebooks/1322', 'Public domain');
     insert into originals_fts (originals_fts) values ('rebuild');
     insert into passages_fts (passages_fts) values ('rebuild');
   `);
@@ -94,6 +103,40 @@ test('an altered quote returns no exact match and the closest candidates', () =>
   const chinese = seed().check('報怨以仁');
   assert.deepEqual(chinese.exact, []);
   assert.equal(chinese.candidates[0].id, 'tao:228');
+});
+
+test('a work written in English matches once, as the original, across its passages', () => {
+  const found = (quote: string) => {
+    const { exact, candidates } = seed().check(quote);
+    return { exact, candidates: candidates.filter((c) => c.id.startsWith('song')) };
+  };
+  for (const quote of ['what I assume you shall assume', 'sing myself, and what I assume']) {
+    assert.deepEqual(
+      found(quote).exact.map((m) => [m.id, m.ref, m.text]),
+      [['song:1', '1', 'original']],
+      quote,
+    );
+  }
+  const { exact, candidates } = found('what I assume you will assume');
+  assert.deepEqual(exact, []);
+  assert.deepEqual(
+    candidates.map((m) => [m.id, m.text]),
+    [['song:1', 'original']],
+  );
+});
+
+test('a unit found by its passages alone gives the one that holds the quote', () => {
+  const { exact } = seed().check('smoke of my own breath');
+  assert.deepEqual(
+    exact.map((m) => [m.id, m.ref, m.text]),
+    [['song:4', '2', 'original']],
+  );
+});
+
+test('a text that holds every piece of a quote, but not the quote, is no exact match', () => {
+  const { exact, candidates } = seed().check('shall assume you shall assume');
+  assert.deepEqual(exact, []);
+  assert.deepEqual([candidates[0].id, candidates[0].score], ['song:1', 0.99]);
 });
 
 test('work narrows the search and rejects unknown or ambiguous works', () => {

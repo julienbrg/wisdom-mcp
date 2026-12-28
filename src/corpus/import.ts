@@ -15,9 +15,13 @@ export interface ImportStats {
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
-// "analects:123" for a whole corpus passage, "analects:123b" for the second chapter in it.
+const letters = (n: number): string =>
+  n < 0 ? '' : letters(Math.floor(n / 26) - 1) + String.fromCharCode(97 + (n % 26));
+
+// "analects:123" for a whole corpus passage, "analects:123b" for the second chapter in it, and
+// "analects:123aa" for the 27th.
 const passageId = (workId: string, s: Pick<Segment, 'n' | 'part'>) =>
-  `${workId}:${s.n}${s.part ? String.fromCharCode(97 + s.part) : ''}`;
+  `${workId}:${s.n}${s.part ? letters(s.part) : ''}`;
 
 /** Each work's passages and originals, as the import stores them. */
 export async function prepareWorks(works: Work[], cacheDir: string, refresh = false) {

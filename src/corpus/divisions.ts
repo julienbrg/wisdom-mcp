@@ -20,6 +20,9 @@ const numeral = (s: string): number => {
 
 const dotted = (division: string, paragraph: number) => `${division}.${paragraph}`;
 
+/** The number that ends each verse of The Gospel of Buddha, set at the right margin. */
+const VERSE_NUMBER = /\s+(\d+)(?=[^\S\n]*(?:\n|$)|(?<=\.\s\d+) \p{Lu})/gu;
+
 /** A numbered division as "3.2", a named one as "Foreword 2". */
 const numbered = (division: string, paragraph: number) =>
   /^\d/.test(division) ? dotted(division, paragraph) : `${division} ${paragraph}`;
@@ -597,6 +600,7 @@ export const ENGLISH: Record<string, () => Divisions> = {
       return SIGNED.test(text) ? 'apparatus' : 'text';
     },
     clean: unpaged,
+    corrected: true,
     join: numbered,
   }),
 
@@ -618,6 +622,95 @@ export const ENGLISH: Record<string, () => Divisions> = {
       unpaged(raw)
         .replace(/\s*[[{][ivxlc]+[\]}]\s*\d+/g, '')
         .replace(/`/g, "'"),
+    corrected: true,
     join: numbered,
   }),
+
+  'initiation-human-and-solar': () => ({
+    start: /^FOREWORD$/,
+    // The glossary.
+    end: /^Adept$/,
+    // Tables of the rays, of the three departments and of the secrets of initiation.
+    skip: [
+      /^(?:1st Ray\.{3}.*|Consciousness|Secret of Initiation Logos)$/,
+      /^(?:Remember carefully that we|All human beings belong|As the student will observe)/,
+    ],
+    read(text) {
+      // The heading of chapter XVI has a lowercase L for its last numeral.
+      const chapter = chapterNumeral(text.replace(/^(CHAPTER XV)l/, '$1I'), /^CHAPTER ([IVX]+) - /);
+      if (chapter) return { open: `${chapter}` };
+      if (text === 'FOREWORD') return { open: 'Foreword' };
+      if (text === 'THE CONSTITUTION OF MAN') return { open: 'Constitution of Man' };
+      return SIGNED.test(text) ||
+        /^(?:Chart —|CHART:|Key to Diagram|RULES for APPLICANTS$)/.test(text)
+        ? 'apparatus'
+        : 'text';
+    },
+    clean: unpaged,
+    corrected: true,
+    join: numbered,
+  }),
+
+  'letters-on-occult-meditation': () => {
+    let outline = false;
+    return {
+      start: /^LETTER I - /,
+      end: /^GLOSSARY$/,
+      // Tables of the rays and colours, and of the schools.
+      skip: [
+        /^(?:FIRST SOLAR SYSTEM|1\. ?Life Aspect .*|Exoteric Esoteric|Preparatory Grades Advanced School)$/,
+        /^(?:In the activity system you have|This is but one of the ways|Only four as yet can be|There is also planned a)/,
+      ],
+      read(text) {
+        const letter = chapterNumeral(text, /^LETTER ([IVX]+)(?:\.? -|$)/);
+        if (letter) {
+          outline = !/Part [23]$/.test(text);
+          return { open: `${letter}` };
+        }
+        const dated =
+          /^(?:Sunday, )?(?:May|June|July|August|September|October|November) \w+,? 19\d\d\.?$/;
+        if (dated.test(text)) {
+          outline = false;
+          return 'apparatus';
+        }
+        return outline || text === '[See DIAGRAM]' ? 'apparatus' : 'text';
+      },
+      clean: unpaged,
+      corrected: true,
+      join: dotted,
+    };
+  },
+
+  'gospel-of-buddha': () => {
+    let chapter: number | null = null;
+    let verse = 0;
+    let paragraph = 0;
+    return {
+      start: /^PREFACE\.$/,
+      end: /^TABLE OF REFERENCE\.$/,
+      whole: true,
+      read(text, raw) {
+        if (text === 'PREFACE.') return { open: 'Preface' };
+        if (text === 'PRONUNCIATION.') chapter = 0;
+        if (chapter === null) {
+          return RULE.test(text) || text === 'Paul Carus.'
+            ? 'apparatus'
+            : { open: `Preface ${++paragraph}`, text: true };
+        }
+        const heading = !LOWER.test(text);
+        const opened = heading && chapterNumeral(text, /^([IVXLC]+)(?:\.|$)/);
+        if (opened) [chapter, verse] = [opened, 0];
+        if (!chapter) return { open: null };
+        if (heading || RULE.test(text)) return 'apparatus';
+        // Some verses have no number, some a misprinted one, and some blocks hold two.
+        const [first, last = first] = [...raw.matchAll(VERSE_NUMBER)].map((m) => Number(m[1]));
+        if (!last) return { open: `${chapter}.${verse + 1}`, text: true };
+        const range = first < last ? `${first}-${last}` : `${Math.max(last, verse + 1)}`;
+        verse = Math.max(last, verse + 1);
+        return { open: `${chapter}.${range}`, text: true };
+      },
+      opening: (text) => text.replace(VERSE_NUMBER, ''),
+      corrected: true,
+    };
+  },
 };

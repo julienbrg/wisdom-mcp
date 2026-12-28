@@ -195,4 +195,50 @@ export const ENGLISH: Record<string, () => Divisions> = {
     clean: (raw) => raw.replace(/\[\d+\]/g, ''),
     join: dotted,
   }),
+
+  'mysticism-underhill': () => {
+    let part = 0;
+    let heading = false;
+    return {
+      start: /^# PART ONE$/,
+      end: /^# BIBLIOGRAPHY$/,
+      notes: [/^(?:\^\d+\^ |NOTE TO THE TWELFTH)/, (text) => !/^(?:\^\d+\^|\\)/.test(text)],
+      read(text) {
+        const chapter = chapterNumeral(text, /^# CHAPTER ([IVX]+)$/);
+        if (/^# PART (?:ONE|TWO)$/.test(text)) {
+          part++;
+          return { open: null };
+        }
+        if (chapter) heading = true;
+        if (chapter) return { open: `${part}.${chapter}` };
+        if (/^# (?:CONCLUSION|APPENDIX)$/.test(text)) return { open: titled(text.slice(2)) };
+        if (/^#/.test(text) || RULE.test(text)) return 'apparatus';
+        // The table of contents again, under each chapter's title.
+        const summary = heading;
+        heading = false;
+        return summary ? 'apparatus' : 'text';
+      },
+      clean: (raw) =>
+        raw
+          .replace(/\^\d+\^/g, '')
+          .replace(/\\/g, '')
+          .replace(/---/g, '—')
+          .replace(/\*/g, '')
+          .replace(/\u00a0/g, ' '),
+      hyphenated: true,
+      join: (d, p) => (/^\d/.test(d) ? dotted(d, p) : `${d} ${p}`),
+    };
+  },
+
+  'essentials-of-mysticism': () => ({
+    start: /^THE ESSENTIALS OF MYSTICISM$/,
+    end: /^PRINTED IN GREAT BRITAIN/,
+    notes: [/^Footnote \d+:$/, NOTE_END],
+    read(text) {
+      if (/^I+$/.test(text)) return 'apparatus';
+      if (LOWER.test(text)) return 'text';
+      const title = titled(text.replace(/^I+ /, '').replace(/[“”]/g, ''));
+      return { open: title.replace('De L’enfant', 'de l’Enfant') };
+    },
+  }),
 };

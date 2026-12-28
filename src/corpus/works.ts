@@ -787,4 +787,22 @@ export const PILOT_WORKS: Work[] = [
     year: 1890,
     source: 'https://www.gutenberg.org/ebooks/57628',
   },
+  {
+    ...ENGLISH_WORK,
+    id: 'mysticism-underhill',
+    author: 'Evelyn Underhill',
+    title: 'Mysticism',
+    tradition: 'western-modern',
+    year: 1930,
+    source: 'https://archive.org/details/in.ernet.dli.2015.24525',
+  },
+  {
+    ...ENGLISH_WORK,
+    id: 'essentials-of-mysticism',
+    author: 'Evelyn Underhill',
+    title: 'The Essentials of Mysticism and Other Essays',
+    tradition: 'western-modern',
+    year: 1920,
+    source: 'https://www.gutenberg.org/ebooks/74203',
+  },
 ];

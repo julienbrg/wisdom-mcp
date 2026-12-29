@@ -1134,4 +1134,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://www.gutenberg.org/ebooks/3600',
     original: 'edition',
   },
+  {
+    id: 'theosophy-steiner',
+    author: 'Rudolf Steiner',
+    title: 'Theosophy',
+    originalTitle: 'Theosophie',
+    originalLanguage: 'de',
+    tradition: 'hermetic-esoteric',
+    translator: 'E. D. S.',
+    year: 1910,
+    source: 'https://archive.org/details/theosophyanintr01steigoog',
+    original: 'edition',
+  },
 ];

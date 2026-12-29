@@ -9,6 +9,8 @@ interface Page {
   url: string;
   /** Where to read the page, when the file itself is not the place. */
   link?: string;
+  /** Kept in `data/originals`, as no text of the scan at `url` can be downloaded clean. */
+  kept?: true;
 }
 
 interface Edition {
@@ -111,6 +113,12 @@ const sksText = (raw: string) =>
 
 // Both works of Saunders' translation come from this one book. Its footnotes are indented by two
 // spaces, its verse by four.
+const archive = (item: string, file: string): Edition => ({
+  license: 'Public domain (archive.org)',
+  pages: [{ file, url: `https://archive.org/details/${item}`, kept: true }],
+  text: (raw) => raw,
+});
+
 const SCHOPENHAUER: Edition = {
   ...gutenberg(47406),
   text: (raw) =>
@@ -222,14 +230,19 @@ const EDITIONS: Record<string, Edition> = {
     text: sksText,
   },
   'essays-of-montaigne': { ...gutenberg(48529, 49168, 58801), text: essaisText },
+  'theosophy-steiner': archive('rudolf-steiner-ga-009', 'theosophy-steiner.txt'),
 };
 
 /** The text of each page of a work's edition. */
 async function editionTexts(workId: string, cacheDir: string): Promise<string[]> {
   const edition = EDITIONS[workId];
   const texts: string[] = [];
-  for (const { file, url } of edition.pages)
-    texts.push(edition.text((await cached(cacheDir, file, url)).toString('utf-8')));
+  for (const { file, url, kept } of edition.pages) {
+    const raw = kept
+      ? readFileSync(new URL(`../../../data/originals/${file}`, import.meta.url))
+      : await cached(cacheDir, file, url);
+    texts.push(edition.text(raw.toString('utf-8')));
+  }
   return texts;
 }
 

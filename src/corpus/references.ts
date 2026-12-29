@@ -812,6 +812,25 @@ const ANCHORED: Record<string, Layout> = {
         .replace(/\s*-{0,2}\[[^\]]*\](?:--| --)|--\[[^\]]*\]|\s*\[[^\]]*D\.W\.\]/g, ' ')
         .replace(/ +(?=[.,;:?!]|$)/g, ''),
   },
+  'theosophy-steiner': {
+    start: /^When Johann Gottlieb Fichte/,
+    end: /^THE END$/,
+    // The scan has two pages twice.
+    skip: [/^When Johann"|^46 THEOSOPHY$/, /^THEOSOPHY$|BEING 45$/],
+    clean: (raw) =>
+      raw
+        .replace(/[\^*•■]/g, '')
+        .replace(/\{/g, '(')
+        .replace(/ +(?=[;:!?])/g, ''),
+    apparatus: (text) =>
+      (scanHead(text) && !/^LECTUAL-SOUL/.test(text)) ||
+      /^.{0,30}(?:THEOSOPHY|HUMAN BEING|AND DESTINY|THREE WORLDS|KNOWLEDGE|INTRODUCTION) ?\S{0,4}$|oo[gt]l|ivaiiia/.test(
+        text,
+      ) ||
+      /^\W*\w?\W*$/.test(text),
+    hyphenated: true,
+    corrected: true,
+  },
 };
 
 /** Where each unit starts, in order: a block's opening words, or after "…", words within one. */

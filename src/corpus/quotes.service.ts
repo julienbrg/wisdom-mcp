@@ -36,7 +36,8 @@ export class QuoteError extends Error {}
 
 /**
  * Lowercased, without section markers, whitespace or punctuation; diacritics are kept. Latin
- * editions write "brevem" or "breuem", "iam" or "jam", so v is read as u and j as i.
+ * editions write "brevem" or "breuem", "iam" or "jam", so v is read as u and j as i; æ, œ and ß
+ * are read as the two letters they join.
  */
 export function canonical(text: string): string {
   return text
@@ -45,7 +46,10 @@ export function canonical(text: string): string {
     .toLowerCase()
     .replace(/[\p{P}\p{S}\p{Z}\s]/gu, '')
     .replace(/v/g, 'u')
-    .replace(/j/g, 'i');
+    .replace(/j/g, 'i')
+    .replace(/æ/g, 'ae')
+    .replace(/œ/g, 'oe')
+    .replace(/ß/g, 'ss');
 }
 
 function trigrams(text: string): Set<string> {

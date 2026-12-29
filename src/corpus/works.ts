@@ -1049,4 +1049,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://www.gutenberg.org/ebooks/3800',
     original: 'edition',
   },
+  {
+    id: 'the-prince',
+    author: 'Niccolò Machiavelli',
+    title: 'The Prince',
+    originalTitle: 'Il principe',
+    originalLanguage: 'it',
+    tradition: 'western-modern',
+    translator: 'W. K. Marriott',
+    year: 1908,
+    source: 'https://www.gutenberg.org/ebooks/1232',
+    original: 'edition',
+  },
 ];

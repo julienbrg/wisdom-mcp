@@ -767,6 +767,16 @@ const ANCHORED: Record<string, Layout> = {
       !LOWER.test(text) ||
       /^(?:\[\d+\]|Part II\.$|Of (?:Human Bondage|the Power of the Understanding), or )/.test(text),
   },
+  'the-prince': {
+    start: /^Those who strive to obtain the good graces of a prince/,
+    apparatus: (text, raw) =>
+      !LOWER.test(text) ||
+      /^ \[\d\] /.test(raw) ||
+      /^(?:CHAPTER XVIII|Christopher Pitt\.|Alexander never did what|Italian Proverb\.|Virtue against fury|Edward Dacre|And sent to his friends)/.test(
+        text,
+      ),
+    clean: (raw) => raw.replace(/ ?\[\d+\]/g, '').replace(/_/g, ''),
+  },
 };
 
 /** Where each unit starts, in order: a block's opening words, or after "…", words within one. */

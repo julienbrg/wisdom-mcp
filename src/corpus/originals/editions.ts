@@ -121,6 +121,24 @@ const EDITIONS: Record<string, Edition> = {
       wikisourceText(raw).replace(/^(?:(?!.*\p{Ll}{2}).*|Finis \p{Lu}.*)(?:\n|$)/gmu, ''),
     corrected: true,
   },
+  'the-prince': {
+    ...wikisource(
+      'it',
+      'Il Principe/Dedica',
+      ...'I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI XXII XXIII XXIV XXV XXVI'
+        .split(' ')
+        .map((n) => `Il Principe/Capitolo ${n}`),
+      'Descrizione del modo tenuto dal Duca Valentino nello ammazzare Vitellozzo Vitelli, Oliverotto da Fermo, il Signor Pagolo e il duca di Gravina Orsini',
+      'La vita di Castruccio Castracani da Lucca',
+    ),
+    text: (raw) =>
+      wikisourceText(raw)
+        .replace(
+          /^[\s\S]*?(?:CAPITOLO [IVXL]+\.\n.*|DE’ MEDICI\.|\nNICCOLÒ MACHIAVELLI\.|SUOI AMICISSIMI\.)\n/,
+          '',
+        )
+        .replace(/^E\nRa /, 'Era '),
+  },
 };
 
 /** The text of each page of a work's edition. */

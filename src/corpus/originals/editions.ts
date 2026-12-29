@@ -181,6 +181,7 @@ const EDITIONS: Record<string, Edition> = {
     corrected: true,
   },
   'wisdom-of-life': SCHOPENHAUER,
+  'counsels-and-maxims': SCHOPENHAUER,
 };
 
 /** The text of each page of a work's edition. */

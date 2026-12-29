@@ -1097,4 +1097,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://www.gutenberg.org/ebooks/10741',
     original: 'edition',
   },
+  {
+    id: 'counsels-and-maxims',
+    author: 'Arthur Schopenhauer',
+    title: 'Counsels and Maxims',
+    originalTitle: 'Aphorismen zur Lebensweisheit, 5–6',
+    originalLanguage: 'de',
+    tradition: 'western-modern',
+    translator: 'T. Bailey Saunders',
+    year: 1890,
+    source: 'https://www.gutenberg.org/ebooks/10715',
+    original: 'edition',
+  },
 ];

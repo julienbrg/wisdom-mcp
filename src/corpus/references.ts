@@ -795,6 +795,7 @@ const ANCHORED: Record<string, Layout> = {
     apparatus: (text) => !LOWER.test(text) || /^An oration, of feigned matter/.test(text),
   },
   'wisdom-of-life': { start: /^In these pages I shall speak of/, ...SAUNDERS },
+  'counsels-and-maxims': { start: /^If my object in these pages/, ...SAUNDERS },
 };
 
 /** Where each unit starts, in order: a block's opening words, or after "…", words within one. */

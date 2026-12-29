@@ -588,12 +588,18 @@ const scan = (start: RegExp, skip?: [RegExp, RegExp]): Layout => ({
 });
 
 const SAUNDERS: Omit<Layout, 'start'> = {
-  apparatus: (text) => !LOWER.test(text) || /^(?:\[Footnote|Section \d\.--|CHAPTER)/.test(text),
+  apparatus: (text) =>
+    !LOWER.test(text) ||
+    /^(?:\[Footnote|Section \d\.--|CHAPTER)/.test(text) ||
+    // The last paragraphs of three footnotes.
+    /^(?:The fame of a great action|These remarks are applicable not|In one of the Vedic|Now the Old Testament)/.test(
+      text,
+    ),
   clean: (raw) =>
     raw
       .replace(/^(?:[A-Z ]+\.--)?SECTION \d+\.\s*/, '')
       .replace(/\[\d\]|_/g, '')
-      .replace(/\[Greek: ([^\]]*)\]/g, '$1'),
+      .replace(/\[Greek:\s([^\]]*)\]/gi, '$1'),
 };
 
 const MAC_ROMAN: Record<string, string> = {
@@ -754,7 +760,7 @@ const ANCHORED: Record<string, Layout> = {
     start: /^SUPPOSING that Truth is a woman/,
     end: /^End of Project Gutenberg/,
     apparatus: (text) => !LOWER.test(text) || /^(?:By F W|Translated by) /.test(text),
-    clean: (raw) => raw.replace(/^\d+A?\.(?: |--)/, '').replace(/\s*\[FOOTNOTE: [^\]]*\]/g, ''),
+    clean: (raw) => raw.replace(/^\d+A?\.(?: |--)/, '').replace(/\s*\[FOOTNOTE:\s[^\]]*\]/gi, ''),
   },
   'thus-spake-zarathustra': {
     start: /^When Zarathustra was thirty years old/,
@@ -816,9 +822,13 @@ const ANCHORED: Record<string, Layout> = {
     end: /^APOLOGY:/,
     skip: [/^ETEXT EDITOR/, /^CHAPTER /],
     apparatus: (text, raw) =>
-      !LOWER.test(text) || /^(?:\[|\*|his master had often|Chapter XII\. Apology)/.test(raw.trim()),
+      !LOWER.test(text) ||
+      /^(?:\[|\*|his master had often|“Mandane, in Xenophon|Chapter XII\. Apology)/.test(
+        raw.trim(),
+      ),
     clean: (raw) =>
       raw
+        .replace(/\*--\(The original has[^)]*\)|\*|__/g, '')
         .replace(/\s*-{0,2}\[[^\]]*\](?:--| --)|--\[[^\]]*\]|\s*\[[^\]]*D\.W\.\]/g, ' ')
         .replace(/ +(?=[.,;:?!]|$)/g, ''),
   },

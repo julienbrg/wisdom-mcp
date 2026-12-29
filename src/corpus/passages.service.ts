@@ -13,6 +13,11 @@ const LANGUAGES: Record<string, string> = {
   grc: 'Ancient Greek',
   hbo: 'Ancient Hebrew',
   lat: 'Latin',
+  fr: 'French',
+  es: 'Spanish',
+  it: 'Italian',
+  de: 'German',
+  da: 'Danish',
   [ENGLISH]: 'English',
 };
 

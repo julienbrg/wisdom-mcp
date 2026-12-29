@@ -2,7 +2,9 @@ import { Inject, Injectable } from '@nestjs/common';
 import { DB, type Db } from '../database/database.module.js';
 import { STOP_WORDS } from './search.service.js';
 
-const FTS_CANDIDATES = 50;
+const FTS_CANDIDATES = 500;
+/** Scoring is slower than looking for an exact match, so only the best ranked are scored. */
+const SCORED = 50;
 const RETURNED = 5;
 const MIN_CHARS = 3;
 
@@ -36,7 +38,8 @@ export class QuoteError extends Error {}
 
 /**
  * Lowercased, without section markers, whitespace or punctuation; diacritics are kept. Latin
- * editions write "brevem" or "breuem", "iam" or "jam", so v is read as u and j as i.
+ * editions write "brevem" or "breuem", "iam" or "jam", so v is read as u and j as i; æ, œ and ß
+ * are read as the two letters they join.
  */
 export function canonical(text: string): string {
   return text
@@ -45,7 +48,10 @@ export function canonical(text: string): string {
     .toLowerCase()
     .replace(/[\p{P}\p{S}\p{Z}\s]/gu, '')
     .replace(/v/g, 'u')
-    .replace(/j/g, 'i');
+    .replace(/j/g, 'i')
+    .replace(/æ/g, 'ae')
+    .replace(/œ/g, 'oe')
+    .replace(/ß/g, 'ss');
 }
 
 function trigrams(text: string): Set<string> {
@@ -121,13 +127,15 @@ export class QuotesService {
 
     const found = new Map<string, QuoteMatch>();
     const add = (rows: Row[], stored: QuoteMatch['text']) => {
-      for (const r of rows) {
+      for (const [i, r] of rows.entries()) {
         // The passages of a work written in English are its original, already matched by unit.
         const text = r.language === 'en' ? 'original' : stored;
         const key = text === 'original' ? `${r.work}\0${r.unit}` : r.id;
         if (!r.id || !key || found.get(key)?.score === 1) continue;
         const body = canonical(r.body);
-        const score = body.includes(q) ? 1 : similarity(body, grams, q.length);
+        const exact = body.includes(q);
+        if (!exact && i >= SCORED) continue;
+        const score = exact ? 1 : similarity(body, grams, q.length);
         if (score <= (found.get(key)?.score ?? -1)) continue;
         found.set(key, { id: r.id, author: r.author, title: r.title, ref: r.ref, text, score });
       }

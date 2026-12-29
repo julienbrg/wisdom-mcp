@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { ENGLISH } from './divisions.js';
-import { english } from './english.js';
+import { dehyphenator, english, mend } from './english.js';
+import { correct, loadCorrections } from './originals/corrections.js';
 import { gitaRange } from './originals/gita-verses.js';
 import { squash, type BilaraSegment, type SourceText } from './originals/source.js';
 
@@ -517,6 +518,10 @@ interface Layout {
     /** Blocks that open a page's notes though they do not look like it. */
     notes?: string[];
   };
+  /** The file breaks words at line and page ends. */
+  hyphenated?: boolean;
+  /** Misreadings in `data/corrections/<work>.json`, by block. */
+  corrected?: boolean;
 }
 
 const LOWER = /\p{Ll}/u;
@@ -581,6 +586,31 @@ const scan = (start: RegExp, skip?: [RegExp, RegExp]): Layout => ({
   skip,
   apparatus: scanApparatus,
 });
+
+const SAUNDERS: Omit<Layout, 'start'> = {
+  apparatus: (text) =>
+    !LOWER.test(text) ||
+    /^(?:\[Footnote|Section \d\.--|CHAPTER)/.test(text) ||
+    // The last paragraphs of three footnotes.
+    /^(?:The fame of a great action|These remarks are applicable not|In one of the Vedic|Now the Old Testament)/.test(
+      text,
+    ),
+  clean: (raw) =>
+    raw
+      .replace(/^(?:[A-Z ]+\.--)?SECTION \d+\.\s*/, '')
+      .replace(/\[\d\]|_/g, '')
+      .replace(/\[Greek:\s([^\]]*)\]/gi, '$1'),
+};
+
+const MAC_ROMAN: Record<string, string> = {
+  š: 'ö',
+  Ÿ: 'ü',
+  Š: 'ä',
+  Ž: 'é',
+  '†': 'Ü',
+  '•': 'ï',
+  Ñ: '—',
+};
 
 // Translations with no numbers, aligned by hand on the source paragraphs, or Plato's as above.
 // The later Greek works are aligned the same way on a Perseus or First1KGreek English
@@ -715,6 +745,124 @@ const ANCHORED: Record<string, Layout> = {
     start: /^It is probable that those who seek after anything/,
     apparatus: (text) => !LOWER.test(text) || /^_.*_$/.test(text),
   },
+  // The translators' notes and the maxims they quote stand between the maxims, or close them.
+  'maxims-la-rochefoucauld': {
+    start: /^What we term virtue is often/,
+    end: /^INDEX$/,
+    apparatus: (text) => !LOWER.test(text) || /^(?:[[{*"]|So Junius|See also|[IVX]+\. )/.test(text),
+    clean: (raw) =>
+      raw
+        .replace(/^(?:\d+|4ll|[IVXLC]+)\.--/, '')
+        .replace(/\s+(?:\[[^\]]+\]|\((?:1[6{]|See|To|Maxim|Ms|Ibid|Repit)[^)]*\))$/, '')
+        .replace(/[{}*]/g, ''),
+  },
+  'beyond-good-and-evil': {
+    start: /^SUPPOSING that Truth is a woman/,
+    end: /^End of Project Gutenberg/,
+    apparatus: (text) => !LOWER.test(text) || /^(?:By F W|Translated by) /.test(text),
+    clean: (raw) => raw.replace(/^\d+A?\.(?: |--)/, '').replace(/\s*\[FOOTNOTE:\s[^\]]*\]/gi, ''),
+  },
+  'thus-spake-zarathustra': {
+    start: /^When Zarathustra was thirty years old/,
+    end: /^APPENDIX\.$/,
+    apparatus: (text) =>
+      /^\d+\.$/.test(text) ||
+      (!LOWER.test(text) &&
+        /^(?:[IVXL]+\. |\(OR |.*\bPART\.$|ZARATHUSTRA’S DISCOURSES)/.test(text)),
+  },
+  // Jacobs' preface, bibliography and notes are his own.
+  'art-of-worldly-wisdom': {
+    start: /^No laws for the just/,
+    end: /^NOTES$/,
+    apparatus: (text) =>
+      /^.{0,9}F W\S+ WISDOM.{0,5}$/i.test(text) || /^(?:[ivxlc]+|\P{L}*\p{L}?\P{L}*)$/u.test(text),
+    clean: (raw) =>
+      raw
+        .replace(/^[ivxlcIVXLC]+\s+(?=\p{Lu})/u, '')
+        .replace(/ +([;:!?])/g, '$1')
+        .replace(/" +([^"]*?) +"/g, '"$1"')
+        .replace(/(^|\s)" +(?=\w)/gm, '$1"'),
+    hyphenated: true,
+    corrected: true,
+  },
+  ethics: {
+    start: /^PART I\. CONCERNING GOD/,
+    end: /^End of the Ethics/,
+    apparatus: (text) =>
+      !LOWER.test(text) ||
+      /^(?:\[\d+\]|Part II\.$|Of (?:Human Bondage|the Power of the Understanding), or )/.test(text),
+  },
+  'the-prince': {
+    start: /^Those who strive to obtain the good graces of a prince/,
+    apparatus: (text, raw) =>
+      !LOWER.test(text) ||
+      /^ \[\d\] /.test(raw) ||
+      /^(?:CHAPTER XVIII|Christopher Pitt\.|Alexander never did what|Italian Proverb\.|Virtue against fury|Edward Dacre|And sent to his friends)/.test(
+        text,
+      ),
+    clean: (raw) => raw.replace(/ ?\[\d+\]/g, '').replace(/_/g, ''),
+  },
+  utopia: {
+    start: /^Henry VIII\., the unconquered King/,
+    apparatus: (text) => !LOWER.test(text),
+  },
+  'praise-of-folly': {
+    start: /^As I was coming awhile since out of Italy/,
+    apparatus: (text) => !LOWER.test(text) || /^An oration, of feigned matter/.test(text),
+  },
+  'wisdom-of-life': { start: /^In these pages I shall speak of/, ...SAUNDERS },
+  'counsels-and-maxims': { start: /^If my object in these pages/, ...SAUNDERS },
+  kierkegaard: {
+    start: /^What is a poet\?/,
+    apparatus: (text, raw) => !LOWER.test(text) || /^(?:\[Footnote|_[A-F]_ |\()/.test(raw),
+    clean: (raw) => raw.replace(/\[\d+\]|_/g, ''),
+  },
+  'essays-of-montaigne': {
+    start: /^The most usual way of appeasing the indignation/,
+    end: /^APOLOGY:/,
+    skip: [/^ETEXT EDITOR/, /^CHAPTER /],
+    apparatus: (text, raw) =>
+      !LOWER.test(text) ||
+      /^(?:\[|\*|his master had often|“Mandane, in Xenophon|Chapter XII\. Apology)/.test(
+        raw.trim(),
+      ),
+    clean: (raw) =>
+      raw
+        .replace(/\*--\(The original has[^)]*\)|\*|__/g, '')
+        .replace(/\s*-{0,2}\[[^\]]*\](?:--| --)|--\[[^\]]*\]|\s*\[[^\]]*D\.W\.\]/g, ' ')
+        .replace(/ +(?=[.,;:?!]|$)/g, ''),
+  },
+  'theosophy-steiner': {
+    start: /^When Johann Gottlieb Fichte/,
+    end: /^THE END$/,
+    // The scan has two pages twice.
+    skip: [/^When Johann"|^46 THEOSOPHY$/, /^THEOSOPHY$|BEING 45$/],
+    clean: (raw) =>
+      raw
+        .replace(/[\^*•■]/g, '')
+        .replace(/\{/g, '(')
+        .replace(/ +(?=[;:!?])/g, ''),
+    apparatus: (text) =>
+      (scanHead(text) && !/^LECTUAL-SOUL/.test(text)) ||
+      /^.{0,30}(?:THEOSOPHY|HUMAN BEING|AND DESTINY|THREE WORLDS|KNOWLEDGE|INTRODUCTION) ?\S{0,4}$|oo[gt]l|ivaiiia/.test(
+        text,
+      ) ||
+      /^\W*\w?\W*$/.test(text),
+    hyphenated: true,
+    corrected: true,
+  },
+  'story-of-my-life-steiner': {
+    start: /^IN public discussions/,
+    end: /^## CONCLUSION$/,
+    skip: [/^--$/, /^\d+(?:-[ivx]+)?$|^IN public/],
+    // The e-text reads some Mac Roman letters as Windows ones.
+    clean: (raw) =>
+      raw
+        .replace(/ ?\(\d\)|\*| \d{1,3}$/g, '')
+        .replace(/DeŸtsche/g, 'Deutsche')
+        .replace(/[šŸŠŽ†•Ñ]/g, (letter) => MAC_ROMAN[letter]),
+    apparatus: (text) => /^\d+(?:-[ivx]+)?$/.test(text),
+  },
 };
 
 /** Where each unit starts, in order: a block's opening words, or after "…", words within one. */
@@ -754,7 +902,11 @@ function span(from: string, to: string): string {
  */
 export function anchored(workId: string, blocks: string[], anchors: Anchor[]): Segment[] {
   const layout = ANCHORED[workId];
-  const cleaned = blocks.map((b) => layout.clean?.(b) ?? b);
+  const corrections = layout.corrected ? loadCorrections(workId) : {};
+  const rejoin = layout.hyphenated ? dehyphenator(blocks) : (s: string) => s;
+  const cleaned = blocks.map((b, n) =>
+    correct(String(n), rejoin(layout.clean?.(b) ?? b), corrections),
+  );
   const texts = cleaned.map(squash);
   const start = texts.findIndex((t) => layout.start.test(t));
   if (start < 0) throw new Error(`${workId}: main text start not found`);
@@ -803,6 +955,7 @@ export function anchored(workId: string, blocks: string[], anchors: Anchor[]): S
     return { n, part: 0, raw, text: cleaned[n], ref, refUnit: ref, apparatus: !ref };
   });
   if (k < anchors.length) throw new Error(`${workId}: anchor not found: ${anchors[k].join(' ')}`);
+  if (layout.hyphenated) mend(segments, rejoin);
   return segments;
 }
 

@@ -47,6 +47,12 @@ test('canonical drops whitespace, punctuation and section markers but keeps diac
   assert.equal(canonical('A good  name, is "better"!'), 'agoodnameisbetter');
 });
 
+test('canonical reads ligatures as the letters they join', () => {
+  assert.equal(canonical('Cælum, cœna'), canonical('caelum coena'));
+  assert.equal(canonical('daß'), canonical('dass'));
+  assert.equal(canonical('beſtändig'), 'beständig');
+});
+
 test('a Latin quote is found whether it writes u or v, i or j', () => {
   const service = seed();
   for (const quote of ['brevem insaniam', 'BREVEM', 'jam vix iuuat', 'breuem insaniam iam uix']) {

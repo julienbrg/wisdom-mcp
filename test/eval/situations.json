@@ -883,5 +883,83 @@
       "soul-and-its-mechanism:644",
       "soul-and-its-mechanism:650"
     ]
+  },
+  {
+    "id": "jealous-without-proof",
+    "situation": "I keep checking my partner's phone. There's nothing there, but the doubt eats at me. Is this even love?",
+    "relevant": [
+      "maxims-la-rochefoucauld:128",
+      "maxims-la-rochefoucauld:488",
+      "maxims-la-rochefoucauld:697"
+    ]
+  },
+  {
+    "id": "cannot-say-no",
+    "situation": "I say yes to everyone at work because I don't know how to turn people down without offending them.",
+    "relevant": ["art-of-worldly-wisdom:951"]
+  },
+  {
+    "id": "faults-we-overlook-in-marriage",
+    "situation": "Is it dishonest to overlook my wife's little lies and flatter her a bit to keep the peace at home?",
+    "relevant": ["praise-of-folly:27"]
+  },
+  {
+    "id": "worn-out-by-long-hours",
+    "situation": "I work twelve hours a day and there is nothing left of me in the evening. Does a life have to be like this?",
+    "relevant": ["utopia:43"]
+  },
+  {
+    "id": "surrounded-by-yes-men",
+    "situation": "I run a company and everyone tells me what I want to hear. How do I get the truth from my team?",
+    "relevant": ["the-prince:290", "the-prince:291"]
+  },
+  {
+    "id": "hating-him-back",
+    "situation": "He hates me and I hate him back, and it only gets worse. Can anything stop it?",
+    "relevant": ["ethics:557", "ethics:558"]
+  },
+  {
+    "id": "happier-by-myself",
+    "situation": "I'd rather stay home alone than go out with people. My friends say something is wrong with me.",
+    "relevant": ["counsels-and-maxims:91", "counsels-and-maxims:97", "counsels-and-maxims:98"]
+  },
+  {
+    "id": "bored-with-free-time",
+    "situation": "I retired with money and time, and I'm bored to death from morning to night.",
+    "relevant": ["wisdom-of-life:54", "wisdom-of-life:60", "wisdom-of-life:64"]
+  },
+  {
+    "id": "becoming-like-them",
+    "situation": "I've fought a cruel company in court for years, and I'm starting to use the same dirty methods they do.",
+    "relevant": ["beyond-good-and-evil:168"]
+  },
+  {
+    "id": "stung-by-small-gossip",
+    "situation": "People online tear me down over every little thing, and I waste my days answering them.",
+    "relevant": [
+      "thus-spake-zarathustra:646",
+      "thus-spake-zarathustra:662",
+      "thus-spake-zarathustra:664"
+    ]
+  },
+  {
+    "id": "too-heavy-for-others",
+    "situation": "I'm exhausted and in trouble, and I feel I'm too much of a burden for anyone to want me around.",
+    "relevant": ["kierkegaard:441", "kierkegaard:442", "kierkegaard:444"]
+  },
+  {
+    "id": "only-friend-died",
+    "situation": "The one friend who really knew me has died, and everything since feels like half a life.",
+    "relevant": ["essays-of-montaigne:1026", "essays-of-montaigne:2123"]
+  },
+  {
+    "id": "mood-swings-with-everything",
+    "situation": "Every nice or nasty thing that happens carries me away, and I judge everything by how it makes me feel.",
+    "relevant": ["theosophy-steiner:610", "theosophy-steiner:617", "theosophy-steiner:619"]
+  },
+  {
+    "id": "alone-with-what-i-sense",
+    "situation": "I have always sensed something spiritual behind things, and nobody around me takes it seriously.",
+    "relevant": ["story-of-my-life-steiner:101", "story-of-my-life-steiner:1129"]
   }
 ]

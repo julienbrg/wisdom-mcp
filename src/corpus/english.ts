@@ -92,7 +92,7 @@ export function dehyphenator(texts: string[]) {
 }
 
 /** Gives a word that a page break cuts in two back to the passage it starts in. */
-function mend(segments: Segment[], rejoin: (text: string) => string) {
+export function mend(segments: Segment[], rejoin: (text: string) => string) {
   const kept = segments.filter((s) => !s.apparatus);
   kept.slice(1).forEach((next, i) => {
     const head = kept[i].text.match(/\p{L}+[-¬]\s*$/u);

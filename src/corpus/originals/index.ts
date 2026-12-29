@@ -1,4 +1,5 @@
 import type { Work } from '../works.js';
+import { loadEdition } from './editions.js';
 import { loadGita } from './gita.js';
 import { gitaVerses } from './gita-verses.js';
 import { meditationsChapters } from './meditations.js';
@@ -30,6 +31,8 @@ export function loadSource(work: Work, cacheDir: string): Promise<SourceText> {
       return loadSefaria(id, cacheDir);
     case 'gita':
       return loadGita(cacheDir);
+    case 'edition':
+      return loadEdition(id, cacheDir);
     case 'english':
       throw new Error(`${id} is its own original: it has no source to load`);
   }

@@ -379,6 +379,27 @@ test('anchored: a scan by Bekker column, its heads apparatus and its footnotes l
   );
 });
 
+test('anchored: a word cut by a page break goes back to the block it starts in', () => {
+  const blocks = [
+    'No laws for the just.',
+    'ii Be wise : a man of ability is con-',
+    'ART OF WORLDLY WISDOM 3',
+    'tent, though content is rare.',
+  ];
+  assert.deepEqual(
+    anchored('art-of-worldly-wisdom', blocks, [
+      ['1', 'No laws'],
+      ['2', 'Be wise'],
+    ]).map((s) => [s.refUnit, s.text]),
+    [
+      ['1', 'No laws for the just.'],
+      ['2', 'Be wise: a man of ability is content,'],
+      [null, 'ART OF WORLDLY WISDOM 3'],
+      ['2', 'though content is rare.'],
+    ],
+  );
+});
+
 test("anchored: a scan's footnotes run from the first one on a page to the next page head", () => {
   const blocks = [
     'BOOK  I',

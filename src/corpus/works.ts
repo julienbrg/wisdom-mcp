@@ -1025,4 +1025,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://www.gutenberg.org/ebooks/1998',
     original: 'edition',
   },
+  {
+    id: 'art-of-worldly-wisdom',
+    author: 'Baltasar Gracián',
+    title: 'The Art of Worldly Wisdom',
+    originalTitle: 'Oráculo manual y arte de prudencia',
+    originalLanguage: 'es',
+    tradition: 'western-modern',
+    translator: 'Joseph Jacobs',
+    year: 1892,
+    source: 'https://archive.org/details/artworldlywisdo01jacogoog',
+    original: 'edition',
+  },
 ];

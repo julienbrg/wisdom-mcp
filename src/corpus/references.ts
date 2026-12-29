@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { ENGLISH } from './divisions.js';
-import { english } from './english.js';
+import { dehyphenator, english, mend } from './english.js';
+import { correct, loadCorrections } from './originals/corrections.js';
 import { gitaRange } from './originals/gita-verses.js';
 import { squash, type BilaraSegment, type SourceText } from './originals/source.js';
 
@@ -517,6 +518,10 @@ interface Layout {
     /** Blocks that open a page's notes though they do not look like it. */
     notes?: string[];
   };
+  /** The file breaks words at line and page ends. */
+  hyphenated?: boolean;
+  /** Misreadings in `data/corrections/<work>.json`, by block. */
+  corrected?: boolean;
 }
 
 const LOWER = /\p{Ll}/u;
@@ -740,6 +745,21 @@ const ANCHORED: Record<string, Layout> = {
       (!LOWER.test(text) &&
         /^(?:[IVXL]+\. |\(OR |.*\bPART\.$|ZARATHUSTRA’S DISCOURSES)/.test(text)),
   },
+  // Jacobs' preface, bibliography and notes are his own.
+  'art-of-worldly-wisdom': {
+    start: /^No laws for the just/,
+    end: /^NOTES$/,
+    apparatus: (text) =>
+      /^.{0,9}F W\S+ WISDOM.{0,5}$/i.test(text) || /^(?:[ivxlc]+|\P{L}*\p{L}?\P{L}*)$/u.test(text),
+    clean: (raw) =>
+      raw
+        .replace(/^[ivxlcIVXLC]+\s+(?=\p{Lu})/u, '')
+        .replace(/ +([;:!?])/g, '$1')
+        .replace(/" +([^"]*?) +"/g, '"$1"')
+        .replace(/(^|\s)" +(?=\w)/gm, '$1"'),
+    hyphenated: true,
+    corrected: true,
+  },
 };
 
 /** Where each unit starts, in order: a block's opening words, or after "…", words within one. */
@@ -779,7 +799,11 @@ function span(from: string, to: string): string {
  */
 export function anchored(workId: string, blocks: string[], anchors: Anchor[]): Segment[] {
   const layout = ANCHORED[workId];
-  const cleaned = blocks.map((b) => layout.clean?.(b) ?? b);
+  const corrections = layout.corrected ? loadCorrections(workId) : {};
+  const rejoin = layout.hyphenated ? dehyphenator(blocks) : (s: string) => s;
+  const cleaned = blocks.map((b, n) =>
+    correct(String(n), rejoin(layout.clean?.(b) ?? b), corrections),
+  );
   const texts = cleaned.map(squash);
   const start = texts.findIndex((t) => layout.start.test(t));
   if (start < 0) throw new Error(`${workId}: main text start not found`);
@@ -828,6 +852,7 @@ export function anchored(workId: string, blocks: string[], anchors: Anchor[]): S
     return { n, part: 0, raw, text: cleaned[n], ref, refUnit: ref, apparatus: !ref };
   });
   if (k < anchors.length) throw new Error(`${workId}: anchor not found: ${anchors[k].join(' ')}`);
+  if (layout.hyphenated) mend(segments, rejoin);
   return segments;
 }
 

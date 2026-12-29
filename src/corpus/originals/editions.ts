@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { cached } from '../cache.js';
 import { correct, loadCorrections } from './corrections.js';
+import { markupText } from './markup.js';
 import { squash, type SourceText } from './source.js';
 
 interface Page {
@@ -30,6 +31,31 @@ const gutenberg = (...ids: number[]) => ({
     link: `https://www.gutenberg.org/ebooks/${id}`,
   })),
 });
+
+const SITES = { es: 'Spanish', it: 'Italian', la: 'Latin' };
+
+const wikisource = (language: keyof typeof SITES, ...titles: string[]) => ({
+  license: `CC BY-SA 4.0 (${SITES[language]} Wikisource)`,
+  pages: titles.map((title) => ({
+    file: `wikisource-${language}-${title.replace(/[^\p{L}\p{N}]+/gu, '-')}.html.json`,
+    url: `https://${language}.wikisource.org/w/api.php?action=parse&format=json&formatversion=2&prop=text&page=${encodeURIComponent(title)}`,
+    link: `https://${language}.wikisource.org/wiki/${encodeURI(title.replace(/ /g, '_'))}`,
+  })),
+});
+
+/** A Wikisource page as it reads, without its header, page numbers, side heads and notes. */
+function wikisourceText(raw: string): string {
+  const { parse } = JSON.parse(raw) as { parse: { text: string } };
+  return markupText(
+    parse.text,
+    (tag, attributes) =>
+      /^(?:style|script)$/.test(tag) ||
+      /noexport|noprint|pagenum|numeropagina|metadata|\breference|sidenote|titulusHeader|ws-data|mw-editsection/.test(
+        attributes,
+      ) ||
+      /display:\s*none|float:\s*right/.test(attributes),
+  ).replace(/\u00ad/g, '');
+}
 
 /**
  * A Project Gutenberg text without its preamble and licence. Lines are joined into paragraphs, but
@@ -67,6 +93,19 @@ const EDITIONS: Record<string, Edition> = {
   'thus-spake-zarathustra': {
     ...gutenberg(7205),
     text: (raw) => gutenbergText(raw).replace(/_/g, ''),
+  },
+  'art-of-worldly-wisdom': {
+    ...wikisource(
+      'es',
+      ...[
+        'Al lector',
+        ...Array.from({ length: 12 }, (_, i) => `Aforismos (${25 * i + 1}-${25 * (i + 1)})`),
+      ].map((page) => `Oráculo manual y arte de prudencia/${page}`),
+    ),
+    text: (raw) =>
+      wikisourceText(raw)
+        .replace(/^(?:Al lector|🙝🙟)(?:\n|$)/gm, '')
+        .replace(/^\d+\. /gm, ''),
   },
 };
 

@@ -1037,4 +1037,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://archive.org/details/artworldlywisdo01jacogoog',
     original: 'edition',
   },
+  {
+    id: 'ethics',
+    author: 'Benedict de Spinoza',
+    title: 'The Ethics',
+    originalTitle: 'Ethica ordine geometrico demonstrata',
+    originalLanguage: 'lat',
+    tradition: 'western-modern',
+    translator: 'R. H. M. Elwes',
+    year: 1883,
+    source: 'https://www.gutenberg.org/ebooks/3800',
+    original: 'edition',
+  },
 ];

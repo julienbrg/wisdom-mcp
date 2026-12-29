@@ -760,6 +760,13 @@ const ANCHORED: Record<string, Layout> = {
     hyphenated: true,
     corrected: true,
   },
+  ethics: {
+    start: /^PART I\. CONCERNING GOD/,
+    end: /^End of the Ethics/,
+    apparatus: (text) =>
+      !LOWER.test(text) ||
+      /^(?:\[\d+\]|Part II\.$|Of (?:Human Bondage|the Power of the Understanding), or )/.test(text),
+  },
 };
 
 /** Where each unit starts, in order: a block's opening words, or after "…", words within one. */

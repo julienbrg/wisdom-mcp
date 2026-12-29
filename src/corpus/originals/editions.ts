@@ -107,6 +107,20 @@ const EDITIONS: Record<string, Edition> = {
         .replace(/^(?:Al lector|🙝🙟)(?:\n|$)/gm, '')
         .replace(/^\d+\. /gm, ''),
   },
+  // Every heading stands on a line of its own.
+  ethics: {
+    ...wikisource(
+      'la',
+      'Ethica/Pars prima - De Deo',
+      'Ethica/Pars secunda - De natura et origine mentis',
+      'Ethica/Pars tertia - De origine et natura affectuum',
+      'Ethica/Pars quarta - De servitute humana seu de affectuum viribus',
+      'Ethica/Pars quinta - De potentia intellectus seu de libertate humana',
+    ),
+    text: (raw) =>
+      wikisourceText(raw).replace(/^(?:(?!.*\p{Ll}{2}).*|Finis \p{Lu}.*)(?:\n|$)/gmu, ''),
+    corrected: true,
+  },
 };
 
 /** The text of each page of a work's edition. */

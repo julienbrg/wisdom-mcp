@@ -777,6 +777,10 @@ const ANCHORED: Record<string, Layout> = {
       ),
     clean: (raw) => raw.replace(/ ?\[\d+\]/g, '').replace(/_/g, ''),
   },
+  utopia: {
+    start: /^Henry VIII\., the unconquered King/,
+    apparatus: (text) => !LOWER.test(text),
+  },
 };
 
 /** Where each unit starts, in order: a block's opening words, or after "…", words within one. */

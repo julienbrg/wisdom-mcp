@@ -1061,4 +1061,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://www.gutenberg.org/ebooks/1232',
     original: 'edition',
   },
+  {
+    id: 'utopia',
+    author: 'Thomas More',
+    title: 'Utopia',
+    originalTitle: 'De optimo reipublicae statu deque nova insula Utopia',
+    originalLanguage: 'lat',
+    tradition: 'western-modern',
+    translator: 'Gilbert Burnet',
+    year: 1684,
+    source: 'https://www.gutenberg.org/ebooks/2130',
+    original: 'edition',
+  },
 ];

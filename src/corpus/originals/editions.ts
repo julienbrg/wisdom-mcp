@@ -139,6 +139,31 @@ const EDITIONS: Record<string, Edition> = {
         )
         .replace(/^E\nRa /, 'Era '),
   },
+  // Headings are the short lines; the first letters are set apart as drop capitals.
+  utopia: {
+    ...wikisource(
+      'la',
+      'Utopia/Liber I',
+      ...[
+        'De Utopiensium insula',
+        'De urbibus, ac nominatim de Amauroto',
+        'De magistratibus',
+        'De artificiis',
+        'De commerciis mutuis',
+        'De peregrinatione Utopiensium',
+        'De seruis',
+        'De re militari',
+        'De religionibus Utopiensium',
+      ].map((chapter) => `Utopia/Liber II/${chapter}`),
+    ),
+    text: (raw) =>
+      wikisourceText(raw)
+        .replace(/^.{0,199}(?:\n|$)/gm, '')
+        .replace(/^(\p{Lu}) (\p{L})(?=(\p{Ll})?)/u, (_, a: string, b: string, low?: string) =>
+          low ? a + b.toLowerCase() : a + b,
+        ),
+    corrected: true,
+  },
 };
 
 /** The text of each page of a work's edition. */

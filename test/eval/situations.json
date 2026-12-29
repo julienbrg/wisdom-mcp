@@ -823,5 +823,65 @@
       "claudes-constitution:175",
       "claudes-constitution:177"
     ]
+  },
+  {
+    "id": "grieving-a-child",
+    "situation": "My little boy died and I cannot accept it. I would try anything to bring him back.",
+    "relevant": ["gospel-of-buddha:1567", "gospel-of-buddha:1568", "gospel-of-buddha:1579"]
+  },
+  {
+    "id": "insulted-to-my-face",
+    "situation": "A man insulted me in front of everyone and his words keep burning in me. How should I have answered him?",
+    "relevant": ["gospel-of-buddha:1254", "gospel-of-buddha:1255", "gospel-of-buddha:1258"]
+  },
+  {
+    "id": "hateful-thoughts-return",
+    "situation": "Bitter, hateful thoughts come up in me again and again. What can I do at the moment one arises?",
+    "relevant": ["light-of-the-soul:4658", "light-of-the-soul:4660", "light-of-the-soul:4661"]
+  },
+  {
+    "id": "worries-of-my-own-making",
+    "situation": "I invent worries, and then they take on a life of their own and I can't get rid of them.",
+    "relevant": [
+      "treatise-on-cosmic-fire:7831",
+      "treatise-on-cosmic-fire:7851",
+      "treatise-on-cosmic-fire:7858"
+    ]
+  },
+  {
+    "id": "calm-whatever-happens",
+    "situation": "I am calm only while things go well. Is there a peace that illness, failure or other people's scorn can't touch?",
+    "relevant": [
+      "initiation-human-and-solar:322",
+      "initiation-human-and-solar:324",
+      "letters-on-occult-meditation:1905"
+    ]
+  },
+  {
+    "id": "work-goes-unnoticed",
+    "situation": "I do my best at work, nobody notices, and I lie awake going over what I should have done better.",
+    "relevant": [
+      "letters-on-occult-meditation:1910",
+      "letters-on-occult-meditation:1911",
+      "letters-on-occult-meditation:1912"
+    ]
+  },
+  {
+    "id": "where-do-i-belong",
+    "situation": "I have looked after only myself for years, and I feel like a loose speck that belongs nowhere. Where do I start?",
+    "relevant": [
+      "consciousness-of-the-atom:47",
+      "consciousness-of-the-atom:48",
+      "consciousness-of-the-atom:206"
+    ]
+  },
+  {
+    "id": "only-hormones-and-nerves",
+    "situation": "My doctor explains my moods by hormones and nerves. Is there a soul in me at all, or only the machine?",
+    "relevant": [
+      "soul-and-its-mechanism:641",
+      "soul-and-its-mechanism:644",
+      "soul-and-its-mechanism:650"
+    ]
   }
 ]

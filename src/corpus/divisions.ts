@@ -20,6 +20,36 @@ const numeral = (s: string): number => {
 
 const dotted = (division: string, paragraph: number) => `${division}.${paragraph}`;
 
+/** The number that ends each verse of The Gospel of Buddha, set at the right margin. */
+const VERSE_NUMBER = /\s+(\d+)(?=[^\S\n]*(?:\n|$)|(?<=\.\s\d+) \p{Lu})/gu;
+
+/** A numbered division as "3.2", a named one as "Foreword 2". */
+const numbered = (division: string, paragraph: number) =>
+  /^\d/.test(division) ? dotted(division, paragraph) : `${division} ${paragraph}`;
+
+/** What Alice Bailey's texts print around the words: page numbers, and signatures with a date. */
+const unpaged = (raw: string) => raw.replace(/\s*\[(?:\d+|[ivxlc]+)\](?:\s*$)?/g, '');
+const SIGNED = /^(?:Alice A\. Bailey\.?|New York 1922\.|September|, 1922\.?)$/i;
+
+/** A scan's text without its stray symbols and the marks of its notes. */
+const scanned = (raw: string) =>
+  raw
+    .replace(/[‘“]{2,}/g, '“')
+    .replace(/[’”]{2,}/g, '”')
+    .replace(/¢(?=\.)/g, 'c')
+    .replace(/[®©™°§«»<>{}|\\~^¢¥=#%@*_]+(?:\d{0,3}[®©™°*>]+)*/g, '')
+    .replace(/(?<=\p{Ll}[.,;:?!’”]{1,3})\d{1,3}(?=\s|$)/gu, '')
+    .replace(/\b8S?(?=\. ?D\.)/g, 'S')
+    .replace(/(?<=\bD[.,]+ (?:[IVX]+, [\d, ]+; )?)(?:IT|TI)(?=[,.])/g, 'II')
+    .replace(/\b(?:ITI|TIT|IIT|TII)\b/g, 'III')
+    .replace(/(?<=\S)[^\S\n]+(?=[;?!,:](?:\s|$))/g, '')
+    .replace(/ *(?:(?:\. ?){2,}\. *|\.\.(?=\p{L}))/gu, ' ... ')
+    .replace(/^(?:['’"\-—,:;)]+|\.(?!\.))\s+|^['’"-](?=\p{Ll})/u, '')
+    .replace(/(?<=\p{L}-)[ .:—-]+$|(?<!\.\.)\s+['’".:,—-]\s*$/u, '')
+    .replace(/(?<=\p{Ll}[,;]?) ['’.—-](?=\s+\p{Ll})/gu, '')
+    .replace(/(?<=\p{Ll}) ?\. ?\.(?= \p{Lu})/gu, '.')
+    .replace(/(?<=(?:^|\s)[“‘])\s+(?=\p{L})/gu, '');
+
 const RULE = /^(?:[*\s]+|[-‐]+|\\|\[Illustration.*\])$/;
 
 // Project Gutenberg's Emerson: a title, mottoes, then the title again over the essay. Mottoes
@@ -578,5 +608,147 @@ export const ENGLISH: Record<string, () => Divisions> = {
     whole: true,
     read: () => 'text',
     clean: (raw) => raw.replace(/\*+(?=\S)|(?<=\S)\*+/g, '').replace(/(?<!\S)\* /g, '• '),
+  }),
+
+  'consciousness-of-the-atom': () => ({
+    start: /^FOREWORD$/,
+    read(text) {
+      const lecture = chapterNumeral(text, /^LECTURE ([IVX]+)$/);
+      if (lecture) return { open: `${lecture}` };
+      if (text === 'FOREWORD') return { open: 'Foreword' };
+      return SIGNED.test(text) ? 'apparatus' : 'text';
+    },
+    clean: unpaged,
+    corrected: true,
+    join: numbered,
+  }),
+
+  'soul-and-its-mechanism': () => ({
+    start: /^CHAPTER I - INTRODUCTION$/,
+    end: /^BIBLIOGRAPHY$/,
+    // Two tables of the glands, and an extract from another author.
+    skip: [
+      /^(?:Name|CENTRES|The following extract from a recent publication .*)$/,
+      /^(?:Thus we have distributed|A second fact, even more|It has been interesting to note)/,
+    ],
+    read(text) {
+      const chapter = chapterNumeral(text, /^CHAPTER ([IVX]+) - /);
+      if (chapter) return { open: `${chapter}` };
+      if (text === 'APPENDIX') return { open: 'Appendix' };
+      return /^\d+$/.test(text) ? 'apparatus' : 'text';
+    },
+    clean: (raw) => unpaged(raw.replace(/\s*[[{][ivxlc]+[\]}]\s*\d+/g, '')).replace(/`/g, "'"),
+    corrected: true,
+    join: numbered,
+  }),
+
+  'initiation-human-and-solar': () => ({
+    start: /^FOREWORD$/,
+    // The glossary.
+    end: /^Adept$/,
+    // Tables of the rays, of the three departments and of the secrets of initiation.
+    skip: [
+      /^(?:1st Ray\.{3}.*|Consciousness|Secret of Initiation Logos)$/,
+      /^(?:Remember carefully that we|All human beings belong|As the student will observe)/,
+    ],
+    read(text) {
+      // The heading of chapter XVI has a lowercase L for its last numeral.
+      const chapter = chapterNumeral(text.replace(/^(CHAPTER XV)l/, '$1I'), /^CHAPTER ([IVX]+) - /);
+      if (chapter) return { open: `${chapter}` };
+      if (text === 'FOREWORD') return { open: 'Foreword' };
+      if (text === 'THE CONSTITUTION OF MAN') return { open: 'Constitution of Man' };
+      return SIGNED.test(text) ||
+        /^(?:Chart —|CHART:|Key to Diagram|RULES for APPLICANTS$)/.test(text)
+        ? 'apparatus'
+        : 'text';
+    },
+    clean: unpaged,
+    corrected: true,
+    join: numbered,
+  }),
+
+  'letters-on-occult-meditation': () => {
+    let outline = false;
+    return {
+      start: /^LETTER I - /,
+      end: /^GLOSSARY$/,
+      // Tables of the rays and colours, and of the schools.
+      skip: [
+        /^(?:FIRST SOLAR SYSTEM|1\. ?Life Aspect .*|Exoteric Esoteric|Preparatory Grades Advanced School)$/,
+        /^(?:In the activity system you have|This is but one of the ways|Only four as yet can be|There is also planned a)/,
+      ],
+      read(text) {
+        const letter = chapterNumeral(text, /^LETTER ([IVX]+)(?:\.? -|$)/);
+        if (letter) {
+          outline = !/Part [23]$/.test(text);
+          return { open: `${letter}` };
+        }
+        const dated =
+          /^(?:Sunday, )?(?:May|June|July|August|September|October|November) \w+,? 19\d\d\.?$/;
+        if (dated.test(text)) {
+          outline = false;
+          return 'apparatus';
+        }
+        return outline || text === '[See DIAGRAM]' ? 'apparatus' : 'text';
+      },
+      clean: unpaged,
+      corrected: true,
+      join: dotted,
+    };
+  },
+
+  'gospel-of-buddha': () => {
+    let chapter: number | null = null;
+    let verse = 0;
+    let paragraph = 0;
+    return {
+      start: /^PREFACE\.$/,
+      end: /^TABLE OF REFERENCE\.$/,
+      whole: true,
+      read(text, raw) {
+        if (text === 'PREFACE.') return { open: 'Preface' };
+        if (text === 'PRONUNCIATION.') chapter = 0;
+        if (chapter === null) {
+          return RULE.test(text) || text === 'Paul Carus.'
+            ? 'apparatus'
+            : { open: `Preface ${++paragraph}`, text: true };
+        }
+        const heading = !LOWER.test(text);
+        const opened = heading && chapterNumeral(text, /^([IVXLC]+)(?:\.|$)/);
+        if (opened) [chapter, verse] = [opened, 0];
+        if (!chapter) return { open: null };
+        if (heading || RULE.test(text)) return 'apparatus';
+        // Some verses have no number, some a misprinted one, and some blocks hold two.
+        const [first, last = first] = [...raw.matchAll(VERSE_NUMBER)].map((m) => Number(m[1]));
+        if (!last) return { open: `${chapter}.${verse + 1}`, text: true };
+        const range = first < last ? `${first}-${last}` : `${Math.max(last, verse + 1)}`;
+        verse = Math.max(last, verse + 1);
+        return { open: `${chapter}.${range}`, text: true };
+      },
+      opening: (text) => (chapter === null ? text : text.replace(VERSE_NUMBER, '')),
+      corrected: true,
+    };
+  },
+
+  // A sutra and its commentary are one unit. The file holds the text three times; one is kept.
+  'light-of-the-soul': () => ({
+    start: /./,
+    cut: true,
+    whole: true,
+    read: () => 'text',
+    clean: unpaged,
+    corrected: true,
+  }),
+
+  // A scan of the first edition, whose footnotes, page heads and charts are listed by block.
+  'treatise-on-cosmic-fire': () => ({
+    start: /./,
+    cut: true,
+    left: true,
+    read: () => 'text',
+    clean: scanned,
+    hyphenated: true,
+    corrected: true,
+    join: (d, p) => (/\d$/.test(d) && /^[A-Z][a-z]/.test(d) ? dotted(d, p) : numbered(d, p)),
   }),
 };

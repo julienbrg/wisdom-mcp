@@ -123,6 +123,7 @@ test("perseus: a scan's misreading is corrected where it stands once, as a whole
   const corrections: Record<string, [string, string][]> = { '1.P1': [['nitro', 'uitro']] };
   assert.equal(correct('1.P1', 'nitro nitroque', corrections), 'uitro nitroque');
   assert.equal(correct('1.P2', 'nitro', corrections), 'nitro');
+  assert.equal(correct('1', 'the\nmam is', { 1: [['the mam', 'the man']] }), 'the man is');
   assert.throws(() => correct('1.P1', 'uitro', corrections), /1\.P1: "nitro" found 0 times/);
 });
 

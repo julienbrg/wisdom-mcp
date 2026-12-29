@@ -13,6 +13,7 @@ import {
   type Divisions,
 } from '../dist/corpus/english.js';
 import { importWorks } from '../dist/corpus/import.js';
+import { englishOriginals } from '../dist/corpus/originals/english.js';
 import { PILOT_WORKS } from '../dist/corpus/works.js';
 import { openDatabase } from '../dist/database/database.module.js';
 
@@ -130,6 +131,57 @@ test('verse is told from prose by its lines', () => {
   assert.ok(verseLines('I celebrate myself,\nAnd what I assume,\nFor every atom.'));
   assert.ok(!verseLines('The mass of men lead\nlives of quiet desperation.'));
   assert.ok(!verseLines('One line'));
+});
+
+test('listed blocks are apparatus, and a sentence goes on after them', () => {
+  const blocks = ['Title', 'PAGE 1', 'A note.', 'x', 'y', 'CHAPTER 1', 'It goes on', 'and on.'];
+  const divisions: Divisions = { start: /./, read, left: true };
+  assert.deepEqual(
+    english('treatise-on-cosmic-fire', [...blocks, 'Two.'], divisions).map((s) => s.refUnit),
+    [null, null, null, null, null, null, '1 1', '1 1', '1 2'],
+  );
+});
+
+test('the verses of The Gospel of Buddha go by the numbers printed after them', () => {
+  const blocks = [
+    'PREFACE.',
+    'This booklet needs no preface.',
+    'PRONUNCIATION.',
+    'Pronounce a as in father.',
+    'REJOICE.',
+    'I.',
+    'Rejoice at the glad tidings!   1',
+    'The Buddha has found the root.   2\nHe has shown the way.   3',
+    'He is the Tathagata.',
+  ];
+  assert.deepEqual(
+    english('gospel-of-buddha', blocks, ENGLISH['gospel-of-buddha']())
+      .filter((s) => !s.apparatus)
+      .map((s) => [s.refUnit, s.text]),
+    [
+      ['Preface 1', 'This booklet needs no preface.'],
+      ['1.1', 'Rejoice at the glad tidings!'],
+      ['1.2-3', 'The Buddha has found the root.\nHe has shown the way.'],
+      ['1.4', 'He is the Tathagata.'],
+    ],
+  );
+});
+
+test('punctuation cut from the words before it is joined without a space', () => {
+  const [work] = PILOT_WORKS.filter((w) => w.id === 'treatise-on-cosmic-fire');
+  const segments = ['The law of fire', ', and of motion.'].map((text, n) => ({
+    n,
+    part: 0,
+    raw: text,
+    text,
+    ref: '2F 1',
+    refUnit: '2F 1',
+    apparatus: false,
+  }));
+  assert.deepEqual(
+    englishOriginals(work, segments).map((o) => [o.body, o.sourceUrl]),
+    [['The law of fire, and of motion.', 'https://archive.org/details/treatiseoncosmic0002alic']],
+  );
 });
 
 test('every work written in English has its divisions and its licence', () => {

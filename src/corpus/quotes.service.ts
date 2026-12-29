@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { DB, type Db } from '../database/database.module.js';
 import { STOP_WORDS } from './search.service.js';
 
-const FTS_CANDIDATES = 50;
+const FTS_CANDIDATES = 500;
 const RETURNED = 5;
 const MIN_CHARS = 3;
 

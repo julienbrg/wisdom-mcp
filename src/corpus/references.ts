@@ -715,6 +715,17 @@ const ANCHORED: Record<string, Layout> = {
     start: /^It is probable that those who seek after anything/,
     apparatus: (text) => !LOWER.test(text) || /^_.*_$/.test(text),
   },
+  // The translators' notes and the maxims they quote stand between the maxims, or close them.
+  'maxims-la-rochefoucauld': {
+    start: /^What we term virtue is often/,
+    end: /^INDEX$/,
+    apparatus: (text) => !LOWER.test(text) || /^(?:[[{*"]|So Junius|See also|[IVX]+\. )/.test(text),
+    clean: (raw) =>
+      raw
+        .replace(/^(?:\d+|4ll|[IVXLC]+)\.--/, '')
+        .replace(/\s+(?:\[[^\]]+\]|\((?:1[6{]|See|To|Maxim|Ms|Ibid|Repit)[^)]*\))$/, '')
+        .replace(/[{}*]/g, ''),
+  },
 };
 
 /** Where each unit starts, in order: a block's opening words, or after "…", words within one. */

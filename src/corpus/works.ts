@@ -1,4 +1,5 @@
-type OriginalSource = 'wikisource' | 'suttacentral' | 'gita' | 'perseus' | 'sefaria' | 'english';
+type OriginalSource =
+  'wikisource' | 'suttacentral' | 'gita' | 'perseus' | 'sefaria' | 'edition' | 'english';
 
 export interface Work {
   id: string;
@@ -987,5 +988,17 @@ export const PILOT_WORKS: Work[] = [
     tradition: 'hermetic-esoteric',
     year: 1925,
     source: 'https://archive.org/details/treatiseoncosmic0001alic',
+  },
+  {
+    id: 'maxims-la-rochefoucauld',
+    author: 'François de La Rochefoucauld',
+    title: 'Reflections; or Sentences and Moral Maxims',
+    originalTitle: 'Réflexions ou sentences et maximes morales',
+    originalLanguage: 'fr',
+    tradition: 'western-modern',
+    translator: 'J. W. Willis Bund and J. Hain Friswell',
+    year: 1871,
+    source: 'https://www.gutenberg.org/ebooks/9105',
+    original: 'edition',
   },
 ];

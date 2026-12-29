@@ -1,0 +1,113 @@
+import { readFileSync } from 'node:fs';
+import { cached } from '../cache.js';
+import { correct, loadCorrections } from './corrections.js';
+import { squash, type SourceText } from './source.js';
+
+interface Page {
+  file: string;
+  url: string;
+  /** Where to read the page, when the file itself is not the place. */
+  link?: string;
+}
+
+interface Edition {
+  license: string;
+  pages: Page[];
+  /** The page's text, one paragraph or line of verse per line. */
+  text(raw: string): string;
+  /** Misprints and misreadings in `data/corrections/<work>.json`, by unit. */
+  corrected?: boolean;
+}
+
+/** Where each unit starts, by its opening words; with no unit, the text is left out. */
+type Cut = [unit: string | null, at: string];
+
+const gutenberg = (...ids: number[]) => ({
+  license: 'Public domain in the USA (Project Gutenberg)',
+  pages: ids.map((id) => ({
+    file: `gutenberg-${id}.txt`,
+    url: `https://www.gutenberg.org/cache/epub/${id}/pg${id}.txt`,
+    link: `https://www.gutenberg.org/ebooks/${id}`,
+  })),
+});
+
+/**
+ * A Project Gutenberg text without its preamble and licence. Lines are joined into paragraphs, but
+ * for the blocks of indented lines, which are verse.
+ */
+export function gutenbergText(raw: string): string {
+  const [, body] = raw
+    .replace(/\r/g, '')
+    .match(/^\*\*\* ?START OF [^\n]*\n([\s\S]*?)^\*\*\* ?END OF /m) ?? ['', ''];
+  return body
+    .split(/\n\s*\n/)
+    .filter((b) => b.trim())
+    .map((block) => {
+      const lines = block.split('\n').filter((l) => l.trim());
+      return lines.length > 1 && lines.every((l) => /^\s/.test(l))
+        ? lines.map(squash).join('\n')
+        : squash(block);
+    })
+    .join('\n');
+}
+
+const EDITIONS: Record<string, Edition> = {
+  // The maxims' numbers stand on lines of their own.
+  'maxims-la-rochefoucauld': {
+    ...gutenberg(14913),
+    text: (raw) => gutenbergText(raw).replace(/^\d+\n/gm, ''),
+  },
+};
+
+/** The text of each page of a work's edition. */
+async function editionTexts(workId: string, cacheDir: string): Promise<string[]> {
+  const edition = EDITIONS[workId];
+  const texts: string[] = [];
+  for (const { file, url } of edition.pages)
+    texts.push(edition.text((await cached(cacheDir, file, url)).toString('utf-8')));
+  return texts;
+}
+
+/**
+ * The text cut where each unit starts, every one of which must be found, in order, over any line
+ * break. A unit cut twice has both pieces.
+ */
+export function cutText(
+  workId: string,
+  text: string,
+  cuts: Cut[],
+): Map<string, { body: string; from: number }> {
+  const flat = text.replace(/\n/g, ' ');
+  let cursor = 0;
+  const starts = cuts.map(([unit, at]) => {
+    const from = flat.indexOf(at, cursor);
+    if (from < 0) throw new Error(`${workId}: ${unit ?? 'cut'} not found: ${at}`);
+    cursor = from + 1;
+    return { unit, from };
+  });
+  const units = new Map<string, { body: string; from: number }>();
+  starts.forEach(({ unit, from }, i) => {
+    if (unit === null) return;
+    const body = text.slice(from, starts[i + 1]?.from).trim();
+    const before = units.get(unit);
+    if (before) before.body += `\n${body}`;
+    else units.set(unit, { body, from });
+  });
+  return units;
+}
+
+export async function loadEdition(workId: string, cacheDir: string): Promise<SourceText> {
+  const { license, pages, corrected } = EDITIONS[workId];
+  const texts = await editionTexts(workId, cacheDir);
+  const cuts = JSON.parse(
+    readFileSync(new URL(`../../../data/divisions/${workId}.json`, import.meta.url), 'utf-8'),
+  ) as Cut[];
+  const corrections = corrected ? loadCorrections(workId) : {};
+  let end = 0;
+  const ends = texts.map((t) => (end += t.length + 1));
+  const units = [...cutText(workId, texts.join('\n'), cuts)].map(([unit, { body, from }]) => {
+    const page = pages[ends.findIndex((e) => from < e)];
+    return [unit, { body: correct(unit, body, corrections), url: page.link ?? page.url }] as const;
+  });
+  return { license, units: new Map(units) };
+}

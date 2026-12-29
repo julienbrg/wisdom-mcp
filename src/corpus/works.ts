@@ -1109,4 +1109,17 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://www.gutenberg.org/ebooks/10715',
     original: 'edition',
   },
+  {
+    id: 'kierkegaard',
+    author: 'Søren Kierkegaard',
+    title: 'Selections from the Writings of Kierkegaard',
+    originalTitle:
+      'Diapsalmata, In vino veritas, Frygt og Bæven, Indøvelse i Christendom, Øieblikket',
+    originalLanguage: 'da',
+    tradition: 'western-modern',
+    translator: 'Lee M. Hollander',
+    year: 1923,
+    source: 'https://www.gutenberg.org/ebooks/60333',
+    original: 'edition',
+  },
 ];

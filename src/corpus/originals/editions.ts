@@ -77,6 +77,20 @@ export function gutenbergText(raw: string): string {
     .join('\n');
 }
 
+const SKS = 'kb-dk/SKS_tei/27a6b110c24e97b381e010595b50f3ca3d4ca8c9/data/v1.9';
+
+const sks = (work: string): Page => ({
+  file: `sks-${work}.xml`,
+  url: `https://raw.githubusercontent.com/${SKS}/${work}/txt.xml`,
+  link: `https://github.com/${SKS.replace('SKS_tei/', 'SKS_tei/blob/')}/${work}/txt.xml`,
+});
+
+/** A text of Søren Kierkegaards Skrifter, corrected, without its headings, variants and notes. */
+const sksText = (raw: string) =>
+  markupText(raw, (tag) =>
+    /^(?:teiheader|head|fw|note|rdg|witdetail|orig|sic|del|expan|figure)$/.test(tag),
+  );
+
 // Both works of Saunders' translation come from this one book. Its footnotes are indented by two
 // spaces, its verse by four.
 const SCHOPENHAUER: Edition = {
@@ -182,6 +196,13 @@ const EDITIONS: Record<string, Edition> = {
   },
   'wisdom-of-life': SCHOPENHAUER,
   'counsels-and-maxims': SCHOPENHAUER,
+  kierkegaard: {
+    license: 'CC0 1.0 (Søren Kierkegaards Skrifter)',
+    pages: ['ee1', 'slv', 'fb', 'ic', 'oi1', 'oi2', 'oi4', 'oi5', 'oi6', 'oi7', 'oi8', 'oi9'].map(
+      sks,
+    ),
+    text: sksText,
+  },
 };
 
 /** The text of each page of a work's edition. */

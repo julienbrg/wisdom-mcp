@@ -64,6 +64,10 @@ const EDITIONS: Record<string, Edition> = {
         .replace(/^\d+(?: a)?\.\s/gm, '')
         .replace(/_/g, ''),
   },
+  'thus-spake-zarathustra': {
+    ...gutenberg(7205),
+    text: (raw) => gutenbergText(raw).replace(/_/g, ''),
+  },
 };
 
 /** The text of each page of a work's edition. */

@@ -732,6 +732,14 @@ const ANCHORED: Record<string, Layout> = {
     apparatus: (text) => !LOWER.test(text) || /^(?:By F W|Translated by) /.test(text),
     clean: (raw) => raw.replace(/^\d+A?\.(?: |--)/, '').replace(/\s*\[FOOTNOTE: [^\]]*\]/g, ''),
   },
+  'thus-spake-zarathustra': {
+    start: /^When Zarathustra was thirty years old/,
+    end: /^APPENDIX\.$/,
+    apparatus: (text) =>
+      /^\d+\.$/.test(text) ||
+      (!LOWER.test(text) &&
+        /^(?:[IVXL]+\. |\(OR |.*\bPART\.$|ZARATHUSTRA’S DISCOURSES)/.test(text)),
+  },
 };
 
 /** Where each unit starts, in order: a block's opening words, or after "…", words within one. */

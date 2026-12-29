@@ -1013,4 +1013,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://www.gutenberg.org/ebooks/4363',
     original: 'edition',
   },
+  {
+    id: 'thus-spake-zarathustra',
+    author: 'Friedrich Nietzsche',
+    title: 'Thus Spake Zarathustra',
+    originalTitle: 'Also sprach Zarathustra',
+    originalLanguage: 'de',
+    tradition: 'western-modern',
+    translator: 'Thomas Common',
+    year: 1909,
+    source: 'https://www.gutenberg.org/ebooks/1998',
+    original: 'edition',
+  },
 ];

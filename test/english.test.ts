@@ -145,7 +145,7 @@ test('listed blocks are apparatus, and a sentence goes on after them', () => {
 test('the verses of The Gospel of Buddha go by the numbers printed after them', () => {
   const blocks = [
     'PREFACE.',
-    'This booklet needs no preface.',
+    'The German edition is of 1895\nand needs no preface.',
     'PRONUNCIATION.',
     'Pronounce a as in father.',
     'REJOICE.',
@@ -159,7 +159,7 @@ test('the verses of The Gospel of Buddha go by the numbers printed after them', 
       .filter((s) => !s.apparatus)
       .map((s) => [s.refUnit, s.text]),
     [
-      ['Preface 1', 'This booklet needs no preface.'],
+      ['Preface 1', 'The German edition is of 1895\nand needs no preface.'],
       ['1.1', 'Rejoice at the glad tidings!'],
       ['1.2-3', 'The Buddha has found the root.\nHe has shown the way.'],
       ['1.4', 'He is the Tathagata.'],

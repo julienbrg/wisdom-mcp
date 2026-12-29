@@ -28,7 +28,7 @@ const numbered = (division: string, paragraph: number) =>
   /^\d/.test(division) ? dotted(division, paragraph) : `${division} ${paragraph}`;
 
 /** What Alice Bailey's texts print around the words: page numbers, and signatures with a date. */
-const unpaged = (raw: string) => raw.replace(/\s*\[\d+\]\s*$/, '').replace(/\s*\[\d+\]/g, '');
+const unpaged = (raw: string) => raw.replace(/\s*\[(?:\d+|[ivxlc]+)\](?:\s*$)?/g, '');
 const SIGNED = /^(?:Alice A\. Bailey\.?|New York 1922\.|September|, 1922\.?)$/i;
 
 /** A scan's text without its stray symbols and the marks of its notes. */
@@ -637,10 +637,7 @@ export const ENGLISH: Record<string, () => Divisions> = {
       if (text === 'APPENDIX') return { open: 'Appendix' };
       return /^\d+$/.test(text) ? 'apparatus' : 'text';
     },
-    clean: (raw) =>
-      unpaged(raw)
-        .replace(/\s*[[{][ivxlc]+[\]}]\s*\d+/g, '')
-        .replace(/`/g, "'"),
+    clean: (raw) => unpaged(raw.replace(/\s*[[{][ivxlc]+[\]}]\s*\d+/g, '')).replace(/`/g, "'"),
     corrected: true,
     join: numbered,
   }),
@@ -728,7 +725,7 @@ export const ENGLISH: Record<string, () => Divisions> = {
         verse = Math.max(last, verse + 1);
         return { open: `${chapter}.${range}`, text: true };
       },
-      opening: (text) => text.replace(VERSE_NUMBER, ''),
+      opening: (text) => (chapter === null ? text : text.replace(VERSE_NUMBER, '')),
       corrected: true,
     };
   },

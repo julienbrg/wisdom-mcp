@@ -77,6 +77,17 @@ export function gutenbergText(raw: string): string {
     .join('\n');
 }
 
+// Both works of Saunders' translation come from this one book. Its footnotes are indented by two
+// spaces, its verse by four.
+const SCHOPENHAUER: Edition = {
+  ...gutenberg(47406),
+  text: (raw) =>
+    gutenbergText(raw.replace(/\r/g, '').replace(/^ {2}\S.*\n(?: {2,}\S.*\n)*/gm, ''))
+      .replace(/\[[A-Z]\]|[_*=]/g, '')
+      .replace(/^(?:Kapitel [IV]+\.\n.*|[A-D]\. .*)\n/gm, '')
+      .replace(/^\d+\. /gm, ''),
+};
+
 // The numbers of maxims and sections stand on lines of their own.
 const EDITIONS: Record<string, Edition> = {
   'maxims-la-rochefoucauld': {
@@ -169,6 +180,7 @@ const EDITIONS: Record<string, Edition> = {
     text: (raw) => wikisourceText(raw).replace(/^\P{Ll}*(?:\n|$)/gmu, ''),
     corrected: true,
   },
+  'wisdom-of-life': SCHOPENHAUER,
 };
 
 /** The text of each page of a work's edition. */

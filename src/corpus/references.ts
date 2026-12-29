@@ -587,6 +587,15 @@ const scan = (start: RegExp, skip?: [RegExp, RegExp]): Layout => ({
   apparatus: scanApparatus,
 });
 
+const SAUNDERS: Omit<Layout, 'start'> = {
+  apparatus: (text) => !LOWER.test(text) || /^(?:\[Footnote|Section \d\.--|CHAPTER)/.test(text),
+  clean: (raw) =>
+    raw
+      .replace(/^(?:[A-Z ]+\.--)?SECTION \d+\.\s*/, '')
+      .replace(/\[\d\]|_/g, '')
+      .replace(/\[Greek: ([^\]]*)\]/g, '$1'),
+};
+
 // Translations with no numbers, aligned by hand on the source paragraphs, or Plato's as above.
 // The later Greek works are aligned the same way on a Perseus or First1KGreek English
 // translation, or on the translator's own chapter numbers.
@@ -785,6 +794,7 @@ const ANCHORED: Record<string, Layout> = {
     start: /^As I was coming awhile since out of Italy/,
     apparatus: (text) => !LOWER.test(text) || /^An oration, of feigned matter/.test(text),
   },
+  'wisdom-of-life': { start: /^In these pages I shall speak of/, ...SAUNDERS },
 };
 
 /** Where each unit starts, in order: a block's opening words, or after "…", words within one. */

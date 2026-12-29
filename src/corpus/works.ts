@@ -1085,4 +1085,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://www.gutenberg.org/ebooks/9371',
     original: 'edition',
   },
+  {
+    id: 'wisdom-of-life',
+    author: 'Arthur Schopenhauer',
+    title: 'The Wisdom of Life',
+    originalTitle: 'Aphorismen zur Lebensweisheit, 1–4',
+    originalLanguage: 'de',
+    tradition: 'western-modern',
+    translator: 'T. Bailey Saunders',
+    year: 1890,
+    source: 'https://www.gutenberg.org/ebooks/10741',
+    original: 'edition',
+  },
 ];

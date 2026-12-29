@@ -51,11 +51,18 @@ export function gutenbergText(raw: string): string {
     .join('\n');
 }
 
+// The numbers of maxims and sections stand on lines of their own.
 const EDITIONS: Record<string, Edition> = {
-  // The maxims' numbers stand on lines of their own.
   'maxims-la-rochefoucauld': {
     ...gutenberg(14913),
     text: (raw) => gutenbergText(raw).replace(/^\d+\n/gm, ''),
+  },
+  'beyond-good-and-evil': {
+    ...gutenberg(7204),
+    text: (raw) =>
+      gutenbergText(raw)
+        .replace(/^\d+(?: a)?\.\s/gm, '')
+        .replace(/_/g, ''),
   },
 };
 

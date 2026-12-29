@@ -726,6 +726,12 @@ const ANCHORED: Record<string, Layout> = {
         .replace(/\s+(?:\[[^\]]+\]|\((?:1[6{]|See|To|Maxim|Ms|Ibid|Repit)[^)]*\))$/, '')
         .replace(/[{}*]/g, ''),
   },
+  'beyond-good-and-evil': {
+    start: /^SUPPOSING that Truth is a woman/,
+    end: /^End of Project Gutenberg/,
+    apparatus: (text) => !LOWER.test(text) || /^(?:By F W|Translated by) /.test(text),
+    clean: (raw) => raw.replace(/^\d+A?\.(?: |--)/, '').replace(/\s*\[FOOTNOTE: [^\]]*\]/g, ''),
+  },
 };
 
 /** Where each unit starts, in order: a block's opening words, or after "…", words within one. */

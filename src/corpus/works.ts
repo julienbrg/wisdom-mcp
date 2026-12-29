@@ -1001,4 +1001,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://www.gutenberg.org/ebooks/9105',
     original: 'edition',
   },
+  {
+    id: 'beyond-good-and-evil',
+    author: 'Friedrich Nietzsche',
+    title: 'Beyond Good and Evil',
+    originalTitle: 'Jenseits von Gut und Böse',
+    originalLanguage: 'de',
+    tradition: 'western-modern',
+    translator: 'Helen Zimmern',
+    year: 1909,
+    source: 'https://www.gutenberg.org/ebooks/4363',
+    original: 'edition',
+  },
 ];

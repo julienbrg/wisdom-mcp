@@ -111,14 +111,14 @@ const sksText = (raw: string) =>
     /^(?:teiheader|head|fw|note|rdg|witdetail|orig|sic|del|expan|figure)$/.test(tag),
   );
 
-// Both works of Saunders' translation come from this one book. Its footnotes are indented by two
-// spaces, its verse by four.
 const archive = (item: string, file: string): Edition => ({
   license: 'Public domain (archive.org)',
   pages: [{ file, url: `https://archive.org/details/${item}`, kept: true }],
   text: (raw) => raw,
 });
 
+// Both works of Saunders' translation come from this one book. Its footnotes are indented by two
+// spaces, its verse by four.
 const SCHOPENHAUER: Edition = {
   ...gutenberg(47406),
   text: (raw) =>
@@ -231,6 +231,7 @@ const EDITIONS: Record<string, Edition> = {
   },
   'essays-of-montaigne': { ...gutenberg(48529, 49168, 58801), text: essaisText },
   'theosophy-steiner': archive('rudolf-steiner-ga-009', 'theosophy-steiner.txt'),
+  'story-of-my-life-steiner': archive('rudolf-steiner-ga-028', 'story-of-my-life-steiner.txt'),
 };
 
 /** The text of each page of a work's edition. */

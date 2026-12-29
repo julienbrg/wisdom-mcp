@@ -1146,4 +1146,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://archive.org/details/theosophyanintr01steigoog',
     original: 'edition',
   },
+  {
+    id: 'story-of-my-life-steiner',
+    author: 'Rudolf Steiner',
+    title: 'The Story of My Life',
+    originalTitle: 'Mein Lebensgang',
+    originalLanguage: 'de',
+    tradition: 'hermetic-esoteric',
+    translator: 'authorized translation, ed. H. Collison',
+    year: 1928,
+    source: 'https://rsarchive.org/Books/GA028/English/APC1928/',
+    original: 'edition',
+  },
 ];

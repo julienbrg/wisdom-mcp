@@ -596,6 +596,16 @@ const SAUNDERS: Omit<Layout, 'start'> = {
       .replace(/\[Greek: ([^\]]*)\]/g, '$1'),
 };
 
+const MAC_ROMAN: Record<string, string> = {
+  š: 'ö',
+  Ÿ: 'ü',
+  Š: 'ä',
+  Ž: 'é',
+  '†': 'Ü',
+  '•': 'ï',
+  Ñ: '—',
+};
+
 // Translations with no numbers, aligned by hand on the source paragraphs, or Plato's as above.
 // The later Greek works are aligned the same way on a Perseus or First1KGreek English
 // translation, or on the translator's own chapter numbers.
@@ -830,6 +840,18 @@ const ANCHORED: Record<string, Layout> = {
       /^\W*\w?\W*$/.test(text),
     hyphenated: true,
     corrected: true,
+  },
+  'story-of-my-life-steiner': {
+    start: /^IN public discussions/,
+    end: /^## CONCLUSION$/,
+    skip: [/^--$/, /^\d+(?:-[ivx]+)?$|^IN public/],
+    // The e-text reads some Mac Roman letters as Windows ones.
+    clean: (raw) =>
+      raw
+        .replace(/ ?\(\d\)|\*| \d{1,3}$/g, '')
+        .replace(/DeŸtsche/g, 'Deutsche')
+        .replace(/[šŸŠŽ†•Ñ]/g, (letter) => MAC_ROMAN[letter]),
+    apparatus: (text) => /^\d+(?:-[ivx]+)?$/.test(text),
   },
 };
 

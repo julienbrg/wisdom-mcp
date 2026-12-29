@@ -801,6 +801,17 @@ const ANCHORED: Record<string, Layout> = {
     apparatus: (text, raw) => !LOWER.test(text) || /^(?:\[Footnote|_[A-F]_ |\()/.test(raw),
     clean: (raw) => raw.replace(/\[\d+\]|_/g, ''),
   },
+  'essays-of-montaigne': {
+    start: /^The most usual way of appeasing the indignation/,
+    end: /^APOLOGY:/,
+    skip: [/^ETEXT EDITOR/, /^CHAPTER /],
+    apparatus: (text, raw) =>
+      !LOWER.test(text) || /^(?:\[|\*|his master had often|Chapter XII\. Apology)/.test(raw.trim()),
+    clean: (raw) =>
+      raw
+        .replace(/\s*-{0,2}\[[^\]]*\](?:--| --)|--\[[^\]]*\]|\s*\[[^\]]*D\.W\.\]/g, ' ')
+        .replace(/ +(?=[.,;:?!]|$)/g, ''),
+  },
 };
 
 /** Where each unit starts, in order: a block's opening words, or after "…", words within one. */

@@ -1122,4 +1122,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://www.gutenberg.org/ebooks/60333',
     original: 'edition',
   },
+  {
+    id: 'essays-of-montaigne',
+    author: 'Michel de Montaigne',
+    title: 'Essays',
+    originalTitle: 'Essais',
+    originalLanguage: 'fr',
+    tradition: 'western-modern',
+    translator: 'Charles Cotton, ed. W. Carew Hazlitt',
+    year: 1877,
+    source: 'https://www.gutenberg.org/ebooks/3600',
+    original: 'edition',
+  },
 ];

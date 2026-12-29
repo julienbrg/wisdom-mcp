@@ -57,15 +57,9 @@ function wikisourceText(raw: string): string {
   ).replace(/\u00ad/g, '');
 }
 
-/**
- * A Project Gutenberg text without its preamble and licence. Lines are joined into paragraphs, but
- * for the blocks of indented lines, which are verse.
- */
-export function gutenbergText(raw: string): string {
-  const [, body] = raw
-    .replace(/\r/g, '')
-    .match(/^\*\*\* ?START OF [^\n]*\n([\s\S]*?)^\*\*\* ?END OF /m) ?? ['', ''];
-  return body
+/** Lines joined into paragraphs, but for the blocks of indented lines, which are verse. */
+const paragraphs = (text: string) =>
+  text
     .split(/\n\s*\n/)
     .filter((b) => b.trim())
     .map((block) => {
@@ -75,6 +69,30 @@ export function gutenbergText(raw: string): string {
         : squash(block);
     })
     .join('\n');
+
+/** A Project Gutenberg text without its preamble and licence. */
+export function gutenbergText(raw: string): string {
+  const [, body] = raw
+    .replace(/\r/g, '')
+    .match(/^\*\*\* ?START OF [^\n]*\n([\s\S]*?)^\*\*\* ?END OF /m) ?? ['', ''];
+  return paragraphs(body);
+}
+
+/**
+ * The Essais in their own spelling. Each file prints them first, indented, then a modern version at
+ * the margin. Three spaces in a line mark a new subject.
+ */
+function essaisText(raw: string): string {
+  const [, essais] = raw
+    .replace(/\r/g, '')
+    .match(/^( {2}LIVRE [^\n]*\n(?: {2}\(_Suite.*\n)?\s+CHAPITRE [\s\S]*?)^\S/m) ?? ['', ''];
+  return paragraphs(
+    essais
+      .replace(/^ {2}/gm, '')
+      .replace(/^CHAPITRE .*\s+_[^_]*_/gm, '')
+      .replace(/^(?:LIVRE |FIN D|\(_Suite).*$/gm, '')
+      .replace(/(?<=\S) {3}(?=\S)/g, '\n\n'),
+  ).replace(/[_=]/g, '');
 }
 
 const SKS = 'kb-dk/SKS_tei/27a6b110c24e97b381e010595b50f3ca3d4ca8c9/data/v1.9';
@@ -203,6 +221,7 @@ const EDITIONS: Record<string, Edition> = {
     ),
     text: sksText,
   },
+  'essays-of-montaigne': { ...gutenberg(48529, 49168, 58801), text: essaisText },
 };
 
 /** The text of each page of a work's edition. */

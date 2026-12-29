@@ -164,6 +164,11 @@ const EDITIONS: Record<string, Edition> = {
         ),
     corrected: true,
   },
+  'praise-of-folly': {
+    ...wikisource('la', 'Moriae encomium'),
+    text: (raw) => wikisourceText(raw).replace(/^\P{Ll}*(?:\n|$)/gmu, ''),
+    corrected: true,
+  },
 };
 
 /** The text of each page of a work's edition. */

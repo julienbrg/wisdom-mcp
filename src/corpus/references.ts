@@ -781,6 +781,10 @@ const ANCHORED: Record<string, Layout> = {
     start: /^Henry VIII\., the unconquered King/,
     apparatus: (text) => !LOWER.test(text),
   },
+  'praise-of-folly': {
+    start: /^As I was coming awhile since out of Italy/,
+    apparatus: (text) => !LOWER.test(text) || /^An oration, of feigned matter/.test(text),
+  },
 };
 
 /** Where each unit starts, in order: a block's opening words, or after "…", words within one. */

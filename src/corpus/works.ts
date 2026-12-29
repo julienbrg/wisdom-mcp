@@ -1073,4 +1073,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://www.gutenberg.org/ebooks/2130',
     original: 'edition',
   },
+  {
+    id: 'praise-of-folly',
+    author: 'Desiderius Erasmus',
+    title: 'The Praise of Folly',
+    originalTitle: 'Moriae encomium',
+    originalLanguage: 'lat',
+    tradition: 'western-modern',
+    translator: 'John Wilson',
+    year: 1668,
+    source: 'https://www.gutenberg.org/ebooks/9371',
+    original: 'edition',
+  },
 ];

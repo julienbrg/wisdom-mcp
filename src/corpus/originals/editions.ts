@@ -132,7 +132,7 @@ const SCHOPENHAUER: Edition = {
 const EDITIONS: Record<string, Edition> = {
   'maxims-la-rochefoucauld': {
     ...gutenberg(14913),
-    text: (raw) => gutenbergText(raw).replace(/^\d+\n/gm, ''),
+    text: (raw) => gutenbergText(raw).replace(/^\d+\n|_/gm, ''),
   },
   'beyond-good-and-evil': {
     ...gutenberg(7204),

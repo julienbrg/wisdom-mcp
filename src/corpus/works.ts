@@ -1310,4 +1310,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://www.gutenberg.org/ebooks/246',
     original: 'ganjoor',
   },
+  {
+    id: 'alchemy-of-happiness',
+    author: 'Al-Ghazali',
+    title: 'The Alchemy of Happiness',
+    originalTitle: 'کیمیای سعادت',
+    originalLanguage: 'fa',
+    tradition: 'abrahamic',
+    translator: 'Claud Field',
+    year: 1910,
+    source: 'https://en.wikisource.org/wiki/The_Alchemy_of_Happiness',
+    original: 'ganjoor',
+  },
 ];

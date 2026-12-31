@@ -917,6 +917,13 @@ const ANCHORED: Record<string, Layout> = {
     end: /^TAMAM\.$/,
     apparatus: (text) => !LOWER.test(text) || /^(?:First|Fifth) Edition$|^KUZA/.test(text),
   },
+  'alchemy-of-happiness': {
+    start: /^Know, O beloved, that man was not created/,
+    skip: [/^## Notes$/, /^## Chapter/],
+    apparatus: (text) =>
+      !LOWER.test(text) ||
+      /^(?:#|Regarding the Observances|The (?:Vision|Signs of the Love) of God$)/.test(text),
+  },
   'theosophy-steiner': {
     start: /^When Johann Gottlieb Fichte/,
     end: /^THE END$/,

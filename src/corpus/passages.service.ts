@@ -170,7 +170,9 @@ export class PassagesService {
       '',
       'ORIGINAL (quote this)',
       orig.text +
-        (orig.cut ? `\n[Cut at a sentence boundary; reference ${u.refUnit} continues.]` : ''),
+        (orig.cut
+          ? `\n[Cut to stay within the size limit; reference ${u.refUnit} continues.]`
+          : ''),
     );
     if (transcription) {
       const scheme = SCHEMES[w.original_language] ?? 'transcription';
@@ -195,7 +197,7 @@ export class PassagesService {
 
 // Each Chinese character counts as a word, since Classical Chinese has no spaces.
 const WORD = /\p{Script=Han}|[^\s\p{Script=Han}]*[\p{L}\p{N}][^\s\p{Script=Han}]*/gu;
-const SENTENCE_END = /[.!?;:·。！？；：׃।॥]["'”’»)\]]*(?=\s|$)|[。！？；]/gu;
+const SENTENCE_END = /[.!?;:·。！？；：׃।॥؟؛]["'”’»)\]]*(?=\s|$)|[。！？；]/gu;
 
 export function countWords(text: string): number {
   return text.match(WORD)?.length ?? 0;
@@ -215,7 +217,10 @@ export function cutWords(text: string, max: number, atSentence = false) {
   let head = text.slice(0, end);
   if (atSentence) {
     const last = [...head.matchAll(SENTENCE_END)].at(-1);
-    if (last) head = head.slice(0, last.index + last[0].length);
+    const sentence = last ? last.index + last[0].length : 0;
+    // Persian verse has little punctuation, and its lines are the closest thing to sentences.
+    const at = sentence < head.length / 2 ? Math.max(sentence, head.lastIndexOf('\n')) : sentence;
+    if (at > 0) head = head.slice(0, at);
   }
   return { text: head.trimEnd(), cut: true };
 }

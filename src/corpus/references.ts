@@ -899,6 +899,24 @@ const ANCHORED: Record<string, Layout> = {
       /^\[\d+\]|^THE \w+ REVELATION|^CHAPTER [IVXL]+$/.test(text) || /^\s+\S/.test(raw),
     clean: (raw) => raw.replace(/_|\[\d+\]/g, ''),
   },
+  // Bell's notes follow the poems, and each poem its number.
+  'divan-of-hafez': {
+    start: /^Arise, oh Cup-bearer, rise!/,
+    end: /^NOTES$/,
+    apparatus: (text) => !LOWER.test(text),
+  },
+  // Ross numbers the stories, and rows of asterisks stand for those he leaves out.
+  gulistan: {
+    start: /^I have heard of a king who made the sign/,
+    apparatus: (text, raw) =>
+      !LOWER.test(text) || /^(?:Of|On) (?:the|Love|Imb)[^.]{0,40}$/.test(raw),
+  },
+  // The first edition, then the fifth.
+  rubaiyat: {
+    start: /^First Edition$/,
+    end: /^TAMAM\.$/,
+    apparatus: (text) => !LOWER.test(text) || /^(?:First|Fifth) Edition$|^KUZA/.test(text),
+  },
   'theosophy-steiner': {
     start: /^When Johann Gottlieb Fichte/,
     end: /^THE END$/,

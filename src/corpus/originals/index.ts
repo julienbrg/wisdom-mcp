@@ -167,7 +167,8 @@ export function loadOriginals(work: Work, refUnits: string[], source: SourceText
     return {
       refUnit,
       parts: parts.map(({ unit, body }) => ({ unit, body })),
-      body: parts.map((p) => p.body).join('\n'),
+      // The separate poems of a list keep a blank line between them.
+      body: parts.map((p) => p.body).join(refUnit.includes(', ') && !source.cards ? '\n\n' : '\n'),
       sourceUrl: parts[0].url,
       license: source.license,
     };

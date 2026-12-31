@@ -1,4 +1,4 @@
-[![Corpus](https://img.shields.io/badge/corpus-100%20texts%20%C2%B7%20148%2C037%20passages-45a2f8?labelColor=8c1c84)](#corpus)
+[![Corpus](https://img.shields.io/badge/corpus-109%20texts%20%C2%B7%20161%2C332%20passages-45a2f8?labelColor=8c1c84)](#corpus)
 [![CI](https://github.com/julienbrg/wisdom-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/julienbrg/wisdom-mcp/actions/workflows/ci.yml)
 [![NestJS](https://img.shields.io/badge/NestJS-v12-E0234E?logo=nestjs)](https://nestjs.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript)](https://www.typescriptlang.org/)
@@ -52,7 +52,7 @@ Over either rate limit, `/mcp` answers 429 with a JSON-RPC error and a `Retry-Af
 pnpm corpus:import
 ```
 
-This imports the 100 pilot works from the Wisdom Context Window, with their original-language texts, and its concept graph: 208 concepts, each with a summary, key passages and links to parallel, opposing, related and broader concepts. Downloads are cached in `CORPUS_CACHE`, so later runs work offline, and each run replaces the works and concepts it imports.
+This imports the 109 pilot works from the Wisdom Context Window, with their original-language texts, and its concept graph: 208 concepts, each with a summary, key passages and links to parallel, opposing, related and broader concepts. Downloads are cached in `CORPUS_CACHE`, so later runs work offline, and each run replaces the works and concepts it imports.
 
 The cached Wisdom Context Window dump is never downloaded again on its own. To see what changed on the site first:
 
@@ -172,6 +172,15 @@ The corpus badge at the top of this README is static: after an import changes th
 | Kierkegaard, Selections              | Lee M. Hollander           | work and para             | SKS (CC0 1.0)               |
 | Steiner, Theosophy                   | E. D. S.                   | chapter.para              | Internet Archive (1922)     |
 | Steiner, Story of My Life            | Ed. Harry Collison         | chapter.para              | Internet Archive scan       |
+| Sirach                               | King James Version         | KJV chapter:verse         | First1KGreek (Hart, 1909)   |
+| Wisdom of Solomon                    | King James Version         | KJV chapter:verse         | eBible.org (Brenton)        |
+| Guide for the Perplexed              | M. Friedländer             | part.chapter.para         | Sefaria (Munk, 1856)        |
+| Augustine, Confessions               | E. B. Pusey                | book.section              | Latin Wikisource (Migne)    |
+| Imitation of Christ                  | William Benham             | book.chapter.para         | Latin Wikisource            |
+| Pascal, Pensées                      | W. F. Trotter              | fragment (Brunschvicg)    | French Wikisource           |
+| Interior Castle                      | Benedictines of Stanbrook  | mansion.chapter.para      | Internet Archive scan       |
+| Dark Night of the Soul               | David Lewis                | book.chapter.para         | Internet Archive scan       |
+| Revelations of Divine Love           | Grace Warrack              | chapter.para              | EEBO-TCP (Cressy, 1670)     |
 
 Every quotable passage has a reference and an original. Front matter, translators' notes, indexes and headings are kept but flagged `is_apparatus`.
 
@@ -199,6 +208,12 @@ They go by the author's own numbers where there are any: maxims (`321`, `supplem
 
 What a translation leaves out is left out of its original too, such as the passages Hollander cuts from Kierkegaard. What has no original in the edition is flagged `is_apparatus`, such as 31 of La Rochefoucauld's suppressed maxims. Theosophy was translated from the third edition, and the German is the last one, which Steiner revised: his longer additions are left out, but small differences remain. The German of The Story of My Life was read from the scan by OCR and corrected against two other readings of it.
 
+Sirach and the Wisdom of Solomon go by KJV chapter and verse. Sirach's Greek is Hart's edition of codex 248, which has the additional verses the KJV translates; its chapters 30 to 36 stand in the order of the Greek manuscripts, and its verses divide some sentences elsewhere, so `src/corpus/originals/sirach.ts` maps each KJV verse to the Greek ones it falls in. The KJV's Sirach 1:7 has no Greek there and is flagged `is_apparatus`. The Wisdom of Solomon is Brenton's Septuagint, mapped the same way in `src/corpus/originals/index.ts`.
+
+The Guide for the Perplexed is read beside Maimonides' own Judeo-Arabic, in Munk's edition, and goes by part, chapter and Sefaria paragraph (`1.10.2-3`, `1 Introduction 9`). The Christian contemplatives go by the numbers their editions print, or else by paragraph: the Confessions by book and section (`10.59`), the Imitation of Christ by book, chapter and paragraph (`1.10.1`), and the Pensées by Brunschvicg's numbers, with the paragraph of a long one (`72.3`), so that Trotter's 514 and those after it take the number after his. The Interior Castle goes by mansion, chapter and paragraph (`3.1.8`, `Prologue 1`, `Epilogue 1`), the Dark Night by book, chapter and paragraph (`1.9.3`), with its `Argument` and its poem (`Stanza 1` to `Stanza 8`), and the Revelations by chapter and paragraph (`64.1`). Their divisions, alignments and corrections are in `data/`, like those of the modern European works.
+
+The Spanish of the Interior Castle (Navarro Tomás's edition) and of the Dark Night (Gerardo's critical edition of 1912) is a comparison of several scans of the same edition, kept in `data/originals/` without the editors' notes; some misreadings may remain. The Revelations are read beside Cressy's printing of 1670, from the Paris manuscript, labelled Middle English though its spelling is of its own century; its long s is printed as s and its marginal glosses are left out. Three fragments of the Pensées (16, 603 and 854) have no text on French Wikisource and are flagged `is_apparatus`.
+
 ### Transcriptions
 
 `read_passages` gives each original a transcription under it, so a reader who doesn't know the script can say it aloud. It is labelled as a pronunciation aid, never as the source. The import computes it into `originals.transcription`.
@@ -212,6 +227,8 @@ What a translation leaves out is left out of its original too, such as the passa
 | Pali (`pli`)                                | None, already in Latin script                                                                    |
 | Latin (`lat`)                               | None                                                                                             |
 | French, Spanish, Italian, German and Danish | None                                                                                             |
+| Middle English (`enm`)                      | None                                                                                             |
+| Judeo-Arabic (`jrb`)                        | None, in Hebrew script without vowel points                                                      |
 
 Pinyin libraries guess polyphones from modern usage, which is often wrong for classical texts: 不亦說乎 is _bù yì yuè hū_, not _shuō_. So every occurrence of a polyphone whose classical reading depends on its sense (說, 樂, 為, 好, 惡, 知, 行, 長, 見, 食…) takes its reading from `data/pinyin/<work>.json`, keyed by reference and character position. The import fails and lists every occurrence that has no reviewed reading.
 
@@ -269,7 +286,7 @@ pnpm eval
 
 This runs `search_passages` on each situation in `test/eval/situations.json` and reports Recall@10: the share of the passages judged relevant that appear in the first 10 hits, per situation and on average. It needs a built corpus and `MISTRAL_API_KEY`, so it is not part of CI. Run it before each launch; the target is 0.7.
 
-The set has 118 situations written as a person would ask them, each with 3 to 6 passages judged relevant by hand, at most 3 per work since search returns at most 3 hits per work. A hit counts only if it is the same passage, not another passage of the same reference.
+The set has 149 situations written as a person would ask them, each with 3 to 6 passages judged relevant by hand, at most 3 per work since search returns at most 3 hits per work. A hit counts only if it is the same passage, not another passage of the same reference.
 
 | Date       | Recall@10 | Situations |
 | ---------- | --------- | ---------- |
@@ -310,7 +327,7 @@ No IP address, client name or session id is stored. After 30 days, a job that ru
 ## Credits
 
 - [Kevin Owocki](https://github.com/owocki), for the [Wisdom Context Window](https://wisdom.owocki.com/): the corpus of texts, summaries and concept graph this server searches.
-- [Chinese](https://zh.wikisource.org/), [Latin](https://la.wikisource.org/), [Italian](https://it.wikisource.org/) and [Spanish Wikisource](https://es.wikisource.org/), [Project Gutenberg](https://www.gutenberg.org/), the [Internet Archive](https://archive.org/), [Søren Kierkegaards Skrifter](https://github.com/kb-dk/SKS_tei), [Perseus Digital Library](https://www.perseus.tufts.edu/), [SuttaCentral](https://suttacentral.net/), [Sefaria](https://www.sefaria.org/) and the [gita/gita](https://github.com/gita/gita) dataset, for the original-language texts.
+- [Chinese](https://zh.wikisource.org/), [Latin](https://la.wikisource.org/), [Italian](https://it.wikisource.org/), [French](https://fr.wikisource.org/) and [Spanish Wikisource](https://es.wikisource.org/), [Project Gutenberg](https://www.gutenberg.org/), the [Internet Archive](https://archive.org/), [Søren Kierkegaards Skrifter](https://github.com/kb-dk/SKS_tei), [Perseus Digital Library](https://www.perseus.tufts.edu/), [SuttaCentral](https://suttacentral.net/), [Sefaria](https://www.sefaria.org/), [eBible.org](https://ebible.org/), [EEBO-TCP](https://textcreationpartnership.org/) and the [gita/gita](https://github.com/gita/gita) dataset, for the original-language texts.
 - 陸德明《經典釋文》, 朱熹《四書章句集注》 and 殷敬順's 列子釋文 (四庫全書本), as transcribed on Chinese Wikisource, and [ytenx](https://github.com/BYVoid/ytenx) by BYVoid, for the 廣韻 sound classes behind the pinyin readings.
 - [pinyin-pro](https://github.com/zh-lx/pinyin-pro), for the base pinyin.
 - [sqlite-vec](https://github.com/asg017/sqlite-vec) by Alex Garcia, for vector search inside SQLite.

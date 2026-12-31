@@ -961,5 +961,15 @@
     "id": "alone-with-what-i-sense",
     "situation": "I have always sensed something spiritual behind things, and nobody around me takes it seriously.",
     "relevant": ["story-of-my-life-steiner:101", "story-of-my-life-steiner:1129"]
+  },
+  {
+    "id": "friends-gone-in-trouble",
+    "situation": "When I was doing well I had many friends, and now that I'm in trouble none of them answers me.",
+    "relevant": ["sirach:137", "sirach:139", "sirach:312"]
+  },
+  {
+    "id": "died-far-too-young",
+    "situation": "My brother was good and kind, and he died so young that his life seems to have been cut off for nothing.",
+    "relevant": ["wisdom-of-solomon:41", "wisdom-of-solomon:67", "wisdom-of-solomon:72"]
   }
 ]

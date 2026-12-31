@@ -1347,4 +1347,16 @@ export const PILOT_WORKS: Work[] = [
     source: "https://en.wikisource.org/wiki/Masnavi_I_Ma'navi",
     original: 'ganjoor',
   },
+  {
+    id: 'gitanjali',
+    author: 'Rabindranath Tagore',
+    title: 'Gitanjali (Song Offerings)',
+    originalTitle: 'গীতাঞ্জলি',
+    originalLanguage: 'bn',
+    tradition: 'indian',
+    translator: 'Rabindranath Tagore',
+    year: 1912,
+    source: 'https://www.gutenberg.org/ebooks/7164',
+    original: 'scans',
+  },
 ];

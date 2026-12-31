@@ -15,6 +15,7 @@ const LANGUAGES: Record<string, string> = {
   jrb: 'Judeo-Arabic',
   lat: 'Latin',
   fa: 'Persian',
+  bn: 'Bengali',
   enm: 'Middle English',
   fr: 'French',
   es: 'Spanish',

@@ -942,6 +942,10 @@ const ANCHORED: Record<string, Layout> = {
         .replace(/(?<=[.,;:!?"'])\s*l$/, ''),
     corrected: true,
   },
+  gitanjali: {
+    start: /^Thou hast made me endless/,
+    apparatus: (text) => /^\d+\.$/.test(text),
+  },
   'theosophy-steiner': {
     start: /^When Johann Gottlieb Fichte/,
     end: /^THE END$/,

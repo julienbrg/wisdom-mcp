@@ -1422,6 +1422,18 @@ export const PILOT_WORKS: Work[] = [
     originalOf: 'vivekachudamani',
   },
   {
+    id: 'mahanirvana-tantra',
+    author: 'Anonymous',
+    title: 'Mahanirvana Tantra',
+    originalTitle: 'महानिर्वाणतन्त्र',
+    originalLanguage: 'san',
+    tradition: 'indian',
+    translator: 'Arthur Avalon',
+    year: 1913,
+    source: 'https://sacred-texts.com/tantra/maha/index.htm',
+    original: 'sanskrit',
+  },
+  {
     id: 'rig-veda-hymns',
     author: 'Anonymous',
     title: 'Rig Veda (selected hymns)',

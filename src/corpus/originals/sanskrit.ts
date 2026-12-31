@@ -24,11 +24,16 @@ const gretil = (name: string, units: Page['units']): Page => ({
   units: (raw) => units(raw.slice(raw.indexOf('</teiHeader>'))),
 });
 
-const wikisource = (title: string, revision: number, units: Page['units']): Page => ({
+const wikisource = (
+  title: string,
+  revision: number,
+  units: Page['units'],
+  license = 'CC BY-SA 4.0 (Sanskrit Wikisource)',
+): Page => ({
   file: `sa-wikisource-${revision}.txt`,
   url: `https://sa.wikisource.org/w/index.php?action=raw&oldid=${revision}`,
   link: `https://sa.wikisource.org/wiki/${encodeURI(title.replace(/ /g, '_'))}`,
-  license: 'CC BY-SA 4.0 (Sanskrit Wikisource)',
+  license,
   units,
 });
 
@@ -59,6 +64,46 @@ export function stanzas(markup: string): Units {
   return [...markup.matchAll(/<lg xml:id="\w+?_([\d.]+)">([\s\S]*?)<\/lg>/g)].map(
     ([, id, lg]) => [id.split('.').map(Number).join('.'), verse(lines(lg))] as const,
   );
+}
+
+/**
+ * The verses of the Mahanirvana Tantra, set between rules with a commentary on them after each. A
+ * slash stands for the candrabindu. Two verses have lost their number, each before the next one, and
+ * 13.284 was run into 283.
+ */
+function tantra(raw: string): Units {
+  const units = new Map<string, string>();
+  let chapter = 0;
+  let next = 1;
+  let half = '';
+  const numbers = raw.replace(
+    /(शक्त्या पूजनमाचरेत् )।(\nततो निवेश्य[^॥]*)॥ २८३ ॥/,
+    '$1॥ २८३ ॥$2॥ २८४ ॥',
+  );
+  for (const part of numbers.split(/\n_{10,}\s*\n/)) {
+    const heading = part.match(/^\S+ोल्लासः$/m);
+    if (heading) {
+      chapter++;
+      next = 1;
+    }
+    const pieces = part
+      .slice(heading ? heading.index! + heading[0].length : 0)
+      .replace(/^\s*\(पृ[^)]*\)/, '')
+      .replace(/\./g, '')
+      .replace(/\//g, '\u0901')
+      .split(/॥\s*([०-९]+)\s*॥/);
+    if (!pieces.some((n, i) => i % 2 && digits(n) === next)) continue;
+    for (let i = 0; i + 1 < pieces.length; i += 2) {
+      const n = digits(pieces[i + 1]);
+      const [lost, ...rest] = pieces[i].split('॥');
+      if (rest.length) units.set(`${chapter}.${n - 1}`, verse(lost));
+      units.set(`${chapter}.${n}`, verse(half + (rest.length ? rest.join('॥') : lost)));
+      half = '';
+      next = n + 1;
+    }
+    half = pieces[pieces.length - 1].trim() && `${pieces[pieces.length - 1].trim()}\n`;
+  }
+  return units;
 }
 
 const WORKS: Record<string, Page[]> = {
@@ -96,6 +141,9 @@ const WORKS: Record<string, Page[]> = {
     gretil('zaMkara-vivekacuDAmaNi', (body) =>
       numbered(lines(body).replace(/^vivekacuḍāmaṇi$/m, ''), /\/\/\s*(\d+)\s*(?:\/\/|\.)/),
     ),
+  ],
+  'mahanirvana-tantra': [
+    wikisource('महानिर्वाणतन्त्रम्', 415052, tantra, 'CC BY-NC 4.0 (Muktabodha M00049)'),
   ],
   // The digits mark an accent, as the signs left out do.
   'rig-veda-hymns': [

@@ -1079,6 +1079,22 @@ const ANCHORED: Record<string, Layout> = {
     hyphenated: true,
     corrected: true,
   },
+  // The printed verse numbers end what they number, and run one or two off the Sanskrit's in chapters
+  // 1, 3, 6 and 8, so they are dropped and the anchors give the Sanskrit's.
+  'mahanirvana-tantra': {
+    start: /^THE enchanting summit/,
+    end: /^website where this ebook/,
+    clean: (raw) =>
+      raw.replace(/[*^\\]/g, '').replace(/\s*\((?:4o|\d{1,3})(?:\s*[-–,]\s*\d{1,3})?\)/g, ''),
+    apparatus: (text) =>
+      /^(?:#|-{5}|End of (?:the )?\w+ Joyful|(?:The |THE )?(?:SHRI |Shri |Adorable )?\S+ said ?[:,.;]$)/.test(
+        text,
+      ) ||
+      /^\(?(?:(?:The )?Mantras?|Dhyanam?|Stotra|Salutation|Supplication to the Guru|Reply of the Guru|Hymn Entitled Adya-Kali-Svarupa|The Protective Mantra|Known As Trailokya-Vijaya|Prayer to (?:the )?Guru|The Guru should then reply:)[:.]?\)?$/i.test(
+        text,
+      ) ||
+      (text.match(/\p{L}/gu)?.length ?? 0) < 3,
+  },
   // A scan. The verse numbers printed every fifth verse run up to two ahead of the Sanskrit's, so they
   // are dropped, and each block is placed by what it says.
   'crest-jewel-johnston': {

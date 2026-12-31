@@ -1230,4 +1230,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://www.gutenberg.org/ebooks/18269',
     original: 'edition',
   },
+  {
+    id: 'interior-castle',
+    author: 'Teresa of Ávila',
+    title: 'The Interior Castle',
+    originalTitle: 'Las moradas del castillo interior',
+    originalLanguage: 'es',
+    tradition: 'abrahamic',
+    translator: 'the Benedictines of Stanbrook',
+    year: 1921,
+    source: 'https://sacred-texts.com/chr/tic/index.htm',
+    original: 'edition',
+  },
 ];

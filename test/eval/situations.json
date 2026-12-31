@@ -995,5 +995,10 @@
     "id": "cannot-sit-with-nothing-to-do",
     "situation": "The moment I have an empty evening at home I fill it with screens, errands or company. Being alone with nothing to do is unbearable to me.",
     "relevant": ["pensees:426", "pensees:427", "pensees:410"]
+  },
+  {
+    "id": "mind-races-when-praying",
+    "situation": "Whenever I sit down to pray or meditate my mind races off in every direction, and I conclude that the whole time was wasted.",
+    "relevant": ["interior-castle:428", "interior-castle:426", "interior-castle:433"]
   }
 ]

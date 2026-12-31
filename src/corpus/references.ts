@@ -870,6 +870,13 @@ const ANCHORED: Record<string, Layout> = {
     apparatus: (text) => !LOWER.test(text),
     clean: (raw) => raw.replace(/\[\d+\]/g, ''),
   },
+  // Titles are headings, or have no lowercase; paragraphs are numbered.
+  'interior-castle': {
+    start: /^RARELY has obedience/,
+    end: /^## HERE ENDS/,
+    apparatus: (text) => text.startsWith('#') || !LOWER.test(text),
+    clean: (raw) => raw.replace(/^\d+\.? |\s*(?:\[\d+\]|_{9,}$)/g, ''),
+  },
   'theosophy-steiner': {
     start: /^When Johann Gottlieb Fichte/,
     end: /^THE END$/,

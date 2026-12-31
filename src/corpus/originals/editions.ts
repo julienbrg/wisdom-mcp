@@ -267,6 +267,7 @@ const EDITIONS: Record<string, Edition> = {
     ),
     text: (raw) => wikisourceText(raw.replace(/<(h[1-6])\b.*?<\/\1>/g, '')),
   },
+  'interior-castle': archive('lasmoradas00tereuoft', 'interior-castle.txt'),
   'theosophy-steiner': archive('rudolf-steiner-ga-009', 'theosophy-steiner.txt'),
   'story-of-my-life-steiner': archive('rudolf-steiner-ga-028', 'story-of-my-life-steiner.txt'),
 };

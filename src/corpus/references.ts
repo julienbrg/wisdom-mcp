@@ -892,6 +892,13 @@ const ANCHORED: Record<string, Layout> = {
         .replace(/ +(?=[;:!?])/g, ''),
     apparatus: (text) => !LOWER.test(text) || text.length < 6,
   },
+  'revelations-of-divine-love': {
+    start: /^This is a Revelation of Love that Jesus Christ/,
+    end: /POSTSCRIPT/,
+    apparatus: (text, raw) =>
+      /^\[\d+\]|^THE \w+ REVELATION|^CHAPTER [IVXL]+$/.test(text) || /^\s+\S/.test(raw),
+    clean: (raw) => raw.replace(/_|\[\d+\]/g, ''),
+  },
   'theosophy-steiner': {
     start: /^When Johann Gottlieb Fichte/,
     end: /^THE END$/,

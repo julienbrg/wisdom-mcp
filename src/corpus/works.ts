@@ -1254,4 +1254,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://archive.org/details/darknightofsoulc00john',
     original: 'edition',
   },
+  {
+    id: 'revelations-of-divine-love',
+    author: 'Julian of Norwich',
+    title: 'Revelations of Divine Love',
+    originalTitle: 'XVI Revelations of Divine Love',
+    originalLanguage: 'enm',
+    tradition: 'abrahamic',
+    translator: 'Grace Warrack',
+    year: 1901,
+    source: 'https://www.gutenberg.org/ebooks/52958',
+    original: 'edition',
+  },
 ];

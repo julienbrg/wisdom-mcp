@@ -269,6 +269,27 @@ const EDITIONS: Record<string, Edition> = {
   },
   'interior-castle': archive('lasmoradas00tereuoft', 'interior-castle.txt'),
   'dark-night-of-the-soul': archive('obrasdelmisticod02john', 'dark-night-of-the-soul.txt'),
+  // Cressy's edition of 1670, from the Paris manuscript, without its marginal glosses.
+  'revelations-of-divine-love': {
+    license: 'CC0 1.0 (EEBO-TCP)',
+    pages: [
+      {
+        file: 'eebo-B20816.xml',
+        url: 'https://raw.githubusercontent.com/textcreationpartnership/B20816/master/B20816.xml',
+        link: 'https://github.com/textcreationpartnership/B20816/blob/master/B20816.xml',
+      },
+    ],
+    text: (raw) =>
+      markupText(raw.slice(raw.indexOf('<div n="1" type="chapter">')), (tag) =>
+        /^(?:head|note|gap|label|closer|trailer)$/.test(tag),
+      )
+        .replace(/ſ/g, 's')
+        .replace(
+          /^([A-Z])([A-Z]+)(?=[a-z])/gm,
+          (_, first: string, rest: string) => first + rest.toLowerCase(),
+        ),
+    corrected: true,
+  },
   'theosophy-steiner': archive('rudolf-steiner-ga-009', 'theosophy-steiner.txt'),
   'story-of-my-life-steiner': archive('rudolf-steiner-ga-028', 'story-of-my-life-steiner.txt'),
 };

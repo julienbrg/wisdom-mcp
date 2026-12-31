@@ -14,6 +14,7 @@ const LANGUAGES: Record<string, string> = {
   hbo: 'Ancient Hebrew',
   jrb: 'Judeo-Arabic',
   lat: 'Latin',
+  enm: 'Middle English',
   fr: 'French',
   es: 'Spanish',
   it: 'Italian',

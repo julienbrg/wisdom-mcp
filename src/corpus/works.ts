@@ -8,6 +8,7 @@ type OriginalSource =
   | 'ebible'
   | 'ganjoor'
   | 'scans'
+  | 'sanskrit'
   | 'english';
 
 export interface Work {
@@ -1358,5 +1359,41 @@ export const PILOT_WORKS: Work[] = [
     year: 1912,
     source: 'https://www.gutenberg.org/ebooks/7164',
     original: 'scans',
+  },
+  {
+    id: 'upanishads',
+    author: 'Anonymous',
+    title: 'The Upanishads (Isa, Katha and Kena)',
+    originalTitle: 'उपनिषदः',
+    originalLanguage: 'san',
+    tradition: 'indian',
+    translator: 'Swami Paramananda',
+    year: 1919,
+    source: 'https://www.gutenberg.org/ebooks/3283',
+    original: 'sanskrit',
+  },
+  {
+    id: 'yoga-sutras',
+    author: 'Patanjali',
+    title: 'The Yoga Sutras of Patanjali',
+    originalTitle: 'योगसूत्र',
+    originalLanguage: 'san',
+    tradition: 'indian',
+    translator: 'Charles Johnston',
+    year: 1912,
+    source: 'https://www.gutenberg.org/ebooks/2526',
+    original: 'sanskrit',
+  },
+  {
+    id: 'rig-veda-hymns',
+    author: 'Anonymous',
+    title: 'Rig Veda (selected hymns)',
+    originalTitle: 'ऋग्वेद',
+    originalLanguage: 'san',
+    tradition: 'indian',
+    translator: 'Ralph T. H. Griffith',
+    year: 1896,
+    source: 'https://en.wikisource.org/wiki/The_Rig_Veda',
+    original: 'sanskrit',
   },
 ];

@@ -32,6 +32,7 @@ test('Sanskrit is written in IAST', () => {
     'dharmakṣetre kurukṣetre samavetā yuyutsavaḥ|\nmāmakāḥ pāṇḍavāścaiva kimakurvata sañjaya||1.1||',
   );
   assert.equal(transcribe('san', 'एवमुक्त्वाऽर्जुनः संख्ये'), 'evamuktvā’rjunaḥ saṃkhye');
+  assert.equal(transcribe('san', 'atha yogānuśāsanam'), null);
 });
 
 test('Pali and unknown languages get no transcription', () => {

@@ -7,6 +7,7 @@ import { gitaRange, gitaVerses } from '../dist/corpus/originals/gita-verses.js';
 import { meditationsChapters } from '../dist/corpus/originals/meditations.js';
 import { group, parseCards, parseStephanus, parseTei } from '../dist/corpus/originals/perseus.js';
 import { correct } from '../dist/corpus/originals/corrections.js';
+import { numbered, stanzas } from '../dist/corpus/originals/sanskrit.js';
 import { scanText } from '../dist/corpus/originals/scans.js';
 import { cleanVerse } from '../dist/corpus/originals/sefaria.js';
 import { sirachVerses } from '../dist/corpus/originals/sirach.js';
@@ -302,4 +303,21 @@ test('scans: the verses of a proofread page, from and to a labelled section', ()
   ];
   assert.equal(scanText(pages, ['B', 'A']), 'ভিক্ষা করে ফিরতেছিলেম\nআমি মোর\nপথে পথে,');
   assert.throws(() => scanText(pages, ['C', 'A']), /no section C/);
+});
+
+test('sanskrit: units that end with their number', () => {
+  const text = 'atha yogānuśāsanam || YS_1.1 ||\nyogaś cittavṛttinirodhaḥ / x // YS_1.2 //\n';
+  assert.deepEqual(
+    [...numbered(text, /(?:\|\||\/\/) YS_([\d.]+) (?:\|\||\/\/)/)],
+    [
+      ['1.1', 'atha yogānuśāsanam'],
+      ['1.2', 'yogaś cittavṛttinirodhaḥ | x'],
+    ],
+  );
+});
+
+test('sanskrit: stanzas by their id, without accents', () => {
+  const tei = `<lg xml:id="RV_1.001.02"><l n="1.001.02a">a<orig>̱</orig>gniḥ pūrve |</l>
+    <l n="1.001.02c">sa devām̐ eha ||</l></lg><note><lg><l>agniḥ</l></lg></note>`;
+  assert.deepEqual([...stanzas(tei)], [['1.1.2', 'agniḥ pūrve |\nsa devām̐ eha']]);
 });

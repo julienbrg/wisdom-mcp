@@ -1,6 +1,8 @@
 interface SourceUnit {
   body: string;
   url: string;
+  /** Where it is not the one of the whole text. */
+  license?: string;
 }
 
 /** A segment of a SuttaCentral translation, with the root text paragraph it belongs to. */

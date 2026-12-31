@@ -729,3 +729,40 @@ test('consolation: prose and songs by number in each book, summaries and notes l
   );
   assert.equal(segs[9].text, 'While I was thus mutely pondering');
 });
+
+test('upanishads: a verse after its number, comments and peace chants left out', () => {
+  const segs = segment('upanishads', [
+    'Isa-Upanishad',
+    'Peace Chant',
+    'OM! That is whole.',
+    'II',
+    'If one should desire to live',
+    'If a man still clings to long life',
+    'KENA-UPANISHAD',
+    'Part First',
+    'I',
+    'By whom commanded',
+  ]);
+  assert.deepEqual(
+    segs.map((s) => s.ref),
+    [null, null, null, null, 'Isa 2', null, null, null, null, 'Kena 1.1'],
+  );
+});
+
+test('rig veda: a verse per number, in the order of the selection, notes left out', () => {
+  const segs = segment('rig-veda-hymns', [
+    '## Hymn 1',
+    'I laud Agni',
+    '2 Worthy is Agni',
+    'The first two hymns of this Book',
+    '8 Law eternal.',
+    '## Hymn 32',
+    'I will declare',
+    '## Hymn 89',
+    '1. MAY powers auspicious\ncome to us\n2. May the auspicious favour',
+  ]);
+  assert.deepEqual(
+    segs.map((s) => s.ref),
+    [null, '1.1.1', '1.1.2', null, null, null, '1.32.1', null, '1.89.1', '1.89.2'],
+  );
+});

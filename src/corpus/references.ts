@@ -26,6 +26,8 @@ interface Scheme {
   split?: RegExp;
   read(piece: string): Step;
   ref(): Ref | null;
+  /** Misprints in `data/corrections/<work>.json`, by block. */
+  corrected?: boolean;
 }
 
 export function roman(s: string): number {
@@ -430,7 +432,91 @@ function sirach(): Scheme {
   };
 }
 
+// A verse follows its number, then Paramananda's comments. The peace chants have no number.
+function upanishads(): Scheme {
+  let book = '';
+  let part = '';
+  let verse = 0;
+  let pending = false;
+  return {
+    start: /^Isa-Upanishad$/,
+    read(piece) {
+      const head = piece.match(/^(\w+)-Upanishad$/i);
+      const inPart = piece.match(/^Part (\w+)$/i);
+      if (head)
+        [book, part, pending] = [`${head[1][0]}${head[1].slice(1).toLowerCase()} `, '', false];
+      else if (inPart) part = `${ORDINALS.indexOf(inPart[1].toUpperCase()) + 1}.`;
+      else if (/^[IVXL]+$/.test(piece)) [verse, pending] = [roman(piece), true];
+      else if (pending) {
+        pending = false;
+        return { text: piece };
+      }
+      return { heading: true };
+    },
+    ref: () => ({ ref: `${book}${part}${verse}`, refUnit: `${book}${part}${verse}` }),
+  };
+}
+
+// Johnston's comments follow each sutra, which opens with its number.
+function yogaSutras(): Scheme {
+  let book = 0;
+  let sutra = 0;
+  return {
+    start: /^BOOK I$/,
+    read(piece) {
+      const head = piece.match(/^BOOK ([IV]+)$/);
+      if (head) [book, sutra] = [roman(head[1]), 0];
+      const m = piece.match(/^(\d+)\.? /);
+      if (!m || +m[1] !== sutra + 1) return { heading: true };
+      sutra++;
+      return { text: piece.slice(m[0].length) };
+    },
+    ref: () => ({ ref: `${book}.${sutra}`, refUnit: `${book}.${sutra}` }),
+    corrected: true,
+  };
+}
+
+// The hymns in the order of the selection, whose headings give no book.
+const RIG_VEDA_HYMNS =
+  '1.1 1.32 1.89 1.113 1.154 1.164 2.12 3.62 5.85 7.86 7.89 10.10 10.14 10.18 10.34 10.71 10.72 10.81 10.82 10.90 10.117 10.121 10.125 10.129 10.130 10.146 10.151 10.168 10.190 10.191'.split(
+    ' ',
+  );
+
+// Wikisource gives 10.34 in a version its editors revised, not in Griffith's words, and his notes
+// after the first two hymns.
+function rigVeda(): Scheme {
+  let hymn = -1;
+  let verse = 0;
+  let notes = false;
+  return {
+    start: /^## Hymn 1$/,
+    split: /\n(?=\s*\d+\.? )/,
+    read(piece) {
+      const head = piece.match(/^## Hymn (\d+)$/);
+      if (head) {
+        [verse, notes] = [0, false];
+        if (RIG_VEDA_HYMNS[++hymn]?.split('.')[1] !== head[1])
+          throw new Error(`rig-veda-hymns: hymn ${head[1]} is not where it is expected`);
+      }
+      if (head || !LOWER.test(piece)) return { heading: true };
+      const m = piece.match(/^(\d+)\.? /);
+      const next = !!m && +m[1] === verse + 1;
+      notes ||= hymn < 2 && verse > 0 && !next;
+      if (notes || RIG_VEDA_HYMNS[hymn] === '10.34') return { heading: true };
+      if (next || !verse) verse++;
+      return { text: next ? piece.slice(m[0].length) : piece };
+    },
+    ref() {
+      const unit = `${RIG_VEDA_HYMNS[hymn]}.${verse}`;
+      return { ref: unit, refUnit: unit };
+    },
+  };
+}
+
 const SCHEMES: Record<string, () => Scheme> = {
+  upanishads,
+  'yoga-sutras': yogaSutras,
+  'rig-veda-hymns': rigVeda,
   'tao-te-ching': taoTeChing,
   analects,
   dhammapada,
@@ -1146,6 +1232,7 @@ export function segment(
     : -1;
   const end = after < 0 ? blocks.length : after;
 
+  const corrections = scheme.corrected ? loadCorrections(workId) : {};
   return blocks.flatMap((block, n) => {
     if (n < start || n >= end) {
       return [{ n, part: 0, raw: block, text: block, ref: null, refUnit: null, apparatus: true }];
@@ -1158,7 +1245,7 @@ export function segment(
         n,
         part,
         raw,
-        text: step.heading ? raw : step.text,
+        text: step.heading ? raw : correct(String(n), step.text, corrections),
         ref: at?.ref ?? null,
         refUnit: at?.refUnit ?? null,
         apparatus: !at,

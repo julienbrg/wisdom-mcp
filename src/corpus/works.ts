@@ -1242,4 +1242,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://sacred-texts.com/chr/tic/index.htm',
     original: 'edition',
   },
+  {
+    id: 'dark-night-of-the-soul',
+    author: 'John of the Cross',
+    title: 'The Dark Night of the Soul',
+    originalTitle: 'Noche oscura del alma',
+    originalLanguage: 'es',
+    tradition: 'abrahamic',
+    translator: 'David Lewis',
+    year: 1916,
+    source: 'https://archive.org/details/darknightofsoulc00john',
+    original: 'edition',
+  },
 ];

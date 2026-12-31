@@ -877,6 +877,21 @@ const ANCHORED: Record<string, Layout> = {
     apparatus: (text) => text.startsWith('#') || !LOWER.test(text),
     clean: (raw) => raw.replace(/^\d+\.? |\s*(?:\[\d+\]|_{9,}$)/g, ''),
   },
+  'dark-night-of-the-soul': {
+    start: /^The stanzas to be explained/,
+    end: /^END OF THE DARK NIGHT/,
+    hyphenated: true,
+    corrected: true,
+    clean: (raw) =>
+      raw
+        .replace(/^\W*\d{1,2}[.,]\s*(?=["“'A-Z])/, '')
+        .replace(/[\^•■*]/g, '')
+        // The mark of a note, after a stop or a comma that the scan has read with it.
+        .replace(/\/(?=\s+[a-z])/g, ',')
+        .replace(/\/(?=\s)/g, '.')
+        .replace(/ +(?=[;:!?])/g, ''),
+    apparatus: (text) => !LOWER.test(text) || text.length < 6,
+  },
   'theosophy-steiner': {
     start: /^When Johann Gottlieb Fichte/,
     end: /^THE END$/,

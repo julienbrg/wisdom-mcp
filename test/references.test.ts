@@ -140,6 +140,39 @@ test('bible: verse numbers become chapter:verse', () => {
   );
 });
 
+test('bible: the Apocrypha, without a verse the Greek lacks or the title of the prayer', () => {
+  assert.deepEqual(
+    refs('sirach', [
+      '_A Prologue made by an uncertain Author_',
+      '1:6 To whom hath the root of wisdom been revealed?',
+      '1:7 [Unto whom hath the knowledge of wisdom been made manifest?]',
+      '1:8 There is one wise and greatly to be feared',
+      '[A Prayer of Jesus the son of Sirach.]',
+    ]).map(([ref]) => ref),
+    [null, '1:6', null, '1:8', null],
+  );
+});
+
+test('guide: paragraphs of the Arabic, without the headings of arguments and propositions', () => {
+  const blocks = [
+    'INTRODUCTION',
+    'In the name of God, Lord of the Universe.',
+    'PART II',
+    'Proposition I.',
+    'The existence of an infinite magnitude is impossible. Proposition I. is known. We go on.',
+    'NOTES',
+  ];
+  const anchors: Anchor[] = [
+    ['Letter 1', 'In the name'],
+    ['2 Introduction 2', 'The existence'],
+    ['2 Introduction 3', '…We go on.'],
+  ];
+  assert.deepEqual(
+    anchored('guide-for-the-perplexed', blocks, anchors).map((s) => s.refUnit),
+    [null, 'Letter 1', null, null, '2 Introduction 2-3', null],
+  );
+});
+
 test('pirkei avot: sayings by number, several to a block, notes and recitations are apparatus', () => {
   assert.deepEqual(
     refs('pirkei-avot', [

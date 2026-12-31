@@ -34,7 +34,7 @@ const gutenberg = (...ids: number[]) => ({
   })),
 });
 
-const SITES = { es: 'Spanish', it: 'Italian', la: 'Latin' };
+const SITES = { es: 'Spanish', fr: 'French', it: 'Italian', la: 'Latin' };
 
 const wikisource = (language: keyof typeof SITES, ...titles: string[]) => ({
   license: `CC BY-SA 4.0 (${SITES[language]} Wikisource)`,
@@ -230,6 +230,66 @@ const EDITIONS: Record<string, Edition> = {
     text: sksText,
   },
   'essays-of-montaigne': { ...gutenberg(48529, 49168, 58801), text: essaisText },
+  // Migne's text, with its sections numbered through each book. He opens books and chapters with a
+  // summary, and cites the Bible and the classics in brackets.
+  confessions: {
+    ...wikisource(
+      'la',
+      ...Array.from({ length: 13 }, (_, i) => `Confessiones (ed. Migne)/${i + 1}`),
+    ),
+    text: (raw) =>
+      wikisourceText(raw)
+        .replace(/^[\s\S]*?\s(?=1\. \p{Lu})/u, '')
+        .replace(/^CAPUT .*?\. (?=\d+\. \p{Lu})/gmu, '')
+        .replace(/^(?:CAPUT .*\n|\d+\. )/gm, '')
+        .replace(
+          /\s*[([](?:(?:1|I{1,3}) )?(?:Job|Jacobi|Josue|Osee|Cicero|Sallustius|In Eunucho|\p{Lu}\p{Ll}+\.)[^()[\]]*[)\]]/gu,
+          '',
+        )
+        .replace(/(?<=\() | (?=\))/g, ''),
+  },
+  // Every paragraph is numbered, but for two that go on with the one before.
+  'imitation-of-christ': {
+    ...wikisource('la', ...['I', 'II', 'III', 'IV'].map((n) => `De imitatione Christi/${n}`)),
+    text: (raw) =>
+      wikisourceText(raw)
+        .replace(/^[\s\S]*?^(?=1\. )/m, '')
+        .replace(/^(?:Ch?ap\. .*|Oratio (?:ad|pro|contra) .*|Liber [IV]+)(?:\n|$)/gm, '')
+        .replace(/^\d+\. ?/gm, ''),
+  },
+  // Brunschvicg's text. The number of a fragment is a heading, with the page of the manuscript.
+  pensees: {
+    ...wikisource(
+      'fr',
+      ...'I II-1 II-2 III IV V VI VII VIII IX X XI XII XIII XIV'
+        .split(' ')
+        .map((n) => `Pensées (Pascal, éd. Brunschvicg)/Pensées/Section ${n}`),
+    ),
+    text: (raw) => wikisourceText(raw.replace(/<(h[1-6])\b.*?<\/\1>/g, '')),
+  },
+  'interior-castle': archive('lasmoradas00tereuoft', 'interior-castle.txt'),
+  'dark-night-of-the-soul': archive('obrasdelmisticod02john', 'dark-night-of-the-soul.txt'),
+  // Cressy's edition of 1670, from the Paris manuscript, without its marginal glosses.
+  'revelations-of-divine-love': {
+    license: 'CC0 1.0 (EEBO-TCP)',
+    pages: [
+      {
+        file: 'eebo-B20816.xml',
+        url: 'https://raw.githubusercontent.com/textcreationpartnership/B20816/master/B20816.xml',
+        link: 'https://github.com/textcreationpartnership/B20816/blob/master/B20816.xml',
+      },
+    ],
+    text: (raw) =>
+      markupText(raw.slice(raw.indexOf('<div n="1" type="chapter">')), (tag) =>
+        /^(?:head|note|gap|label|closer|trailer)$/.test(tag),
+      )
+        .replace(/ſ/g, 's')
+        .replace(
+          /^([A-Z])([A-Z]+)(?=[a-z])/gm,
+          (_, first: string, rest: string) => first + rest.toLowerCase(),
+        ),
+    corrected: true,
+  },
   'theosophy-steiner': archive('rudolf-steiner-ga-009', 'theosophy-steiner.txt'),
   'story-of-my-life-steiner': archive('rudolf-steiner-ga-028', 'story-of-my-life-steiner.txt'),
 };

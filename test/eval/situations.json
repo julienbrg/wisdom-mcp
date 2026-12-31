@@ -961,5 +961,62 @@
     "id": "alone-with-what-i-sense",
     "situation": "I have always sensed something spiritual behind things, and nobody around me takes it seriously.",
     "relevant": ["story-of-my-life-steiner:101", "story-of-my-life-steiner:1129"]
+  },
+  {
+    "id": "friends-gone-in-trouble",
+    "situation": "When I was doing well I had many friends, and now that I'm in trouble none of them answers me.",
+    "relevant": ["sirach:137", "sirach:139", "sirach:312"]
+  },
+  {
+    "id": "died-far-too-young",
+    "situation": "My brother was good and kind, and he died so young that his life seems to have been cut off for nothing.",
+    "relevant": ["wisdom-of-solomon:41", "wisdom-of-solomon:67", "wisdom-of-solomon:72"]
+  },
+  {
+    "id": "more-evil-than-good",
+    "situation": "Every day brings another war or disaster, and I can't help thinking there is far more evil than good in the world.",
+    "relevant": [
+      "guide-for-the-perplexed:1082",
+      "guide-for-the-perplexed:1085",
+      "guide-for-the-perplexed:1086"
+    ]
+  },
+  {
+    "id": "keep-putting-off-the-change",
+    "situation": "I know exactly how I ought to change my life, and every day I tell myself I'll do it tomorrow.",
+    "relevant": ["confessions:212", "confessions:217", "confessions:225"]
+  },
+  {
+    "id": "colleague-with-irritating-faults",
+    "situation": "One of my colleagues has a fault that gets on my nerves every day, and telling them about it has changed nothing.",
+    "relevant": ["imitation-of-christ:104", "imitation-of-christ:105", "imitation-of-christ:106"]
+  },
+  {
+    "id": "cannot-sit-with-nothing-to-do",
+    "situation": "The moment I have an empty evening at home I fill it with screens, errands or company. Being alone with nothing to do is unbearable to me.",
+    "relevant": ["pensees:426", "pensees:427", "pensees:410"]
+  },
+  {
+    "id": "mind-races-when-praying",
+    "situation": "Whenever I sit down to pray or meditate my mind races off in every direction, and I conclude that the whole time was wasted.",
+    "relevant": ["interior-castle:428", "interior-castle:426", "interior-castle:433"]
+  },
+  {
+    "id": "prayer-has-gone-dry",
+    "situation": "Prayer and everything that used to comfort me have gone dry, I can no longer meditate as I did, and I am afraid I have lost my way for good.",
+    "relevant": [
+      "dark-night-of-the-soul:414",
+      "dark-night-of-the-soul:415",
+      "dark-night-of-the-soul:371"
+    ]
+  },
+  {
+    "id": "how-could-any-of-this-end-well",
+    "situation": "I look at all the harm that has been done, by others and by me, and I cannot see how any of it could ever come right.",
+    "relevant": [
+      "revelations-of-divine-love:540",
+      "revelations-of-divine-love:552",
+      "revelations-of-divine-love:541"
+    ]
   }
 ]

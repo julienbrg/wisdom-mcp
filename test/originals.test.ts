@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { parseChapter } from '../dist/corpus/originals/ebible.js';
 import { verseUnits } from '../dist/corpus/originals/gita.js';
 import { gitaRange, gitaVerses } from '../dist/corpus/originals/gita-verses.js';
 import { meditationsChapters } from '../dist/corpus/originals/meditations.js';
 import { group, parseCards, parseStephanus, parseTei } from '../dist/corpus/originals/perseus.js';
 import { correct } from '../dist/corpus/originals/corrections.js';
 import { cleanVerse } from '../dist/corpus/originals/sefaria.js';
+import { sirachVerses } from '../dist/corpus/originals/sirach.js';
 import { paragraphsOf, versesOf } from '../dist/corpus/originals/suttacentral.js';
 
 const TEI = `<TEI><teiHeader><title>skip me</title></teiHeader><text><body>
@@ -254,4 +256,28 @@ test('gita: Arnold passages map onto the verse ranges they render', () => {
   assert.throws(() => gitaRange(18, 32), /no passage/);
   assert.deepEqual(gitaVerses('18.64-65'), ['18.64', '18.65']);
   assert.deepEqual(gitaVerses('2.70'), ['2.70']);
+});
+
+test('ebible: the verses of a chapter, without the page around them', () => {
+  const html = `<ul class='tnav'><li>ΣΟΦΙΑ</li></ul><div class='chapterlabel' id="V0"> 1</div>
+<div class='p'> <span class="verse" id="V1">1&#160;</span>ἀγαπήσατε   <span class="verse" id="V2">2&#160;</span>ὅτι
+</div><div class='p'>εὑρίσκεται</div><ul class='tnav'><li>1</li></ul><div class="footnote"></div>`;
+  assert.deepEqual(
+    [...parseChapter(html)],
+    [
+      ['1', 'ἀγαπήσατε'],
+      ['2', 'ὅτι εὑρίσκεται'],
+    ],
+  );
+});
+
+test("sirach: the KJV's verses in the order and numbering of the Greek", () => {
+  assert.deepEqual(sirachVerses('6:14'), ['6:14']);
+  assert.deepEqual(sirachVerses('1:22'), ['1:21', '1:22']);
+  assert.deepEqual(sirachVerses('12:16'), ['12:16', '12:17']);
+  assert.deepEqual(sirachVerses('30:25'), ['34:1']);
+  assert.deepEqual(sirachVerses('31:31'), ['34:31', '35:1']);
+  assert.deepEqual(sirachVerses('32:24'), ['35:24']);
+  assert.deepEqual(sirachVerses('33:16'), ['36:16', '30:25']);
+  assert.deepEqual(sirachVerses('36:26'), ['36:31']);
 });

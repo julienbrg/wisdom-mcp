@@ -182,12 +182,13 @@ function meditations(): Scheme {
   };
 }
 
+// "01:002:003 And…", or "2:3 And…" in the Apocrypha.
 function bible(): Scheme {
   let unit = '';
   return {
-    start: /^\d\d:\d{3}:\d{3} /,
+    start: /^(?:\d\d:)?\d+:\d+ /,
     read(piece) {
-      const m = piece.match(/^\d\d:(\d{3}):(\d{3})\s+/);
+      const m = piece.match(/^(?:\d\d:)?(\d+):(\d+)\s+/);
       if (m) {
         unit = `${+m[1]}:${+m[2]}`;
         return { text: piece.slice(m[0].length) };
@@ -420,6 +421,15 @@ function consolation(): Scheme {
   };
 }
 
+// The KJV's 1:7 is not in the Greek edition, and a prayer has a title.
+function sirach(): Scheme {
+  const verses = bible();
+  return {
+    ...verses,
+    read: (piece) => (/^(?:1:7 |\[)/.test(piece) ? { heading: true } : verses.read(piece)),
+  };
+}
+
 const SCHEMES: Record<string, () => Scheme> = {
   'tao-te-ching': taoTeChing,
   analects,
@@ -433,6 +443,8 @@ const SCHEMES: Record<string, () => Scheme> = {
   job: bible,
   proverbs: bible,
   psalms: bible,
+  'wisdom-of-solomon': bible,
+  sirach,
   'pirkei-avot': pirkeiAvot,
   'letters-to-lucilius': lucilius,
   'on-benefits': stewart(/^BOOK I\.$/),
@@ -831,6 +843,61 @@ const ANCHORED: Record<string, Layout> = {
         .replace(/\*--\(The original has[^)]*\)|\*|__/g, '')
         .replace(/\s*-{0,2}\[[^\]]*\](?:--| --)|--\[[^\]]*\]|\s*\[[^\]]*D\.W\.\]/g, ' ')
         .replace(/ +(?=[.,;:?!]|$)/g, ''),
+  },
+  'guide-for-the-perplexed': {
+    start: /^In the name of God, Lord of the Universe/,
+    end: /^NOTES$/,
+    apparatus: (text) =>
+      !LOWER.test(text) ||
+      /^\[(?:Letter of|PREFATORY|On Method)|^(?:(?:The )?\w+ (?:Argument|Proposition)|Proposition [IVX]+)\.$/.test(
+        text,
+      ),
+  },
+  confessions: {
+    start: /^Great art Thou, O Lord, and greatly to be praised/,
+    apparatus: (text) => !LOWER.test(text),
+  },
+  // The notes that close a chapter open with "(1)".
+  'imitation-of-christ': {
+    start: /^_He that followeth me shall not walk in darkness_/,
+    apparatus: (text, raw) => !LOWER.test(text) || /^\s*\(\d+\) /.test(raw),
+    clean: (raw) => raw.replace(/^\d+\. ?/, '').replace(/\(\d+\)/g, ''),
+  },
+  // Each fragment follows its number, and each section its title.
+  pensees: {
+    start: /^_The difference between the mathematical and the intuitive mind\._/,
+    end: /^NOTES$/,
+    apparatus: (text) => !LOWER.test(text),
+    clean: (raw) => raw.replace(/\[\d+\]/g, ''),
+  },
+  // Titles are headings, or have no lowercase; paragraphs are numbered.
+  'interior-castle': {
+    start: /^RARELY has obedience/,
+    end: /^## HERE ENDS/,
+    apparatus: (text) => text.startsWith('#') || !LOWER.test(text),
+    clean: (raw) => raw.replace(/^\d+\.? |\s*(?:\[\d+\]|_{9,}$)/g, ''),
+  },
+  'dark-night-of-the-soul': {
+    start: /^The stanzas to be explained/,
+    end: /^END OF THE DARK NIGHT/,
+    hyphenated: true,
+    corrected: true,
+    clean: (raw) =>
+      raw
+        .replace(/^\W*\d{1,2}[.,]\s*(?=["“'A-Z])/, '')
+        .replace(/[\^•■*]/g, '')
+        // The mark of a note, after a stop or a comma that the scan has read with it.
+        .replace(/\/(?=\s+[a-z])/g, ',')
+        .replace(/\/(?=\s)/g, '.')
+        .replace(/ +(?=[;:!?])/g, ''),
+    apparatus: (text) => !LOWER.test(text) || text.length < 6,
+  },
+  'revelations-of-divine-love': {
+    start: /^This is a Revelation of Love that Jesus Christ/,
+    end: /POSTSCRIPT/,
+    apparatus: (text, raw) =>
+      /^\[\d+\]|^THE \w+ REVELATION|^CHAPTER [IVXL]+$/.test(text) || /^\s+\S/.test(raw),
+    clean: (raw) => raw.replace(/_|\[\d+\]/g, ''),
   },
   'theosophy-steiner': {
     start: /^When Johann Gottlieb Fichte/,

@@ -8,6 +8,7 @@ import { meditationsChapters } from './meditations.js';
 import { loadPerseus } from './perseus.js';
 import { loadSefaria } from './sefaria.js';
 import { sirachVerses } from './sirach.js';
+import { loadScans } from './scans.js';
 import type { SourceText } from './source.js';
 import { loadSuttaCentral } from './suttacentral.js';
 import { loadWikisource } from './wikisource.js';
@@ -36,6 +37,8 @@ export function loadSource(work: Work, cacheDir: string): Promise<SourceText> {
       return loadEbible(id, cacheDir);
     case 'ganjoor':
       return loadGanjoor(id, cacheDir);
+    case 'scans':
+      return loadScans(id, cacheDir);
     case 'gita':
       return loadGita(cacheDir);
     case 'edition':

@@ -7,6 +7,7 @@ type OriginalSource =
   | 'edition'
   | 'ebible'
   | 'ganjoor'
+  | 'scans'
   | 'english';
 
 export interface Work {

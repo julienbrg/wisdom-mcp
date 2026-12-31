@@ -7,6 +7,7 @@ import { gitaRange, gitaVerses } from '../dist/corpus/originals/gita-verses.js';
 import { meditationsChapters } from '../dist/corpus/originals/meditations.js';
 import { group, parseCards, parseStephanus, parseTei } from '../dist/corpus/originals/perseus.js';
 import { correct } from '../dist/corpus/originals/corrections.js';
+import { scanText } from '../dist/corpus/originals/scans.js';
 import { cleanVerse } from '../dist/corpus/originals/sefaria.js';
 import { sirachVerses } from '../dist/corpus/originals/sirach.js';
 import { paragraphsOf, versesOf } from '../dist/corpus/originals/suttacentral.js';
@@ -292,4 +293,12 @@ test('ganjoor: a hemistich per line, without the vowel marks', () => {
     ],
   });
   assert.equal(poemText(raw), 'دی کوزه‌گری بدیدم اندر بازار\nبر پاره گلی لگد همی‌زد');
+});
+
+test('scans: the verses of a proofread page, from and to a labelled section', () => {
+  const pages = [
+    '<noinclude>{{rh|৪৭১|আগমন|}}</noinclude>অন্য<section end="A" />\n<section begin="B" />{{c|{{larger|১২}}}}\n{{Block center/s|width=30em}}\n<poem>::ভিক্ষা করে{{gap|1em}}ফিরতেছিলেম\n{{overfloat left|আমি|depth=4em}}মাের</poem>',
+    '<poem>পথে পথে,</poem>\n<section end="A" />\n<section begin="B" />অন্য',
+  ];
+  assert.equal(scanText(pages, ['B', 'A']), 'ভিক্ষা করে ফিরতেছিলেম\nআমি মোর\nপথে পথে,');
 });

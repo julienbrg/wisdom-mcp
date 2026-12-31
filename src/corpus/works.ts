@@ -1,5 +1,14 @@
 type OriginalSource =
-  'wikisource' | 'suttacentral' | 'gita' | 'perseus' | 'sefaria' | 'edition' | 'ebible' | 'english';
+  | 'wikisource'
+  | 'suttacentral'
+  | 'gita'
+  | 'perseus'
+  | 'sefaria'
+  | 'edition'
+  | 'ebible'
+  | 'ganjoor'
+  | 'scans'
+  | 'english';
 
 export interface Work {
   id: string;
@@ -1265,5 +1274,89 @@ export const PILOT_WORKS: Work[] = [
     year: 1901,
     source: 'https://www.gutenberg.org/ebooks/52958',
     original: 'edition',
+  },
+  {
+    id: 'divan-of-hafez',
+    author: 'Hafez',
+    title: 'Poems from the Divan of Hafiz',
+    originalTitle: 'دیوان حافظ',
+    originalLanguage: 'fa',
+    tradition: 'abrahamic',
+    translator: 'Gertrude Bell',
+    year: 1897,
+    source: 'https://www.gutenberg.org/ebooks/74883',
+    original: 'ganjoor',
+  },
+  {
+    id: 'gulistan',
+    author: 'Saadi',
+    title: 'The Gulistan (Rose Garden)',
+    originalTitle: 'گلستان',
+    originalLanguage: 'fa',
+    tradition: 'abrahamic',
+    translator: 'James Ross',
+    year: 1823,
+    source: 'https://www.gutenberg.org/ebooks/13060',
+    original: 'ganjoor',
+  },
+  {
+    id: 'rubaiyat',
+    author: 'Omar Khayyam',
+    title: 'The Rubaiyat of Omar Khayyam',
+    originalTitle: 'رباعیات خیام',
+    originalLanguage: 'fa',
+    tradition: 'ancient-near-east',
+    translator: 'Edward FitzGerald',
+    year: 1859,
+    source: 'https://www.gutenberg.org/ebooks/246',
+    original: 'ganjoor',
+  },
+  {
+    id: 'alchemy-of-happiness',
+    author: 'Al-Ghazali',
+    title: 'The Alchemy of Happiness',
+    originalTitle: 'کیمیای سعادت',
+    originalLanguage: 'fa',
+    tradition: 'abrahamic',
+    translator: 'Claud Field',
+    year: 1910,
+    source: 'https://en.wikisource.org/wiki/The_Alchemy_of_Happiness',
+    original: 'ganjoor',
+  },
+  {
+    id: 'conference-of-the-birds',
+    author: 'Farid ud-Din Attar',
+    title: 'Bird Parliament (The Conference of the Birds)',
+    originalTitle: 'منطق‌الطیر',
+    originalLanguage: 'fa',
+    tradition: 'abrahamic',
+    translator: 'Edward FitzGerald',
+    year: 1889,
+    source: 'https://archive.org/details/lettersliterary02fitz',
+    original: 'ganjoor',
+  },
+  {
+    id: 'masnavi',
+    author: 'Jalal ad-Din Rumi',
+    title: 'The Masnavi (abridged)',
+    originalTitle: 'مثنوی معنوی',
+    originalLanguage: 'fa',
+    tradition: 'abrahamic',
+    translator: 'E. H. Whinfield',
+    year: 1887,
+    source: "https://en.wikisource.org/wiki/Masnavi_I_Ma'navi",
+    original: 'ganjoor',
+  },
+  {
+    id: 'gitanjali',
+    author: 'Rabindranath Tagore',
+    title: 'Gitanjali (Song Offerings)',
+    originalTitle: 'গীতাঞ্জলি',
+    originalLanguage: 'bn',
+    tradition: 'indian',
+    translator: 'Rabindranath Tagore',
+    year: 1912,
+    source: 'https://www.gutenberg.org/ebooks/7164',
+    original: 'scans',
   },
 ];

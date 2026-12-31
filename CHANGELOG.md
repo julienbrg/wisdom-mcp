@@ -20,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `check_quote` ignores joiners and direction marks, and in Persian the vowel marks and the Arabic forms of ی and ک, so a quote is found from any keyboard.
+- `read_passages` cuts a long original at a Persian question mark or semicolon too, or at a line when verse has little punctuation, and says the cut keeps it within the size limit.
 - `check_quote` reads æ as ae, œ as oe and ß as ss, and looks for an exact match in 500 candidate passages, so common words no longer hide a quote in the larger corpus.
 - `check_quote` scores a quote that isn't exact by the trigrams found close together, within twice its length, instead of anywhere in the text, so long texts no longer pass for near matches.
 - `get_concept` links a key passage that the import cuts in parts to the part that holds the quote.
@@ -44,6 +46,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Seven works of Persian, Sufi and Indian devotional poetry can now be searched and quoted, each with its original: Hafez (Gertrude Bell), Saadi's Gulistan (James Ross), Khayyam's Rubaiyat and Attar's Conference of the Birds (Edward FitzGerald), Ghazali's Alchemy of Happiness (Claud Field, abridged) and Rumi's Masnavi (E. H. Whinfield, abridged) in Persian from Ganjoor (CC BY-NC-SA 4.0), and Tagore's Gitanjali, in his own translation, in Bengali from Bengali Wikisource. The corpus grows to 116 texts and 172,718 passages.
+- One retrieval situation per work added with them in `test/eval/situations.json`, seven in all.
 - Nine works can now be searched and quoted, each with its original: Sirach and the Wisdom of Solomon (King James Version) in Greek, Maimonides' Guide for the Perplexed (M. Friedländer) in Judeo-Arabic, Augustine's Confessions (E. B. Pusey) and The Imitation of Christ (William Benham) in Latin, Pascal's Pensées (W. F. Trotter) in French, The Interior Castle (the Benedictines of Stanbrook) and The Dark Night of the Soul (David Lewis) in Spanish, and Julian of Norwich's Revelations of Divine Love (Grace Warrack) in Middle English. The corpus grows to 109 texts and 161,332 passages.
 - One retrieval situation per work added with them in `test/eval/situations.json`, nine in all.
 - 14 modern European works can now be searched and quoted, each with its original: Montaigne's Essays (Charles Cotton) and La Rochefoucauld's Maxims (Willis Bund and Friswell) in French, Gracián's Art of Worldly Wisdom (Joseph Jacobs) in Spanish, The Prince (W. K. Marriott) in Italian, the Praise of Folly (John Wilson), Utopia (Gilbert Burnet) and Spinoza's Ethics (R. H. M. Elwes) in Latin, Schopenhauer's Wisdom of Life and Counsels and Maxims (T. Bailey Saunders), Beyond Good and Evil (Helen Zimmern), Thus Spake Zarathustra (Thomas Common) and Steiner's Theosophy and The Story of My Life in German, and Hollander's Selections from Kierkegaard in Danish. The originals come from Project Gutenberg, Wikisource, Søren Kierkegaards Skrifter and the Internet Archive through `src/corpus/originals/editions.ts`, which cuts each edition at the opening words listed in `data/divisions/<work>.json`. The corpus grows to 100 texts and 148,037 passages.

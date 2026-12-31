@@ -899,6 +899,53 @@ const ANCHORED: Record<string, Layout> = {
       /^\[\d+\]|^THE \w+ REVELATION|^CHAPTER [IVXL]+$/.test(text) || /^\s+\S/.test(raw),
     clean: (raw) => raw.replace(/_|\[\d+\]/g, ''),
   },
+  // Bell's notes follow the poems, and each poem its number.
+  'divan-of-hafez': {
+    start: /^Arise, oh Cup-bearer, rise!/,
+    end: /^NOTES$/,
+    apparatus: (text) => !LOWER.test(text),
+  },
+  // Ross numbers the stories, and rows of asterisks stand for those he leaves out.
+  gulistan: {
+    start: /^I have heard of a king who made the sign/,
+    apparatus: (text, raw) =>
+      !LOWER.test(text) || /^(?:Of|On) (?:the|Love|Imb)[^.]{0,40}$/.test(raw),
+  },
+  // The first edition, then the fifth.
+  rubaiyat: {
+    start: /^First Edition$/,
+    end: /^TAMAM\.$/,
+    apparatus: (text) => !LOWER.test(text) || /^(?:First|Fifth) Edition$|^KUZA/.test(text),
+  },
+  'alchemy-of-happiness': {
+    start: /^Know, O beloved, that man was not created/,
+    skip: [/^## Notes$/, /^## Chapter/],
+    apparatus: (text) =>
+      !LOWER.test(text) ||
+      /^(?:#|Regarding the Observances|The (?:Vision|Signs of the Love) of God$)/.test(text),
+  },
+  // The scan numbers every tenth line, and every page.
+  'conference-of-the-birds': {
+    start: /^Once on a time from all the Circles/,
+    apparatus: (text) => !LOWER.test(text),
+    clean: (raw) => raw.replace(/ (?:1 )?\d{1,4}\s*$/gm, '').replace(/ (?=[;!?])/g, ''),
+    corrected: true,
+  },
+  // Whinfield's prose abstracts and headings are his own.
+  masnavi: {
+    start: /^HEARKEN to the reed-flute/,
+    skip: [/^NOTES:$/, /^(?:#|==)/],
+    apparatus: (text) => /^(?:#|==)|^.{111}/.test(text) && !text.startsWith('THE Composition'),
+    clean: (raw) =>
+      raw
+        .replace(/(?<=[a-z.,;:!?"')])\s*(?<!\d)\d{1,2}(?=\s|$|:)/g, '')
+        .replace(/(?<=[.,;:!?"'])\s*l$/, ''),
+    corrected: true,
+  },
+  gitanjali: {
+    start: /^Thou hast made me endless/,
+    apparatus: (text) => /^\d+\.$/.test(text),
+  },
   'theosophy-steiner': {
     start: /^When Johann Gottlieb Fichte/,
     end: /^THE END$/,

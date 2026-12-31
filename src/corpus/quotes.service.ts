@@ -42,16 +42,23 @@ export class QuoteError extends Error {}
  * are read as the two letters they join.
  */
 export function canonical(text: string): string {
-  return text
-    .normalize('NFKC')
-    .replace(/\(\d+(?:\.\d+)*\)/g, '')
-    .toLowerCase()
-    .replace(/[\p{P}\p{S}\p{Z}\s]/gu, '')
-    .replace(/v/g, 'u')
-    .replace(/j/g, 'i')
-    .replace(/æ/g, 'ae')
-    .replace(/œ/g, 'oe')
-    .replace(/ß/g, 'ss');
+  return (
+    text
+      .normalize('NFKC')
+      .replace(/\(\d+(?:\.\d+)*\)/g, '')
+      .toLowerCase()
+      .replace(/[\p{P}\p{S}\p{Z}\s]/gu, '')
+      // Persian vowel marks, joiners and direction marks, and the Arabic forms of two letters.
+      .replace(/[\u064b-\u0655\u0670\u0640\p{Cf}]/gu, '')
+      .replace(/[يى]/g, 'ی')
+      .replace(/ك/g, 'ک')
+      .replace(/ۀ/g, 'ه')
+      .replace(/v/g, 'u')
+      .replace(/j/g, 'i')
+      .replace(/æ/g, 'ae')
+      .replace(/œ/g, 'oe')
+      .replace(/ß/g, 'ss')
+  );
 }
 
 function trigrams(text: string): Set<string> {

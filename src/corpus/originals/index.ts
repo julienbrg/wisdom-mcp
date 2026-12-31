@@ -1,12 +1,14 @@
 import type { Work } from '../works.js';
 import { loadEbible } from './ebible.js';
 import { loadEdition } from './editions.js';
+import { loadGanjoor } from './ganjoor.js';
 import { loadGita } from './gita.js';
 import { gitaVerses } from './gita-verses.js';
 import { meditationsChapters } from './meditations.js';
 import { loadPerseus } from './perseus.js';
 import { loadSefaria } from './sefaria.js';
 import { sirachVerses } from './sirach.js';
+import { loadScans } from './scans.js';
 import type { SourceText } from './source.js';
 import { loadSuttaCentral } from './suttacentral.js';
 import { loadWikisource } from './wikisource.js';
@@ -33,6 +35,10 @@ export function loadSource(work: Work, cacheDir: string): Promise<SourceText> {
       return loadSefaria(id, cacheDir);
     case 'ebible':
       return loadEbible(id, cacheDir);
+    case 'ganjoor':
+      return loadGanjoor(id, cacheDir);
+    case 'scans':
+      return loadScans(id, cacheDir);
     case 'gita':
       return loadGita(cacheDir);
     case 'edition':
@@ -99,7 +105,9 @@ const PSALM_TITLES = new Map([
   ].map((c) => [c, 1] as const),
 ]);
 
+// A passage made of several units lists them: "66, 107".
 export function sourceUnits(workId: string, refUnit: string): string[] {
+  if (refUnit.includes(', ')) return refUnit.split(', ').flatMap((u) => sourceUnits(workId, u));
   const mapped = UNIT_MAPS[workId]?.(refUnit);
   if (mapped) return mapped;
   const range = refUnit.match(/^(.*?)(\d+)-(\d+)$/);
@@ -162,7 +170,8 @@ export function loadOriginals(work: Work, refUnits: string[], source: SourceText
     return {
       refUnit,
       parts: parts.map(({ unit, body }) => ({ unit, body })),
-      body: parts.map((p) => p.body).join('\n'),
+      // The separate poems of a list keep a blank line between them.
+      body: parts.map((p) => p.body).join(refUnit.includes(', ') && !source.cards ? '\n\n' : '\n'),
       sourceUrl: parts[0].url,
       license: source.license,
     };

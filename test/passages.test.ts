@@ -73,6 +73,14 @@ test('cutWords cuts at a sentence boundary when asked', () => {
     cut: true,
   });
   assert.deepEqual(cutWords('為無為。事無事。', 4, true), { text: '為無為。', cut: true });
+  assert.deepEqual(cutWords('بشنو این نی؟ چون شکایت', 4, true), {
+    text: 'بشنو این نی؟',
+    cut: true,
+  });
+  assert.deepEqual(cutWords('One. Two three four\nfive six\nseven', 6, true), {
+    text: 'One. Two three four\nfive six',
+    cut: true,
+  });
   assert.deepEqual(cutWords('short', 4, true), { text: 'short', cut: false });
 });
 
@@ -86,7 +94,10 @@ test('read cuts the aid translation first, then the original, within about 6,000
   const { text, truncated } = new PassagesService(db).read(['ecc:1']);
   assert.equal(truncated, true);
   assert.ok(countWords(text) < 6100);
-  assert.match(text, /Preacher\.\n\[Cut at a sentence boundary; reference 7\.1 continues\.\]/);
+  assert.match(
+    text,
+    /Preacher\.\n\[Cut to stay within the size limit; reference 7\.1 continues\.\]/,
+  );
   assert.match(text, /\[Aid translation left out to stay within the size limit\.\]/);
 });
 

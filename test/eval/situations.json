@@ -990,5 +990,10 @@
     "id": "colleague-with-irritating-faults",
     "situation": "One of my colleagues has a fault that gets on my nerves every day, and telling them about it has changed nothing.",
     "relevant": ["imitation-of-christ:104", "imitation-of-christ:105", "imitation-of-christ:106"]
+  },
+  {
+    "id": "cannot-sit-with-nothing-to-do",
+    "situation": "The moment I have an empty evening at home I fill it with screens, errands or company. Being alone with nothing to do is unbearable to me.",
+    "relevant": ["pensees:426", "pensees:427", "pensees:410"]
   }
 ]

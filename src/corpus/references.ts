@@ -863,6 +863,13 @@ const ANCHORED: Record<string, Layout> = {
     apparatus: (text, raw) => !LOWER.test(text) || /^\s*\(\d+\) /.test(raw),
     clean: (raw) => raw.replace(/^\d+\. ?/, '').replace(/\(\d+\)/g, ''),
   },
+  // Each fragment follows its number, and each section its title.
+  pensees: {
+    start: /^_The difference between the mathematical and the intuitive mind\._/,
+    end: /^NOTES$/,
+    apparatus: (text) => !LOWER.test(text),
+    clean: (raw) => raw.replace(/\[\d+\]/g, ''),
+  },
   'theosophy-steiner': {
     start: /^When Johann Gottlieb Fichte/,
     end: /^THE END$/,

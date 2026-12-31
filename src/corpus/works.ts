@@ -1218,4 +1218,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://www.gutenberg.org/ebooks/3296',
     original: 'edition',
   },
+  {
+    id: 'pensees',
+    author: 'Blaise Pascal',
+    title: 'Pensées',
+    originalTitle: 'Pensées',
+    originalLanguage: 'fr',
+    tradition: 'abrahamic',
+    translator: 'W. F. Trotter',
+    year: 1908,
+    source: 'https://www.gutenberg.org/ebooks/18269',
+    original: 'edition',
+  },
 ];

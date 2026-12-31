@@ -34,7 +34,7 @@ const gutenberg = (...ids: number[]) => ({
   })),
 });
 
-const SITES = { es: 'Spanish', it: 'Italian', la: 'Latin' };
+const SITES = { es: 'Spanish', fr: 'French', it: 'Italian', la: 'Latin' };
 
 const wikisource = (language: keyof typeof SITES, ...titles: string[]) => ({
   license: `CC BY-SA 4.0 (${SITES[language]} Wikisource)`,
@@ -256,6 +256,16 @@ const EDITIONS: Record<string, Edition> = {
         .replace(/^[\s\S]*?^(?=1\. )/m, '')
         .replace(/^(?:Ch?ap\. .*|Oratio (?:ad|pro|contra) .*|Liber [IV]+)(?:\n|$)/gm, '')
         .replace(/^\d+\. ?/gm, ''),
+  },
+  // Brunschvicg's text. The number of a fragment is a heading, with the page of the manuscript.
+  pensees: {
+    ...wikisource(
+      'fr',
+      ...'I II-1 II-2 III IV V VI VII VIII IX X XI XII XIII XIV'
+        .split(' ')
+        .map((n) => `Pensées (Pascal, éd. Brunschvicg)/Pensées/Section ${n}`),
+    ),
+    text: (raw) => wikisourceText(raw.replace(/<(h[1-6])\b.*?<\/\1>/g, '')),
   },
   'theosophy-steiner': archive('rudolf-steiner-ga-009', 'theosophy-steiner.txt'),
   'story-of-my-life-steiner': archive('rudolf-steiner-ga-028', 'story-of-my-life-steiner.txt'),

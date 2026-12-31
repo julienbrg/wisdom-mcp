@@ -92,6 +92,11 @@ const WORKS: Record<string, Page[]> = {
     gretil('pataJjali-yogasUtra', (body) => numbered(lines(body), /\|\| YS_([\d.]+) \|\|/)),
   ],
   'ashtavakra-gita': [gretil('aSTAvakragItA', stanzas)],
+  vivekachudamani: [
+    gretil('zaMkara-vivekacuDAmaNi', (body) =>
+      numbered(lines(body).replace(/^vivekacuḍāmaṇi$/m, ''), /\/\/\s*(\d+)\s*(?:\/\/|\.)/),
+    ),
+  ],
   // The digits mark an accent, as the signs left out do.
   'rig-veda-hymns': [
     gretil('Rgveda-edAufrecht', (body) => stanzas(body.replace(/(?<=\p{L})[13](?!m̐)/gu, ''))),

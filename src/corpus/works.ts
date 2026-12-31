@@ -1397,6 +1397,18 @@ export const PILOT_WORKS: Work[] = [
     original: 'sanskrit',
   },
   {
+    id: 'vivekachudamani',
+    author: 'Shankara (attributed)',
+    title: 'Vivekachudamani',
+    originalTitle: 'विवेकचूडामणि',
+    originalLanguage: 'san',
+    tradition: 'indian',
+    translator: 'Swami Madhavananda',
+    year: 1921,
+    source: 'https://archive.org/details/vivekachudamanio00sankrich',
+    original: 'sanskrit',
+  },
+  {
     id: 'rig-veda-hymns',
     author: 'Anonymous',
     title: 'Rig Veda (selected hymns)',

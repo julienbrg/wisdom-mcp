@@ -685,6 +685,13 @@ const scan = (start: RegExp, skip?: [RegExp, RegExp]): Layout => ({
   apparatus: scanApparatus,
 });
 
+// Page heads, and Devanagari a scan reads as Latin letters: most of the block is not words.
+function garbled(text: string): boolean {
+  if (/^.{0,8}V\S{2,5}[AK]\S*(?:DA|CHU|D'A|DAA|M)\S*.{0,12}$/i.test(text)) return true;
+  const words = text.match(/(?<![^\s('"“])[A-Za-z][a-z]{2,}(?=[\s,.;:?!)'"”-]|$)/g) ?? [];
+  return (text.match(/\p{L}/gu)?.length ?? 0) < 4 || words.join(' ').length < text.length * 0.35;
+}
+
 const SAUNDERS: Omit<Layout, 'start'> = {
   apparatus: (text) =>
     !LOWER.test(text) ||
@@ -1069,6 +1076,49 @@ const ANCHORED: Record<string, Layout> = {
     start: /^\(1\) Said Janaka/,
     end: /^Chapter 21\.$/,
     apparatus: (text) => (text.match(/\p{L}/gu)?.length ?? 0) < 4,
+    hyphenated: true,
+    corrected: true,
+  },
+  // A scan. Each verse stands under its Devanagari, which the OCR garbles, and over its notes.
+  vivekachudamani: {
+    start: /^1\. I bow to Govinda/,
+    apparatus: garbled,
+    footnotes: {
+      note: (text) => /^\W{0,4}[[{\\]|^[a-z] \[/.test(text),
+      head: (text) => /^\d{1,3}(?: ?[-—] ?\d+)?\. /.test(text),
+      notes: [
+        'S^All works —',
+        'highest beinjr in',
+        'Caste — Brahmana',
+        "j Nescience &'c.",
+        'l^Five sheaths &c.',
+        'undergo any change,',
+        'L Acts —',
+        "' Body and",
+        "man's relative existence",
+        'f Gross or',
+        'r A U',
+        'l^ Fictitious name',
+        'S^ No cessation......',
+        'y Jf ihtts',
+        'learned or ignorant,',
+        'What a terrible',
+        '] Yajurveda «jV.',
+        'Hearing — ihe',
+        'The Veiling and',
+        "r Truth — I'he",
+        '; Gifts —',
+        'I Suzerainty etc,',
+        'Merged- — through',
+        'concerned about t^e',
+        'I" Different from',
+        'and Bliss which',
+        'Neither attached &c',
+        '" This is',
+        'this Alman immorul,',
+        'JBody,. is a',
+      ],
+    },
     hyphenated: true,
     corrected: true,
   },

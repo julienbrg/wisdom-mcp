@@ -287,7 +287,7 @@ test("sirach: the KJV's verses in the order and numbering of the Greek", () => {
 test('ganjoor: a hemistich per line, without the vowel marks', () => {
   const raw = JSON.stringify({
     Verses: [
-      { Text: 'دی کوزه‌گری بدیدم اندر بازار ' },
+      { Text: '* \u200eدی کوزه‌گری بدیدم اندر بازار ' },
       { Text: '' },
       { Text: 'بر پاره گِلی لگد همی‌زد' },
     ],
@@ -298,7 +298,8 @@ test('ganjoor: a hemistich per line, without the vowel marks', () => {
 test('scans: the verses of a proofread page, from and to a labelled section', () => {
   const pages = [
     '<noinclude>{{rh|৪৭১|আগমন|}}</noinclude>অন্য<section end="A" />\n<section begin="B" />{{c|{{larger|১২}}}}\n{{Block center/s|width=30em}}\n<poem>::ভিক্ষা করে{{gap|1em}}ফিরতেছিলেম\n{{overfloat left|আমি|depth=4em}}মাের</poem>',
-    '<poem>পথে পথে,</poem>\n<section end="A" />\n<section begin="B" />অন্য',
+    '<poem>{{SIC|পথ|পথে}} পথে,</poem>\nগিরিডি\n২৬ ভাদ্র, [১৩১২]\nশান্তিনিকেতন\n<section end="A" />\n<section begin="B" />অন্য',
   ];
   assert.equal(scanText(pages, ['B', 'A']), 'ভিক্ষা করে ফিরতেছিলেম\nআমি মোর\nপথে পথে,');
+  assert.throws(() => scanText(pages, ['C', 'A']), /no section C/);
 });

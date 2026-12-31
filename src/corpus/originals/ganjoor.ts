@@ -8,12 +8,14 @@ const DOWNLOADS = 16;
 
 /**
  * A Ganjoor poem or section, one hemistich or paragraph per line. Its vowel marks are left out:
- * readers add them, and no edition prints them.
+ * readers add them, and no edition prints them. So are the direction marks, and the asterisk that
+ * opens some of Hedayat's quatrains.
  */
 export function poemText(raw: string): string {
   const { Verses } = JSON.parse(raw) as { Verses: { Text: string }[] };
   return Verses.map(({ Text }) =>
-    Text.replace(/[\u064b-\u0652\u0670]/g, '')
+    Text.replace(/[\u064b-\u0652\u0670\u200e\u200f]/g, '')
+      .replace(/^\s*\*\s*/, '')
       .replace(/\s+/g, ' ')
       .trim(),
   )

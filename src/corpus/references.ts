@@ -1095,6 +1095,23 @@ const ANCHORED: Record<string, Layout> = {
       ) ||
       (text.match(/\p{L}/gu)?.length ?? 0) < 3,
   },
+  // A scan, with its page heads and the pieces of its footnotes left out by the anchors.
+  'brahma-sutra-bhashya-thibaut': {
+    start: /^1\. Then therefore the enquiry/,
+    clean: (raw) =>
+      raw
+        .normalize('NFD')
+        .replace(/\p{M}/gu, '')
+        .replace(/[‘’ʻ]/g, "'")
+        .replace(/[“”„]/g, '"')
+        .replace(/\s*—\s*/g, '--')
+        .replace(/ +(?=[,;:?!](?:['\s)-]|$))/g, '')
+        .replace(/\b(i|e)\. (?=[eg]\.)/g, '$1.')
+        .replace(/(^|[\s(-])' (?=\p{L})/gmu, "$1'"),
+    apparatus: (text) => (text.match(/\p{L}/gu)?.length ?? 0) < 4,
+    hyphenated: true,
+    corrected: true,
+  },
   'vedanta-sutras-ramanuja': {
     start: /^MAY my mind be filled/,
     end: /^# INDEX OF SANSKRIT WORDS/,
@@ -1184,6 +1201,8 @@ function span(from: string, to: string): string {
   }
   const [, prefix, a] = from.match(/^(.*?)(\d+)$/)!;
   const [, prefix2, b] = to.match(/^(.*?)(\d+)$/)!;
+  // The end of one part and the start of the next: "2.2.45, 2.3.1".
+  if (prefix !== prefix2 && /^\d+\.\d+\.1$/.test(to)) return `${from}, ${to}`;
   if (prefix !== prefix2 || +b <= +a) throw new Error(`no range from ${from} to ${to}`);
   return `${from}-${b}`;
 }

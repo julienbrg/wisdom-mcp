@@ -1434,6 +1434,18 @@ export const PILOT_WORKS: Work[] = [
     original: 'sanskrit',
   },
   {
+    id: 'brahma-sutra-bhashya-thibaut',
+    author: 'Badarayana and Shankara',
+    title: "The Vedanta-Sutras, with Shankara's Commentary",
+    originalTitle: 'ब्रह्मसूत्रभाष्यम्',
+    originalLanguage: 'san',
+    tradition: 'indian',
+    translator: 'George Thibaut',
+    year: 1896,
+    source: 'https://sacred-texts.com/hin/sbe34/index.htm',
+    original: 'sanskrit',
+  },
+  {
     id: 'vedanta-sutras-ramanuja',
     author: 'Badarayana and Ramanuja',
     title: "The Vedanta-Sutras, with Ramanuja's Commentary",

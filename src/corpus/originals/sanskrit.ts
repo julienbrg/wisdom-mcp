@@ -1,5 +1,5 @@
 import { cached } from '../cache.js';
-import { divided, loadOpenings, sribhashyaText } from './bhashya.js';
+import { divided, loadOpenings, shankarabhashya, sribhashyaText } from './bhashya.js';
 import { correct, loadCorrections } from './corrections.js';
 import { markupText } from './markup.js';
 import { decodeEntities, squash, type SourceText } from './source.js';
@@ -146,6 +146,7 @@ const WORKS: Record<string, Page[]> = {
   'mahanirvana-tantra': [
     wikisource('महानिर्वाणतन्त्रम्', 415052, tantra, 'CC BY-NC 4.0 (Muktabodha M00049)'),
   ],
+  'brahma-sutra-bhashya-thibaut': [gretil('bAdarAyaNa-brahmasUtra-comm', shankarabhashya)],
   'vedanta-sutras-ramanuja': (
     [
       ['प्रथमः भागः', 402845, /^1/],

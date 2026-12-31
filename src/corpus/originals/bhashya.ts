@@ -81,3 +81,30 @@ export const sribhashyaText = (raw: string) =>
     .filter((line) => !HEADS.test(line))
     .join('\n')
     .replace(/^भवत् ब्राह्मणो मनुष्येषु"[\s\S]*?(?=व्याख्याता इतिपदाभ्यासो)/m, '');
+
+const TOPIC =
+  /^[^()]*\bsū\. ?\d+(?: ?- ?\d+)?[. ]*$|^(?:\d+ )?\S*adhikaraṇam \/+$|^\d+-\d+$|^FN\W|pādaḥ \/$/;
+
+/**
+ * Shankara's commentary, a sutra at a time, without the edition's footnotes and the titles of its
+ * topics. The variant of 1.1.8 is read with it.
+ */
+export function shankarabhashya(body: string): [unit: string, body: string][] {
+  const text = body
+    .replace(/<p>FN\W[\s\S]*?<\/p>/g, '')
+    .replace(/<p>[[(]atr[^<]*<\/p>/g, '')
+    .replace(/<[^>]*>/g, '\n')
+    .split('\n')
+    .map(squash)
+    .filter((line) => line && !TOPIC.test(line))
+    .join('\n');
+  const [first, ...rest] = text.split(/(?=^[^\n]*\| BBs_\d,\d\.\d+ \|)/m);
+  return rest.map((part, i) => {
+    const [, chapter, pada, sutra] = part.match(/\| BBs_(\d),(\d)\.(\d+) \|/)!;
+    const sutras = part.replace(/ BBs_[\d,.]+a? \|(?: \/)?/g, '');
+    return [
+      `${chapter}.${pada}.${sutra}`,
+      `${i ? '' : first}${sutras}`.replace(/\/\/|\//g, '|').trim(),
+    ];
+  });
+}

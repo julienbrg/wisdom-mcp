@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { parseChapter } from '../dist/corpus/originals/ebible.js';
+import { poemText } from '../dist/corpus/originals/ganjoor.js';
 import { verseUnits } from '../dist/corpus/originals/gita.js';
 import { gitaRange, gitaVerses } from '../dist/corpus/originals/gita-verses.js';
 import { meditationsChapters } from '../dist/corpus/originals/meditations.js';
@@ -280,4 +281,15 @@ test("sirach: the KJV's verses in the order and numbering of the Greek", () => {
   assert.deepEqual(sirachVerses('32:24'), ['35:24']);
   assert.deepEqual(sirachVerses('33:16'), ['36:16', '30:25']);
   assert.deepEqual(sirachVerses('36:26'), ['36:31']);
+});
+
+test('ganjoor: a hemistich per line, without the vowel marks', () => {
+  const raw = JSON.stringify({
+    Verses: [
+      { Text: 'دی کوزه‌گری بدیدم اندر بازار ' },
+      { Text: '' },
+      { Text: 'بر پاره گِلی لگد همی‌زد' },
+    ],
+  });
+  assert.equal(poemText(raw), 'دی کوزه‌گری بدیدم اندر بازار\nبر پاره گلی لگد همی‌زد');
 });

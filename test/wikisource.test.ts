@@ -275,6 +275,7 @@ test('latin dialogues: a chapter per heading, a line per section however it is m
 test('translation units map onto source units', () => {
   assert.deepEqual(sourceUnits('dhammapada', '58-59'), ['58', '59']);
   assert.deepEqual(sourceUnits('dhammapada', '183'), ['183']);
+  assert.deepEqual(sourceUnits('rubaiyat', '18, Hedayat 1.2'), ['18', 'Hedayat 1.2']);
   assert.deepEqual(sourceUnits('mencius', '1A.6-7'), ['1A.6', '1A.7']);
   assert.deepEqual(sourceUnits('doctrine-of-the-mean', '14-15'), ['14', '15']);
   assert.deepEqual(sourceUnits('analects', '5.1'), ['5.1', '5.2']);

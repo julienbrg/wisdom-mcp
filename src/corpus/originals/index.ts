@@ -1,6 +1,7 @@
 import type { Work } from '../works.js';
 import { loadEbible } from './ebible.js';
 import { loadEdition } from './editions.js';
+import { loadGanjoor } from './ganjoor.js';
 import { loadGita } from './gita.js';
 import { gitaVerses } from './gita-verses.js';
 import { meditationsChapters } from './meditations.js';
@@ -33,6 +34,8 @@ export function loadSource(work: Work, cacheDir: string): Promise<SourceText> {
       return loadSefaria(id, cacheDir);
     case 'ebible':
       return loadEbible(id, cacheDir);
+    case 'ganjoor':
+      return loadGanjoor(id, cacheDir);
     case 'gita':
       return loadGita(cacheDir);
     case 'edition':
@@ -99,7 +102,9 @@ const PSALM_TITLES = new Map([
   ].map((c) => [c, 1] as const),
 ]);
 
+// A passage made of several units lists them: "66, 107".
 export function sourceUnits(workId: string, refUnit: string): string[] {
+  if (refUnit.includes(', ')) return refUnit.split(', ').flatMap((u) => sourceUnits(workId, u));
   const mapped = UNIT_MAPS[workId]?.(refUnit);
   if (mapped) return mapped;
   const range = refUnit.match(/^(.*?)(\d+)-(\d+)$/);

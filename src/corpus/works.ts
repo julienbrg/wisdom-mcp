@@ -1,5 +1,13 @@
 type OriginalSource =
-  'wikisource' | 'suttacentral' | 'gita' | 'perseus' | 'sefaria' | 'edition' | 'ebible' | 'english';
+  | 'wikisource'
+  | 'suttacentral'
+  | 'gita'
+  | 'perseus'
+  | 'sefaria'
+  | 'edition'
+  | 'ebible'
+  | 'ganjoor'
+  | 'english';
 
 export interface Work {
   id: string;

@@ -56,6 +56,14 @@ const EDITIONS: Record<string, Edition | Edition[]> = {
     repo: 'first1k',
   },
   enneads: { urn: 'tlg2000.tlg001.1st1K-grc1', depth: 3, sep: '.', repo: 'first1k' },
+  // Hart's edition of codex 248, whose additional verses the KJV translates.
+  sirach: {
+    urn: 'tlg0527.tlg034.1st1K-grc1',
+    depth: 2,
+    sep: ':',
+    repo: 'first1k',
+    corrected: true,
+  },
   // The letters are numbered through the books.
   'letters-to-lucilius': {
     urn: 'phi1017.phi015.perseus-lat2',

@@ -182,12 +182,13 @@ function meditations(): Scheme {
   };
 }
 
+// "01:002:003 And…", or "2:3 And…" in the Apocrypha.
 function bible(): Scheme {
   let unit = '';
   return {
-    start: /^\d\d:\d{3}:\d{3} /,
+    start: /^(?:\d\d:)?\d+:\d+ /,
     read(piece) {
-      const m = piece.match(/^\d\d:(\d{3}):(\d{3})\s+/);
+      const m = piece.match(/^(?:\d\d:)?(\d+):(\d+)\s+/);
       if (m) {
         unit = `${+m[1]}:${+m[2]}`;
         return { text: piece.slice(m[0].length) };
@@ -420,6 +421,15 @@ function consolation(): Scheme {
   };
 }
 
+// The KJV's 1:7 is not in the Greek edition, and a prayer has a title.
+function sirach(): Scheme {
+  const verses = bible();
+  return {
+    ...verses,
+    read: (piece) => (/^(?:1:7 |\[)/.test(piece) ? { heading: true } : verses.read(piece)),
+  };
+}
+
 const SCHEMES: Record<string, () => Scheme> = {
   'tao-te-ching': taoTeChing,
   analects,
@@ -433,6 +443,8 @@ const SCHEMES: Record<string, () => Scheme> = {
   job: bible,
   proverbs: bible,
   psalms: bible,
+  'wisdom-of-solomon': bible,
+  sirach,
   'pirkei-avot': pirkeiAvot,
   'letters-to-lucilius': lucilius,
   'on-benefits': stewart(/^BOOK I\.$/),

@@ -140,6 +140,19 @@ test('bible: verse numbers become chapter:verse', () => {
   );
 });
 
+test('bible: the Apocrypha, without a verse the Greek lacks or the title of the prayer', () => {
+  assert.deepEqual(
+    refs('sirach', [
+      '_A Prologue made by an uncertain Author_',
+      '1:6 To whom hath the root of wisdom been revealed?',
+      '1:7 [Unto whom hath the knowledge of wisdom been made manifest?]',
+      '1:8 There is one wise and greatly to be feared',
+      '[A Prayer of Jesus the son of Sirach.]',
+    ]).map(([ref]) => ref),
+    [null, '1:6', null, '1:8', null],
+  );
+});
+
 test('pirkei avot: sayings by number, several to a block, notes and recitations are apparatus', () => {
   assert.deepEqual(
     refs('pirkei-avot', [

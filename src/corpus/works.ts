@@ -1,5 +1,5 @@
 type OriginalSource =
-  'wikisource' | 'suttacentral' | 'gita' | 'perseus' | 'sefaria' | 'edition' | 'english';
+  'wikisource' | 'suttacentral' | 'gita' | 'perseus' | 'sefaria' | 'edition' | 'ebible' | 'english';
 
 export interface Work {
   id: string;
@@ -1157,5 +1157,29 @@ export const PILOT_WORKS: Work[] = [
     year: 1928,
     source: 'https://rsarchive.org/Books/GA028/English/APC1928/',
     original: 'edition',
+  },
+  {
+    id: 'sirach',
+    author: 'Jesus son of Sirach',
+    title: 'Sirach',
+    originalTitle: 'Σοφία Σιράχ',
+    originalLanguage: 'grc',
+    tradition: 'abrahamic',
+    translator: 'King James Version',
+    year: 1611,
+    source: 'https://www.gutenberg.org/ebooks/124',
+    original: 'perseus',
+  },
+  {
+    id: 'wisdom-of-solomon',
+    author: 'attributed to Solomon',
+    title: 'The Wisdom of Solomon',
+    originalTitle: 'Σοφία Σαλωμῶν',
+    originalLanguage: 'grc',
+    tradition: 'abrahamic',
+    translator: 'King James Version',
+    year: 1611,
+    source: 'https://www.gutenberg.org/ebooks/124',
+    original: 'ebible',
   },
 ];

@@ -1063,6 +1063,15 @@ const ANCHORED: Record<string, Layout> = {
         .replace(/[šŸŠŽ†•Ñ]/g, (letter) => MAC_ROMAN[letter]),
     apparatus: (text) => /^\d+(?:-[ivx]+)?$/.test(text),
   },
+  // A scan whose verse numbers are misread or lost, and whose footnotes and noise the anchors leave
+  // out. The last chapter only lists the others.
+  'ashtavakra-gita': {
+    start: /^\(1\) Said Janaka/,
+    end: /^Chapter 21\.$/,
+    apparatus: (text) => (text.match(/\p{L}/gu)?.length ?? 0) < 4,
+    hyphenated: true,
+    corrected: true,
+  },
 };
 
 /** Where each unit starts, in order: a block's opening words, or after "…", words within one. */

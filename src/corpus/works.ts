@@ -1385,6 +1385,18 @@ export const PILOT_WORKS: Work[] = [
     original: 'sanskrit',
   },
   {
+    id: 'ashtavakra-gita',
+    author: 'Ashtavakra (attributed)',
+    title: 'The Ashtavakra Gita',
+    originalTitle: 'अष्टावक्रगीता',
+    originalLanguage: 'san',
+    tradition: 'indian',
+    translator: 'Lala Baijnath',
+    year: 1904,
+    source: 'https://archive.org/details/TheAstavakraGitaByRaiBahadurLalaBaijnath',
+    original: 'sanskrit',
+  },
+  {
     id: 'rig-veda-hymns',
     author: 'Anonymous',
     title: 'Rig Veda (selected hymns)',

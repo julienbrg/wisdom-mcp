@@ -49,7 +49,7 @@ export function canonical(text: string): string {
       .toLowerCase()
       .replace(/[\p{P}\p{S}\p{Z}\s]/gu, '')
       // Persian vowel marks, joiners, and the Arabic forms of two letters.
-      .replace(/[\u064b-\u0655\u0670\u0640\u200c]/g, '')
+      .replace(/[\u064b-\u0655\u0670\u0640\u200c\u200d]/g, '')
       .replace(/ي/g, 'ی')
       .replace(/ك/g, 'ک')
       .replace(/ۀ/g, 'ه')

@@ -1018,5 +1018,49 @@
       "revelations-of-divine-love:552",
       "revelations-of-divine-love:541"
     ]
+  },
+  {
+    "id": "he-died-before-me",
+    "situation": "My son is gone. I always thought I would be the first to go, and now I weep and do not know what is left for me to do.",
+    "relevant": ["divan-of-hafez:155", "divan-of-hafez:156", "divan-of-hafez:157"]
+  },
+  {
+    "id": "barely-getting-by",
+    "situation": "I am short of money and I feel sorry for myself every time I see what other people can afford.",
+    "relevant": ["gulistan:293", "gulistan:258", "gulistan:262"]
+  },
+  {
+    "id": "would-give-anything-to-undo-it",
+    "situation": "I would give anything to undo what I did that night. I cry, I pray, and it is still done.",
+    "relevant": [
+      "rubaiyat:146",
+      "rubaiyat:340",
+      "thus-spake-zarathustra:1783",
+      "thus-spake-zarathustra:1784"
+    ]
+  },
+  {
+    "id": "small-purchases-took-over",
+    "situation": "It began with a few nice things and now paying for them, storing them and wanting the next one takes up all my time.",
+    "relevant": ["alchemy-of-happiness:102", "alchemy-of-happiness:97", "alchemy-of-happiness:103"]
+  },
+  {
+    "id": "wasted-the-whole-day",
+    "situation": "I was too tired to do anything today and I am angry with myself for the hours I lost.",
+    "relevant": ["gitanjali:416", "gitanjali:418", "gitanjali:417"]
+  },
+  {
+    "id": "ashamed-to-start-again",
+    "situation": "I keep breaking my promise to change. I have fallen back so many times that I am ashamed to start again.",
+    "relevant": [
+      "conference-of-the-birds:482",
+      "conference-of-the-birds:489",
+      "conference-of-the-birds:490"
+    ]
+  },
+  {
+    "id": "no-words-for-prayer",
+    "situation": "I never learned how to pray. I don't know the right words, and I feel ridiculous next to people who do.",
+    "relevant": ["masnavi:2268", "masnavi:2269", "masnavi:2276"]
   }
 ]

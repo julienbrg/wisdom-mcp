@@ -1,4 +1,4 @@
-[![Corpus](https://img.shields.io/badge/corpus-109%20texts%20%C2%B7%20161%2C332%20passages-45a2f8?labelColor=8c1c84)](#corpus)
+[![Corpus](https://img.shields.io/badge/corpus-116%20texts%20%C2%B7%20172%2C718%20passages-45a2f8?labelColor=8c1c84)](#corpus)
 [![CI](https://github.com/julienbrg/wisdom-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/julienbrg/wisdom-mcp/actions/workflows/ci.yml)
 [![NestJS](https://img.shields.io/badge/NestJS-v12-E0234E?logo=nestjs)](https://nestjs.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript)](https://www.typescriptlang.org/)
@@ -52,7 +52,7 @@ Over either rate limit, `/mcp` answers 429 with a JSON-RPC error and a `Retry-Af
 pnpm corpus:import
 ```
 
-This imports the 109 pilot works from the Wisdom Context Window, with their original-language texts, and its concept graph: 208 concepts, each with a summary, key passages and links to parallel, opposing, related and broader concepts. Downloads are cached in `CORPUS_CACHE`, so later runs work offline, and each run replaces the works and concepts it imports.
+This imports the 116 pilot works from the Wisdom Context Window, with their original-language texts, and its concept graph: 208 concepts, each with a summary, key passages and links to parallel, opposing, related and broader concepts. Downloads are cached in `CORPUS_CACHE`, so later runs work offline, and each run replaces the works and concepts it imports.
 
 The cached Wisdom Context Window dump is never downloaded again on its own. To see what changed on the site first:
 
@@ -181,6 +181,13 @@ The corpus badge at the top of this README is static: after an import changes th
 | Interior Castle                      | Benedictines of Stanbrook  | mansion.chapter.para      | Internet Archive scan       |
 | Dark Night of the Soul               | David Lewis                | book.chapter.para         | Internet Archive scan       |
 | Revelations of Divine Love           | Grace Warrack              | chapter.para              | EEBO-TCP (Cressy, 1670)     |
+| Hafez, Divan                         | Gertrude Bell              | poem (Ganjoor)            | Ganjoor                     |
+| Saadi, Gulistan                      | James Ross                 | chapter.story             | Ganjoor                     |
+| Khayyam, Rubaiyat                    | Edward FitzGerald          | quatrain (Ganjoor)        | Ganjoor                     |
+| Alchemy of Happiness                 | Claud Field (abridged)     | part.section              | Ganjoor                     |
+| Conference of the Birds              | Edward FitzGerald          | couplets                  | Ganjoor                     |
+| Rumi, Masnavi                        | E. H. Whinfield (abridged) | book.couplets             | Ganjoor                     |
+| Tagore, Gitanjali                    | Rabindranath Tagore        | poem                      | Bengali Wikisource          |
 
 Every quotable passage has a reference and an original. Front matter, translators' notes, indexes and headings are kept but flagged `is_apparatus`.
 
@@ -214,6 +221,12 @@ The Guide for the Perplexed is read beside Maimonides' own Judeo-Arabic, in Munk
 
 The Spanish of the Interior Castle (Navarro Tomás's edition) and of the Dark Night (Gerardo's critical edition of 1912) is a comparison of several scans of the same edition, kept in `data/originals/` without the editors' notes; some misreadings may remain. The Revelations are read beside Cressy's printing of 1670, from the Paris manuscript, labelled Middle English though its spelling is of its own century; its long s is printed as s and its marginal glosses are left out. Three fragments of the Pensées (16, 603 and 854) have no text on French Wikisource and are flagged `is_apparatus`.
 
+The Persian works are read beside [Ganjoor](https://ganjoor.net)'s text, from a pinned commit of [ganjoor-data](https://github.com/ganjoor/ganjoor-data), without the vowel marks its readers add. Ganjoor's licence is CC BY-NC-SA 4.0, stored with each original, so a public server that serves these works must stay non-commercial. `data/divisions/<work>.json` gives each unit's path on Ganjoor, and `data/alignments/<work>.json` where it starts in the translation. Hafez goes by Ganjoor's numbers (`ghazal 134`, `attributed 86`), the Gulistan by chapter and story (`3.18`), the Alchemy of Happiness by part and section (`3.5`, `Rukn 4.71`, `Preface 2`), and the Masnavi by book and couplets (`1.1-34`). The Rubaiyat, in the first and fifth editions, goes by the quatrains Heron-Allen's study of 1899 names as FitzGerald's sources (`121`, `Hedayat 1.13`), a list when there are several (`19, 18`).
+
+These translations are free, so a passage and its original match in sense, not line for line. Field gives extracts, so each paragraph takes the whole section it is drawn from. FitzGerald's Bird Parliament condenses and rearranges Attar: each stretch takes the section it renders, by couplets counted over Ganjoor's whole text (`4205-4262`), and the numbers jump back and forth. The Wisdom Context Window sets both long poems a line or so per passage. What has no identifiable source on Ganjoor is flagged `is_apparatus`, such as 48 of the 176 quatrains of the Rubaiyat and a few lines of the two long poems, as are Whinfield's prose summaries, headings and notes.
+
+Tagore put his own Bengali poems into English prose, choosing from several books. The Gitanjali keeps the numbers of the English book (`35`), and each poem takes the Bengali one it renders, from scan pages that Bengali Wikisource has proofread (CC BY-SA 4.0); the title of its page names the Bengali book. Poems 31, 47, 48, 78, 80 and 102 have no proofread Bengali text there and are flagged `is_apparatus`.
+
 ### Transcriptions
 
 `read_passages` gives each original a transcription under it, so a reader who doesn't know the script can say it aloud. It is labelled as a pronunciation aid, never as the source. The import computes it into `originals.transcription`.
@@ -226,6 +239,7 @@ The Spanish of the Interior Castle (Navarro Tomás's edition) and of the Dark Ni
 | Sanskrit (`san`)                            | IAST                                                                                             |
 | Pali (`pli`)                                | None, already in Latin script                                                                    |
 | Latin (`lat`)                               | None                                                                                             |
+| Persian (`fa`) and Bengali (`bn`)           | None                                                                                             |
 | French, Spanish, Italian, German and Danish | None                                                                                             |
 | Middle English (`enm`)                      | None                                                                                             |
 | Judeo-Arabic (`jrb`)                        | None, in Hebrew script without vowel points                                                      |
@@ -286,7 +300,7 @@ pnpm eval
 
 This runs `search_passages` on each situation in `test/eval/situations.json` and reports Recall@10: the share of the passages judged relevant that appear in the first 10 hits, per situation and on average. It needs a built corpus and `MISTRAL_API_KEY`, so it is not part of CI. Run it before each launch; the target is 0.7.
 
-The set has 149 situations written as a person would ask them, each with 3 to 6 passages judged relevant by hand, at most 3 per work since search returns at most 3 hits per work. A hit counts only if it is the same passage, not another passage of the same reference.
+The set has 156 situations written as a person would ask them, each with 3 to 6 passages judged relevant by hand, at most 3 per work since search returns at most 3 hits per work. A hit counts only if it is the same passage, not another passage of the same reference.
 
 | Date       | Recall@10 | Situations |
 | ---------- | --------- | ---------- |

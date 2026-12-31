@@ -1,0 +1,298 @@
+[
+ [
+  "Preface 1",
+  "ghazzali/kimia/dibache/sh1"
+ ],
+ [
+  "Preface 2",
+  "ghazzali/kimia/dibache/sh2"
+ ],
+ [
+  "Preface 3",
+  "ghazzali/kimia/dibache/sh3"
+ ],
+ [
+  "1.1",
+  "ghazzali/kimia/onvan/o1/sh1"
+ ],
+ [
+  "1.2",
+  "ghazzali/kimia/onvan/o1/sh2"
+ ],
+ [
+  "1.3",
+  "ghazzali/kimia/onvan/o1/sh3"
+ ],
+ [
+  "1.4",
+  "ghazzali/kimia/onvan/o1/sh4"
+ ],
+ [
+  "1.5",
+  "ghazzali/kimia/onvan/o1/sh5"
+ ],
+ [
+  "1.6",
+  "ghazzali/kimia/onvan/o1/sh6"
+ ],
+ [
+  "1.7",
+  "ghazzali/kimia/onvan/o1/sh7"
+ ],
+ [
+  "1.8",
+  "ghazzali/kimia/onvan/o1/sh8"
+ ],
+ [
+  "1.9",
+  "ghazzali/kimia/onvan/o1/sh9"
+ ],
+ [
+  "1.10",
+  "ghazzali/kimia/onvan/o1/sh10"
+ ],
+ [
+  "1.11",
+  "ghazzali/kimia/onvan/o1/sh11"
+ ],
+ [
+  "1.12",
+  "ghazzali/kimia/onvan/o1/sh12"
+ ],
+ [
+  "1.13",
+  "ghazzali/kimia/onvan/o1/sh13"
+ ],
+ [
+  "1.14",
+  "ghazzali/kimia/onvan/o1/sh14"
+ ],
+ [
+  "1.15",
+  "ghazzali/kimia/onvan/o1/sh15"
+ ],
+ [
+  "1.16",
+  "ghazzali/kimia/onvan/o1/sh16"
+ ],
+ [
+  "1.17",
+  "ghazzali/kimia/onvan/o1/sh17"
+ ],
+ [
+  "1.18",
+  "ghazzali/kimia/onvan/o1/sh18"
+ ],
+ [
+  "1.19",
+  "ghazzali/kimia/onvan/o1/sh19"
+ ],
+ [
+  "2.2",
+  "ghazzali/kimia/onvan/o2/sh2"
+ ],
+ [
+  "2.3",
+  "ghazzali/kimia/onvan/o2/sh3"
+ ],
+ [
+  "2.4",
+  "ghazzali/kimia/onvan/o2/sh4"
+ ],
+ [
+  "2.6",
+  "ghazzali/kimia/onvan/o2/sh6"
+ ],
+ [
+  "2.7",
+  "ghazzali/kimia/onvan/o2/sh7"
+ ],
+ [
+  "2.8",
+  "ghazzali/kimia/onvan/o2/sh8"
+ ],
+ [
+  "2.9",
+  "ghazzali/kimia/onvan/o2/sh9"
+ ],
+ [
+  "2.10",
+  "ghazzali/kimia/onvan/o2/sh10"
+ ],
+ [
+  "2.11",
+  "ghazzali/kimia/onvan/o2/sh11"
+ ],
+ [
+  "3.2",
+  "ghazzali/kimia/onvan/o3/sh2"
+ ],
+ [
+  "3.3",
+  "ghazzali/kimia/onvan/o3/sh3"
+ ],
+ [
+  "3.4",
+  "ghazzali/kimia/onvan/o3/sh4"
+ ],
+ [
+  "3.5",
+  "ghazzali/kimia/onvan/o3/sh5"
+ ],
+ [
+  "3.6",
+  "ghazzali/kimia/onvan/o3/sh6"
+ ],
+ [
+  "4.2",
+  "ghazzali/kimia/onvan/o4/sh2"
+ ],
+ [
+  "4.3",
+  "ghazzali/kimia/onvan/o4/sh3"
+ ],
+ [
+  "4.4",
+  "ghazzali/kimia/onvan/o4/sh4"
+ ],
+ [
+  "4.5",
+  "ghazzali/kimia/onvan/o4/sh5"
+ ],
+ [
+  "4.6",
+  "ghazzali/kimia/onvan/o4/sh6"
+ ],
+ [
+  "4.7",
+  "ghazzali/kimia/onvan/o4/sh7"
+ ],
+ [
+  "4.8",
+  "ghazzali/kimia/onvan/o4/sh8"
+ ],
+ [
+  "4.9",
+  "ghazzali/kimia/onvan/o4/sh9"
+ ],
+ [
+  "4.11",
+  "ghazzali/kimia/onvan/o4/sh11"
+ ],
+ [
+  "4.13",
+  "ghazzali/kimia/onvan/o4/sh13"
+ ],
+ [
+  "4.15",
+  "ghazzali/kimia/onvan/o4/sh15"
+ ],
+ [
+  "4.16",
+  "ghazzali/kimia/onvan/o4/sh16"
+ ],
+ [
+  "Rukn 2.15",
+  "ghazzali/kimia/arkan/a2/sh15"
+ ],
+ [
+  "Rukn 2.16",
+  "ghazzali/kimia/arkan/a2/sh16"
+ ],
+ [
+  "Rukn 2.17",
+  "ghazzali/kimia/arkan/a2/sh17"
+ ],
+ [
+  "Rukn 2.19",
+  "ghazzali/kimia/arkan/a2/sh19"
+ ],
+ [
+  "Rukn 2.20",
+  "ghazzali/kimia/arkan/a2/sh20"
+ ],
+ [
+  "Rukn 2.21",
+  "ghazzali/kimia/arkan/a2/sh21"
+ ],
+ [
+  "Rukn 2.67",
+  "ghazzali/kimia/arkan/a2/sh67"
+ ],
+ [
+  "Rukn 2.68",
+  "ghazzali/kimia/arkan/a2/sh68"
+ ],
+ [
+  "Rukn 2.69",
+  "ghazzali/kimia/arkan/a2/sh69"
+ ],
+ [
+  "Rukn 2.70",
+  "ghazzali/kimia/arkan/a2/sh70"
+ ],
+ [
+  "Rukn 4.70",
+  "ghazzali/kimia/arkan/a4/sh70"
+ ],
+ [
+  "Rukn 4.71",
+  "ghazzali/kimia/arkan/a4/sh71"
+ ],
+ [
+  "Rukn 4.97",
+  "ghazzali/kimia/arkan/a4/sh97"
+ ],
+ [
+  "Rukn 4.98",
+  "ghazzali/kimia/arkan/a4/sh98"
+ ],
+ [
+  "Rukn 4.99",
+  "ghazzali/kimia/arkan/a4/sh99"
+ ],
+ [
+  "Rukn 4.101",
+  "ghazzali/kimia/arkan/a4/sh101"
+ ],
+ [
+  "Rukn 4.102",
+  "ghazzali/kimia/arkan/a4/sh102"
+ ],
+ [
+  "Rukn 4.103",
+  "ghazzali/kimia/arkan/a4/sh103"
+ ],
+ [
+  "Rukn 4.104",
+  "ghazzali/kimia/arkan/a4/sh104"
+ ],
+ [
+  "Rukn 4.105",
+  "ghazzali/kimia/arkan/a4/sh105"
+ ],
+ [
+  "Rukn 4.106",
+  "ghazzali/kimia/arkan/a4/sh106"
+ ],
+ [
+  "Rukn 4.107",
+  "ghazzali/kimia/arkan/a4/sh107"
+ ],
+ [
+  "Rukn 4.108",
+  "ghazzali/kimia/arkan/a4/sh108"
+ ],
+ [
+  "Rukn 4.110",
+  "ghazzali/kimia/arkan/a4/sh110"
+ ],
+ [
+  "Rukn 4.112",
+  "ghazzali/kimia/arkan/a4/sh112"
+ ],
+ [
+  "Rukn 4.113",
+  "ghazzali/kimia/arkan/a4/sh113"
+ ]
+]

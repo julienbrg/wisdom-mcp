@@ -1434,6 +1434,18 @@ export const PILOT_WORKS: Work[] = [
     original: 'sanskrit',
   },
   {
+    id: 'vedanta-sutras-ramanuja',
+    author: 'Badarayana and Ramanuja',
+    title: "The Vedanta-Sutras, with Ramanuja's Commentary",
+    originalTitle: 'श्रीभाष्यम्',
+    originalLanguage: 'san',
+    tradition: 'indian',
+    translator: 'George Thibaut',
+    year: 1904,
+    source: 'https://sacred-texts.com/hin/sbe48/index.htm',
+    original: 'sanskrit',
+  },
+  {
     id: 'rig-veda-hymns',
     author: 'Anonymous',
     title: 'Rig Veda (selected hymns)',

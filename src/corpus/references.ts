@@ -1095,6 +1095,13 @@ const ANCHORED: Record<string, Layout> = {
       ) ||
       (text.match(/\p{L}/gu)?.length ?? 0) < 3,
   },
+  'vedanta-sutras-ramanuja': {
+    start: /^MAY my mind be filled/,
+    end: /^# INDEX OF SANSKRIT WORDS/,
+    skip: [/^### Footnotes/, /^-{5}/],
+    clean: (raw) => raw.replace(/\s*\u00a0\d(?=\W|$)/g, '').replace('[paragraph continues] ', ''),
+    apparatus: (text) => /^(?:#|-{5}|Next: )/.test(text) || !LOWER.test(text),
+  },
   // A scan. The verse numbers printed every fifth verse run up to two ahead of the Sanskrit's, so they
   // are dropped, and each block is placed by what it says.
   'crest-jewel-johnston': {

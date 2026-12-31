@@ -230,6 +230,33 @@ const EDITIONS: Record<string, Edition> = {
     text: sksText,
   },
   'essays-of-montaigne': { ...gutenberg(48529, 49168, 58801), text: essaisText },
+  // Migne's text, with its sections numbered through each book. He opens books and chapters with a
+  // summary, and cites the Bible and the classics in brackets.
+  confessions: {
+    ...wikisource(
+      'la',
+      ...Array.from({ length: 13 }, (_, i) => `Confessiones (ed. Migne)/${i + 1}`),
+    ),
+    text: (raw) =>
+      wikisourceText(raw)
+        .replace(/^[\s\S]*?\s(?=1\. \p{Lu})/u, '')
+        .replace(/^CAPUT .*?\. (?=\d+\. \p{Lu})/gmu, '')
+        .replace(/^(?:CAPUT .*\n|\d+\. )/gm, '')
+        .replace(
+          /\s*[([](?:(?:1|I{1,3}) )?(?:Job|Jacobi|Josue|Osee|Cicero|Sallustius|In Eunucho|\p{Lu}\p{Ll}+\.)[^()[\]]*[)\]]/gu,
+          '',
+        )
+        .replace(/(?<=\() | (?=\))/g, ''),
+  },
+  // Every paragraph is numbered, but for two that go on with the one before.
+  'imitation-of-christ': {
+    ...wikisource('la', ...['I', 'II', 'III', 'IV'].map((n) => `De imitatione Christi/${n}`)),
+    text: (raw) =>
+      wikisourceText(raw)
+        .replace(/^[\s\S]*?^(?=1\. )/m, '')
+        .replace(/^(?:Ch?ap\. .*|Oratio (?:ad|pro|contra) .*|Liber [IV]+)(?:\n|$)/gm, '')
+        .replace(/^\d+\. ?/gm, ''),
+  },
   'theosophy-steiner': archive('rudolf-steiner-ga-009', 'theosophy-steiner.txt'),
   'story-of-my-life-steiner': archive('rudolf-steiner-ga-028', 'story-of-my-life-steiner.txt'),
 };

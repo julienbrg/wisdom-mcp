@@ -853,6 +853,16 @@ const ANCHORED: Record<string, Layout> = {
         text,
       ),
   },
+  confessions: {
+    start: /^Great art Thou, O Lord, and greatly to be praised/,
+    apparatus: (text) => !LOWER.test(text),
+  },
+  // The notes that close a chapter open with "(1)".
+  'imitation-of-christ': {
+    start: /^_He that followeth me shall not walk in darkness_/,
+    apparatus: (text, raw) => !LOWER.test(text) || /^\s*\(\d+\) /.test(raw),
+    clean: (raw) => raw.replace(/^\d+\. ?/, '').replace(/\(\d+\)/g, ''),
+  },
   'theosophy-steiner': {
     start: /^When Johann Gottlieb Fichte/,
     end: /^THE END$/,

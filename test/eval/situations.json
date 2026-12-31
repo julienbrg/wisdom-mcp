@@ -971,5 +971,14 @@
     "id": "died-far-too-young",
     "situation": "My brother was good and kind, and he died so young that his life seems to have been cut off for nothing.",
     "relevant": ["wisdom-of-solomon:41", "wisdom-of-solomon:67", "wisdom-of-solomon:72"]
+  },
+  {
+    "id": "more-evil-than-good",
+    "situation": "Every day brings another war or disaster, and I can't help thinking there is far more evil than good in the world.",
+    "relevant": [
+      "guide-for-the-perplexed:1082",
+      "guide-for-the-perplexed:1085",
+      "guide-for-the-perplexed:1086"
+    ]
   }
 ]

@@ -844,6 +844,15 @@ const ANCHORED: Record<string, Layout> = {
         .replace(/\s*-{0,2}\[[^\]]*\](?:--| --)|--\[[^\]]*\]|\s*\[[^\]]*D\.W\.\]/g, ' ')
         .replace(/ +(?=[.,;:?!]|$)/g, ''),
   },
+  'guide-for-the-perplexed': {
+    start: /^In the name of God, Lord of the Universe/,
+    end: /^NOTES$/,
+    apparatus: (text) =>
+      !LOWER.test(text) ||
+      /^\[(?:Letter of|PREFATORY|On Method)|^(?:(?:The )?\w+ (?:Argument|Proposition)|Proposition [IVX]+)\.$/.test(
+        text,
+      ),
+  },
   'theosophy-steiner': {
     start: /^When Johann Gottlieb Fichte/,
     end: /^THE END$/,

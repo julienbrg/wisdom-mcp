@@ -153,6 +153,26 @@ test('bible: the Apocrypha, without a verse the Greek lacks or the title of the 
   );
 });
 
+test('guide: paragraphs of the Arabic, without the headings of arguments and propositions', () => {
+  const blocks = [
+    'INTRODUCTION',
+    'In the name of God, Lord of the Universe.',
+    'PART II',
+    'Proposition I.',
+    'The existence of an infinite magnitude is impossible. Proposition I. is known. We go on.',
+    'NOTES',
+  ];
+  const anchors: Anchor[] = [
+    ['Letter 1', 'In the name'],
+    ['2 Introduction 2', 'The existence'],
+    ['2 Introduction 3', '…We go on.'],
+  ];
+  assert.deepEqual(
+    anchored('guide-for-the-perplexed', blocks, anchors).map((s) => s.refUnit),
+    [null, 'Letter 1', null, null, '2 Introduction 2-3', null],
+  );
+});
+
 test('pirkei avot: sayings by number, several to a block, notes and recitations are apparatus', () => {
   assert.deepEqual(
     refs('pirkei-avot', [

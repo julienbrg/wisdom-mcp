@@ -1182,4 +1182,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://www.gutenberg.org/ebooks/124',
     original: 'ebible',
   },
+  {
+    id: 'guide-for-the-perplexed',
+    author: 'Maimonides',
+    title: 'The Guide for the Perplexed',
+    originalTitle: 'דלאלת אלחאירין',
+    originalLanguage: 'jrb',
+    tradition: 'abrahamic',
+    translator: 'M. Friedländer',
+    year: 1904,
+    source: 'https://www.gutenberg.org/ebooks/73584',
+    original: 'sefaria',
+  },
 ];

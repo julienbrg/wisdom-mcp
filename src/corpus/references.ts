@@ -1079,6 +1079,16 @@ const ANCHORED: Record<string, Layout> = {
     hyphenated: true,
     corrected: true,
   },
+  // A scan. The verse numbers printed every fifth verse run up to two ahead of the Sanskrit's, so they
+  // are dropped, and each block is placed by what it says.
+  'crest-jewel-johnston': {
+    start: /^To Him I make obeisance/,
+    end: /^«О Шу»/,
+    clean: (raw) => raw.replace(/\s*\(\d{1,3}\)(?=\W*(?:\s|$))/g, ''),
+    apparatus: (text) => (text.match(/\p{L}/gu)?.length ?? 0) < 4,
+    hyphenated: true,
+    corrected: true,
+  },
   // A scan. Each verse stands under its Devanagari, which the OCR garbles, and over its notes.
   vivekachudamani: {
     start: /^1\. I bow to Govinda/,

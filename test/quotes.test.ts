@@ -56,6 +56,7 @@ test('canonical reads ligatures as the letters they join', () => {
 test('canonical reads Persian without vowel marks and joiners, in either keyboard', () => {
   assert.equal(canonical('خانهٔ دِلِ ما'), canonical('خانۀ دل ما'));
   assert.equal(canonical('می‌گفت كه بیا'), canonical('می گفت که بيا'));
+  assert.equal(canonical('آمدى\u200e، اى نگار'), canonical('آمدی، ای نگار'));
 });
 
 test('a Latin quote is found whether it writes u or v, i or j', () => {

@@ -41,6 +41,6 @@ export async function loadGanjoor(workId: string, cacheDir: string): Promise<Sou
   return {
     license: 'CC BY-NC-SA 4.0 (Ganjoor)',
     units,
-    cards: divisions.every(([unit]) => /^\d+\.\d+-\d+$/.test(unit)),
+    cards: divisions.every(([unit]) => /^(?:\d+\.)?\d+-\d+$/.test(unit)),
   };
 }

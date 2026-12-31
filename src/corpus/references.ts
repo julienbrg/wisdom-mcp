@@ -924,6 +924,13 @@ const ANCHORED: Record<string, Layout> = {
       !LOWER.test(text) ||
       /^(?:#|Regarding the Observances|The (?:Vision|Signs of the Love) of God$)/.test(text),
   },
+  // The scan numbers every tenth line, and every page.
+  'conference-of-the-birds': {
+    start: /^Once on a time from all the Circles/,
+    apparatus: (text) => !LOWER.test(text),
+    clean: (raw) => raw.replace(/ (?:1 )?\d{1,4}\s*$/gm, '').replace(/ (?=[;!?])/g, ''),
+    corrected: true,
+  },
   'theosophy-steiner': {
     start: /^When Johann Gottlieb Fichte/,
     end: /^THE END$/,

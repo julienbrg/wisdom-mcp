@@ -1322,4 +1322,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://en.wikisource.org/wiki/The_Alchemy_of_Happiness',
     original: 'ganjoor',
   },
+  {
+    id: 'conference-of-the-birds',
+    author: 'Farid ud-Din Attar',
+    title: 'Bird Parliament (The Conference of the Birds)',
+    originalTitle: 'منطق‌الطیر',
+    originalLanguage: 'fa',
+    tradition: 'abrahamic',
+    translator: 'Edward FitzGerald',
+    year: 1889,
+    source: 'https://archive.org/details/lettersliterary02fitz',
+    original: 'ganjoor',
+  },
 ];

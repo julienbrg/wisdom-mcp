@@ -56,6 +56,17 @@ const UNIT_MAPS: Record<string, (unit: string) => string[] | undefined> = {
   enchiridion: (unit) => ({ '50': ['50', '51'], '51': ['52', '53'] })[unit],
   meditations: meditationsChapters,
   sirach: sirachVerses,
+  // Where the KJV's verses run into the next or the previous one of Brenton's Greek.
+  'wisdom-of-solomon': (unit) =>
+    ({
+      '2:22': ['2:21', '2:22'],
+      '3:2': ['3:2', '3:3'],
+      '10:13': ['10:13', '10:14'],
+      '12:3': ['12:3', '12:6'],
+      '12:5': ['12:5', '12:6'],
+      '14:16': ['14:16', '14:17'],
+      '18:16': ['18:15', '18:16'],
+    })[unit],
   'bhagavad-gita': gitaVerses,
   // The KJV's 5:1 is the Hebrew 4:17, so Hebrew chapter 5 runs one verse behind.
   ecclesiastes(unit) {

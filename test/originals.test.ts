@@ -274,6 +274,7 @@ test('ebible: the verses of a chapter, without the page around them', () => {
 test("sirach: the KJV's verses in the order and numbering of the Greek", () => {
   assert.deepEqual(sirachVerses('6:14'), ['6:14']);
   assert.deepEqual(sirachVerses('1:22'), ['1:21', '1:22']);
+  assert.deepEqual(sirachVerses('12:16'), ['12:16', '12:17']);
   assert.deepEqual(sirachVerses('30:25'), ['34:1']);
   assert.deepEqual(sirachVerses('31:31'), ['34:31', '35:1']);
   assert.deepEqual(sirachVerses('32:24'), ['35:24']);

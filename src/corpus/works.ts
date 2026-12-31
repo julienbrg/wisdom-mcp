@@ -1226,7 +1226,7 @@ export const PILOT_WORKS: Work[] = [
     originalLanguage: 'fr',
     tradition: 'abrahamic',
     translator: 'W. F. Trotter',
-    year: 1908,
+    year: 1910,
     source: 'https://www.gutenberg.org/ebooks/18269',
     original: 'edition',
   },

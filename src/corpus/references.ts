@@ -931,6 +931,17 @@ const ANCHORED: Record<string, Layout> = {
     clean: (raw) => raw.replace(/ (?:1 )?\d{1,4}\s*$/gm, '').replace(/ (?=[;!?])/g, ''),
     corrected: true,
   },
+  // Whinfield's prose abstracts and headings are his own.
+  masnavi: {
+    start: /^HEARKEN to the reed-flute/,
+    skip: [/^NOTES:$/, /^(?:#|==)/],
+    apparatus: (text) => /^(?:#|==)|^.{111}/.test(text) && !text.startsWith('THE Composition'),
+    clean: (raw) =>
+      raw
+        .replace(/(?<=[a-z.,;:!?"')])\s*(?<!\d)\d{1,2}(?=\s|$|:)/g, '')
+        .replace(/(?<=[.,;:!?"'])\s*l$/, ''),
+    corrected: true,
+  },
   'theosophy-steiner': {
     start: /^When Johann Gottlieb Fichte/,
     end: /^THE END$/,

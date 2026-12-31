@@ -1334,4 +1334,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://archive.org/details/lettersliterary02fitz',
     original: 'ganjoor',
   },
+  {
+    id: 'masnavi',
+    author: 'Jalal ad-Din Rumi',
+    title: 'The Masnavi (abridged)',
+    originalTitle: 'مثنوی معنوی',
+    originalLanguage: 'fa',
+    tradition: 'abrahamic',
+    translator: 'E. H. Whinfield',
+    year: 1887,
+    source: "https://en.wikisource.org/wiki/Masnavi_I_Ma'navi",
+    original: 'ganjoor',
+  },
 ];

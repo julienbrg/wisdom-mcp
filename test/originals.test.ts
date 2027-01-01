@@ -8,7 +8,7 @@ import { parseChapter } from '../dist/corpus/originals/ebible.js';
 import { poemText } from '../dist/corpus/originals/ganjoor.js';
 import { verseUnits } from '../dist/corpus/originals/gita.js';
 import { gitaRange, gitaVerses } from '../dist/corpus/originals/gita-verses.js';
-import { aozoraText } from '../dist/corpus/originals/japanese.js';
+import { aozoraText, tsurezuregusa } from '../dist/corpus/originals/japanese.js';
 import { meditationsChapters } from '../dist/corpus/originals/meditations.js';
 import { group, parseCards, parseStephanus, parseTei } from '../dist/corpus/originals/perseus.js';
 import { correct } from '../dist/corpus/originals/corrections.js';
@@ -459,4 +459,23 @@ test('aozora: the text without its variant readings, section marks and colophon'
 或はこぞ破れ（やけイ）て。』五※<span class="notes">［＃「穀」の「禾」に代えて「釆」、544-14］</span>みのらず。<br />
 </div><div class="bibliographical_information">底本</div>`;
   assert.equal(aozoraText(html), '或はこぞ破れて。五穀みのらず。');
+});
+
+test('wikisource: Tsurezuregusa by section, without its readings and notes', () => {
+  const wikitext = `{{header}}
+上
+1
+つれ{{〲}}なるまゝに、{{r|硯|すゞり}}にむかひて{{smaller|{{r|筆|ふで}}の事}}{{re}}
+2
+いにしへの{{r|聖|ひじり}}の
+
+徒然草 終
+解説`;
+  assert.deepEqual(
+    [...tsurezuregusa(wikitext)],
+    [
+      ['1', 'つれ〲なるまゝに、硯にむかひて'],
+      ['2', 'いにしへの聖の'],
+    ],
+  );
 });

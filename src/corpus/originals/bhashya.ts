@@ -45,7 +45,7 @@ const DISPLACED: [RegExp, string][] = [
  * lost, doubled or displaced. These are put right where the word leaves no doubt, and "#" is
  * dropped elsewhere.
  */
-export function mendGlyphs(text: string): string {
+function mendGlyphs(text: string): string {
   return DISPLACED.reduce((t, [wrong, right]) => t.replace(wrong, right), text)
     .replace(/छØ/g, 'छ्रु')
     .replace(/छÜ(?=य)/g, 'छ्रू')

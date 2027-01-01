@@ -1145,6 +1145,21 @@ const ANCHORED: Record<string, Layout> = {
     end: /^TRANSLATED BY/,
     apparatus: (text) => !/[.?!]”?$/.test(text),
   },
+  // A scan, with its page heads and Sansom's footnotes left out by the anchors. He leaves out
+  // sections 16, 34, 91, 118, 124, 144, 218-220 and 222-224, and the anchors give the Japanese
+  // edition's section where his numbers run off it, in 16-18, 77 and 193.
+  'essays-in-idleness': {
+    start: /^To while away/,
+    clean: (raw) =>
+      raw
+        .replace(/^(?:\d ?){1,3}[.,]? ?[-—]+(?: ?—)? ?(?=[“‘]?\p{Lu})/u, '')
+        .replace(/([“‘(]) +/g, '$1')
+        .replace(/ +(?=[,.;:?!)”’])/g, ''),
+    apparatus: () => false,
+    hyphenated: true,
+    corrected: true,
+    alone: true,
+  },
   bodhicaryavatara: {
     start: /^Reverently bowing/,
     clean: (raw) => raw.replace(/\s+\(\d+\)|[ ]+(?=[;:!?,](?:\s|$))/g, ''),

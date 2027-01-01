@@ -1569,6 +1569,18 @@ export const PILOT_WORKS: Work[] = [
     original: 'cbeta',
   },
   {
+    id: 'essays-in-idleness',
+    author: 'Yoshida Kenkō',
+    title: 'Essays in Idleness (Tsurezuregusa)',
+    originalTitle: '徒然草',
+    originalLanguage: 'ja',
+    tradition: 'japanese',
+    translator: 'G. B. Sansom',
+    year: 1911,
+    source: 'https://archive.org/details/in.ernet.dli.2015.69047',
+    original: 'japanese',
+  },
+  {
     id: 'hojoki',
     author: 'Kamo no Chōmei',
     title: 'An Account of My Hut (Hōjōki)',

@@ -819,6 +819,27 @@ test('anchored: the sections of Hojoki, without its titles and notes', () => {
   );
 });
 
+test('anchored: only the anchored blocks of Essays in Idleness are text, without their number', () => {
+  const blocks = [
+    '12 TRANSACTIONS',
+    'To while away ( the idle hours',
+    '( 2 ) a note',
+    '2.—Happy is he',
+  ];
+  assert.deepEqual(
+    anchored('essays-in-idleness', blocks, [
+      ['1', 'To while'],
+      ['2', 'Happy'],
+    ]).map((s) => [s.ref, s.text]),
+    [
+      [null, '12 TRANSACTIONS'],
+      ['1', 'To while away (the idle hours'],
+      [null, '(2) a note'],
+      ['2', 'Happy is he'],
+    ],
+  );
+});
+
 test('anchored: marks of the scan and printed verse numbers are dropped from the verses', () => {
   const read = (work: string, blocks: string[], anchors: [string | null, string][]) =>
     anchored(work, blocks, anchors).map((s) => [s.refUnit, s.text]);

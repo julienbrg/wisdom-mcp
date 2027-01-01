@@ -766,3 +766,80 @@ test('rig veda: a verse per number, in the order of the selection, notes left ou
     [null, '1.1.1', '1.1.2', null, null, null, '1.32.1', null, '1.89.1', '1.89.2'],
   );
 });
+
+test('anchored: marks of the scan and printed verse numbers are dropped from the verses', () => {
+  const read = (work: string, blocks: string[], anchors: [string | null, string][]) =>
+    anchored(work, blocks, anchors).map((s) => [s.refUnit, s.text]);
+  assert.deepEqual(
+    read(
+      'mahanirvana-tantra',
+      ['THE enchanting summit (1).', 'Shri Parvati said:', 'O Deva (2-4)! hear^ me'],
+      [
+        ['1.1', 'THE enchanting'],
+        ['1.2-4', 'O Deva'],
+      ],
+    ),
+    [
+      ['1.1', 'THE enchanting summit.'],
+      [null, 'Shri Parvati said:'],
+      ['1.2-4', 'O Deva! hear me'],
+    ],
+  );
+  assert.deepEqual(
+    read(
+      'crest-jewel-johnston',
+      ['To Him I make obeisance (1)', '- 7 -', 'Hard to win. (2)'],
+      [
+        ['1', 'To Him'],
+        ['2', 'Hard'],
+      ],
+    ),
+    [
+      ['1', 'To Him I make obeisance'],
+      [null, '- 7 -'],
+      ['2', 'Hard to win.'],
+    ],
+  );
+});
+
+test('anchored: a scan is read in the spelling its correct words are kept in', () => {
+  const [segment] = anchored(
+    'brahma-sutra-bhashya-thibaut',
+    ['1. Then therefore the enquiry into Brahman — ‘that’ , as Khândogya says'],
+    [['1.1.1', '1. Then']],
+  );
+  assert.equal(
+    segment.text,
+    "1. Then therefore the enquiry into Brahman--'that', as Chandogya says",
+  );
+});
+
+test('anchored: a block that ends one part and starts the next holds a unit of each', () => {
+  const blocks = ['1. Then therefore the enquiry. 2. Next.'];
+  assert.equal(
+    anchored('brahma-sutra-bhashya-thibaut', blocks, [
+      ['2.2.45', '1. Then'],
+      ['2.3.1', '…2. Next'],
+    ])[0].refUnit,
+    '2.2.45, 2.3.1',
+  );
+});
+
+test('anchored: where only some blocks are quotable, each anchor is for its own', () => {
+  const blocks = [
+    'PREFACE',
+    'Now I speak of the first sprouting shoot ^ .',
+    'Commentary',
+    'Over it shines the sleep-\ning one ;',
+    'like a shell',
+    'Note',
+  ];
+  assert.deepEqual(
+    anchored('serpent-power', blocks, [
+      ['0', 'Now I speak'],
+      ['10, 11', 'Over it'],
+      ['10, 11', 'like a'],
+    ]).map((s) => s.refUnit),
+    [null, '0', null, '10, 11', '10, 11', null],
+  );
+});

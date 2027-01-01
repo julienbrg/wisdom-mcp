@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { parseChapter } from '../dist/corpus/originals/ebible.js';
 import { poemText } from '../dist/corpus/originals/ganjoor.js';
@@ -7,7 +10,8 @@ import { gitaRange, gitaVerses } from '../dist/corpus/originals/gita-verses.js';
 import { meditationsChapters } from '../dist/corpus/originals/meditations.js';
 import { group, parseCards, parseStephanus, parseTei } from '../dist/corpus/originals/perseus.js';
 import { correct } from '../dist/corpus/originals/corrections.js';
-import { numbered, stanzas } from '../dist/corpus/originals/sanskrit.js';
+import { divided, shankarabhashya, sribhashyaText } from '../dist/corpus/originals/bhashya.js';
+import { loadSanskrit, numbered, stanzas } from '../dist/corpus/originals/sanskrit.js';
 import { scanText } from '../dist/corpus/originals/scans.js';
 import { cleanVerse } from '../dist/corpus/originals/sefaria.js';
 import { sirachVerses } from '../dist/corpus/originals/sirach.js';
@@ -130,6 +134,18 @@ test("perseus: a scan's misreading is corrected where it stands once, as a whole
   assert.equal(correct('1.P2', 'nitro', corrections), 'nitro');
   assert.equal(correct('1', 'the\nmam is', { 1: [['the mam', 'the man']] }), 'the man is');
   assert.throws(() => correct('1.P1', 'uitro', corrections), /1\.P1: "nitro" found 0 times/);
+});
+
+test('corrections: words read wrong everywhere, and a passage named by its ends', () => {
+  const corrections: Record<string, [string, string][]> = {
+    '*': [['tbe', 'the']],
+    2: [['the garbled … words of', 'the words of']],
+  };
+  assert.equal(correct('1', 'tbe self, tbem', corrections), 'the self, tbem');
+  assert.equal(
+    correct('2', 'tbe garbled |||\n~~ words of tbe text', corrections),
+    'the words of the text',
+  );
 });
 
 test('sefaria: paragraph markers and tags are dropped, ketiv and qere kept', () => {
@@ -320,4 +336,71 @@ test('sanskrit: stanzas by their id, without accents', () => {
   const tei = `<lg xml:id="RV_1.001.02"><l n="1.001.02a">a<orig>̱</orig>gniḥ pūrve |</l>
     <l n="1.001.02c">sa devām̐ eha ||</l></lg><note><lg><l>agniḥ</l></lg></note>`;
   assert.deepEqual([...stanzas(tei)], [['1.1.2', 'agniḥ pūrve |\nsa devām̐ eha']]);
+});
+
+test('sanskrit: the verses of the Mahanirvana Tantra, without the commentary between them', async () => {
+  const rule = `\n${'_'.repeat(20)}\n`;
+  const raw = [
+    'प्रथमोल्लासः\nगिरीन्द्रशिखरे रम्ये ।\nनानारत्नोपशोभिते ॥ १ ॥',
+    'टीका ॥ ९ ॥',
+    'नानावृक्ष ॥ २ ॥ लताकीर्णे ॥ सर्व्वर्त्तुकुसुमैः ॥ ४ ॥ सदा',
+    'टीका',
+    'शीतले ॥ ५ ॥',
+    'द्वितीयोल्लासः\nश्रुत्वा ॥ १ ॥',
+  ].join(rule);
+  const dir = mkdtempSync(join(tmpdir(), 'wisdom-'));
+  try {
+    writeFileSync(join(dir, 'sa-wikisource-415052.txt'), raw);
+    const { units, license } = await loadSanskrit('mahanirvana-tantra', dir);
+    assert.match(license, /CC BY-NC 4\.0/);
+    assert.deepEqual(
+      [...units].map(([unit, { body }]) => [unit, body]),
+      [
+        ['1.1', 'गिरीन्द्रशिखरे रम्ये ।\nनानारत्नोपशोभिते'],
+        ['1.2', 'नानावृक्ष'],
+        ['1.3', 'लताकीर्णे'],
+        ['1.4', 'सर्व्वर्त्तुकुसुमैः'],
+        ['1.5', 'सदा\nशीतले'],
+        ['2.1', 'श्रुत्वा'],
+      ],
+    );
+  } finally {
+    rmSync(dir, { recursive: true });
+  }
+});
+
+test('sanskrit: the verses of The Serpent Power kept in the repository', async () => {
+  const { units } = await loadSanskrit('serpent-power', 'not-used');
+  assert.equal(units.size, 64);
+  assert.deepEqual([...units.keys()].slice(31, 34), ['31', '31a', '32']);
+  assert.match(units.get('P7')!.body, /^पादुकापञ्चकस्तोत्रं पञ्चवक्त्राद्विनिर्गतम् ।\n.*[^।॥\s]$/);
+});
+
+test("shankarabhashya: a sutra and its commentary, without the edition's notes and topics", () => {
+  const tei = `<p>śrīgaṇeśāya namaḥ</p><p>1 janmādyadhikaraṇam //</p>
+<p>athāto brahmajijñāsā | BBs_1,1.1 |</p><p>tatrāthaśabdaḥ / kasmāt //</p><p>FN 1: note</p>
+<p>janmādyasya yataḥ | BBs_1,1.2 |</p><p>janmotpattiḥ //</p>`;
+  assert.deepEqual(shankarabhashya(tei), [
+    ['1.1.1', 'śrīgaṇeśāya namaḥ\nathāto brahmajijñāsā |\ntatrāthaśabdaḥ | kasmāt |'],
+    ['1.1.2', 'janmādyasya yataḥ |\njanmotpattiḥ |'],
+  ]);
+});
+
+test('sribhashya: page heads are dropped and lost signs put right', () => {
+  const raw = '{{header}}<poem>श्रीभाष्यम्\nविधिवि#ोषः कमर्\n१२\nब्रह्म</poem>';
+  assert.equal(sribhashyaText(raw), 'विधिविशेषः कर्म\nब्रह्म');
+});
+
+test('divided: a text cut at the opening words of its units, all of them in order', () => {
+  assert.deepEqual(
+    divided('a b c a d', [
+      ['1', 'a b'],
+      ['2', 'a'],
+    ]),
+    [
+      ['1', 'a b c'],
+      ['2', 'a d'],
+    ],
+  );
+  assert.throws(() => divided('a b', [['1', 'x']]), /1: "x" not found/);
 });

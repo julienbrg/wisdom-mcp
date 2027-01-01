@@ -62,6 +62,11 @@ test('pinyin takes polyphone readings from the readings file', () => {
   );
 });
 
+test('a character pinyin-pro does not know takes the reading given for it', () => {
+  const reading = { pos: 2, char: '𦗚', pinyin: 'nǐ', source: 'no 音義', note: '' };
+  assert.equal(toPinyin('何故𦗚？', [reading]).text, 'hé gù nǐ?');
+});
+
 test('pinyin lists polyphones that have no reading', () => {
   assert.deepEqual(toPinyin('知者樂水').missing, [
     { pos: 0, char: '知' },

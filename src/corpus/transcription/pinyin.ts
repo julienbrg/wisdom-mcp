@@ -78,7 +78,8 @@ export function toPinyin(text: string, readings: Reading[] = []): PinyinResult {
   let open = true;
   base.forEach((b, pos) => {
     const c = chars[pos];
-    if (b.isZh) {
+    // pinyin-pro doesn't know some rare characters: these take the reading given for them.
+    if (b.isZh || byPos.has(pos)) {
       const found = byPos.get(pos);
       const reading = found?.todo ? undefined : found;
       if (!reading && POLYPHONES.has(c)) missing.push({ pos, char: c });

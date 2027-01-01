@@ -197,7 +197,7 @@ export class PassagesService {
 
 // Each Chinese character counts as a word, since Classical Chinese has no spaces.
 const WORD = /\p{Script=Han}|[^\s\p{Script=Han}]*[\p{L}\p{N}][^\s\p{Script=Han}]*/gu;
-const SENTENCE_END = /[.!?;:·。！？；：׃।॥؟؛]["'”’»)\]]*(?=\s|$)|[。！？；]/gu;
+const SENTENCE_END = /[.!?;:·。！？；：׃।॥|؟؛]["'”’»)\]]*(?=\s|$)|[。！？；]/gu;
 
 export function countWords(text: string): number {
   return text.match(WORD)?.length ?? 0;

@@ -81,6 +81,10 @@ test('cutWords cuts at a sentence boundary when asked', () => {
     text: 'One. Two three four\nfive six',
     cut: true,
   });
+  assert.deepEqual(cutWords('vande gurum | śivaṃ param', 3, true), {
+    text: 'vande gurum |',
+    cut: true,
+  });
   assert.deepEqual(cutWords('short', 4, true), { text: 'short', cut: false });
 });
 

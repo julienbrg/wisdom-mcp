@@ -28,7 +28,7 @@ export const mistralGenerators = (mistral: MistralService): Generators => ({
   keywordsModel: mistral.keywordsModel,
   embeddingModel: mistral.embeddingModel,
   keywords: (passages) => generateKeywords(mistral, passages),
-  embed: async (texts) => (await mistral.embed(texts, { attempts: 5 })).vectors,
+  embed: async (texts) => (await mistral.embed(texts, { attempts: 8 })).vectors,
 });
 
 const hash = (s: string) => createHash('sha256').update(s).digest('hex');

@@ -322,7 +322,7 @@ To fix or add a reading, edit the entry: set `pinyin`, remove `todo`, add `"revi
 pnpm corpus:index
 ```
 
-This writes search keywords for each quotable passage, rebuilds the keyword index and embeds the passages, using `MISTRAL_API_KEY`. Results are cached by passage text in `index.db`, in `CORPUS_CACHE`, as each batch arrives: a stopped run resumes where it left off, and running it again after an import only pays for new or changed passages. Indexing the full corpus takes about 1.5 GB of memory.
+This writes search keywords for each quotable passage, rebuilds the keyword index and embeds the passages, using `MISTRAL_API_KEY`. Results are cached by passage text in `index.db`, in `CORPUS_CACHE`, as each batch arrives: a stopped run resumes where it left off, and running it again after an import only pays for new or changed passages. Requests are paced by the per-minute limit Mistral reports for the account, so the plan decides how long a full run takes. Indexing the full corpus takes about 1.5 GB of memory.
 
 ## Tools
 

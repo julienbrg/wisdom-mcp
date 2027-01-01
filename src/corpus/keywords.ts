@@ -28,7 +28,7 @@ export async function generateKeywords(
       SYSTEM,
       JSON.stringify(input),
       TOKENS_PER_PASSAGE * passages.length,
-      { attempts: 5 },
+      { attempts: 8 },
     );
   } catch (err) {
     if (!(err instanceof SyntaxError)) throw err;

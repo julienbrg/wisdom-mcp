@@ -73,6 +73,22 @@ export function stanzas(markup: string): Units {
   );
 }
 
+/** Verses by their number, and the prose of each chapter by the place of its paragraph: "1 §3". */
+export function paragraphs(markup: string): Units {
+  let chapter = '';
+  let n = 0;
+  const units: [unit: string, body: string][] = [];
+  for (const [, tag, body] of markup.matchAll(/<(p|lg)>([\s\S]*?)<\/\1>/g)) {
+    const text = unpaged(body);
+    const title = text.match(/^Saddhp_(\d+): /);
+    const number = text.match(/\/\/ Saddhp_([\d.]+) \/\/$/);
+    if (title) [chapter, n] = [title[1], 0];
+    else if (number) units.push([number[1], verse(text.slice(0, number.index))]);
+    else if (tag === 'p') units.push([`${chapter} §${++n}`, verse(text)]);
+  }
+  return units;
+}
+
 /** The digits that mark an accent are dropped, but not the one of a lengthened "ī3m̐". */
 export const unaccented = (markup: string): Units =>
   [...stanzas(markup)].map(
@@ -202,6 +218,7 @@ const WORKS: Record<string, Page[]> = {
       ),
     ),
   ],
+  'lotus-sutra': [gretil('saddharmapuNDarIkasUtra', paragraphs)],
   'heart-sutra': (
     [
       ['vistara', /^Larger/],

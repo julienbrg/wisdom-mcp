@@ -1124,6 +1124,16 @@ const ANCHORED: Record<string, Layout> = {
     corrected: true,
     alone: true,
   },
+  // A scan in part, with its footnotes left out by the anchors. The verses of chapters 2 and 5 run
+  // one behind the Sanskrit's from verses 27 and 63 on, so the anchors give the Sanskrit's.
+  'lotus-sutra': {
+    start: /^Thus have I heard/,
+    clean: (raw) => raw.replace(/[*^]/g, '').replace(/ +(?=[;:!?,.](?:\s|$))/g, ''),
+    apparatus: () => false,
+    hyphenated: true,
+    corrected: true,
+    alone: true,
+  },
   // A scan, with its page heads and footnotes left out by the anchors.
   'bardo-thodol': {
     start: /^To the Divine Body of Truth/,

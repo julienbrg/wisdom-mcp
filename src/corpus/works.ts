@@ -1508,6 +1508,18 @@ export const PILOT_WORKS: Work[] = [
     original: 'sanskrit',
   },
   {
+    id: 'lotus-sutra',
+    author: 'Anonymous',
+    title: 'The Lotus Sutra (Saddharma-Pundarika)',
+    originalTitle: 'Saddharmapuṇḍarīkasūtra',
+    originalLanguage: 'san',
+    tradition: 'indian',
+    translator: 'H. Kern',
+    year: 1884,
+    source: 'https://archive.org/details/saddharmapundar00cambuoft',
+    original: 'sanskrit',
+  },
+  {
     id: 'bodhicaryavatara',
     author: 'Shantideva',
     title: 'The Path of Light (Bodhicaryavatara)',

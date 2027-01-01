@@ -842,6 +842,25 @@ test('anchored: the path of light without its note marks', () => {
   );
 });
 
+test('anchored: the Lotus Sutra by the numbers of its Sanskrit, without its footnotes', () => {
+  const blocks = [
+    'Thus have I heard. Once upon a time the Lord',
+    'Perhaps, a spurious passage.',
+    '28. The  Lord of men ;',
+  ];
+  assert.deepEqual(
+    anchored('lotus-sutra', blocks, [
+      ['1 §1-2', 'Thus have I heard.'],
+      ['2.28-29', '28. The Lord'],
+    ]).map((s) => [s.ref, s.text]),
+    [
+      ['1 §1-2', 'Thus have I heard. Once upon a time the Lord'],
+      [null, 'Perhaps, a spurious passage.'],
+      ['2.28-29', '28. The  Lord of men;'],
+    ],
+  );
+});
+
 test('anchored: the Tibetan Book of the Dead without its note marks', () => {
   const blocks = Array.from({ length: 854 }, () => '');
   blocks[852] = 'To the Divine Body of Truth,! the Incomprehensible, Bound-\nless Light ;';

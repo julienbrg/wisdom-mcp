@@ -12,7 +12,13 @@ import { meditationsChapters } from '../dist/corpus/originals/meditations.js';
 import { group, parseCards, parseStephanus, parseTei } from '../dist/corpus/originals/perseus.js';
 import { correct } from '../dist/corpus/originals/corrections.js';
 import { divided, shankarabhashya, sribhashyaText } from '../dist/corpus/originals/bhashya.js';
-import { loadSanskrit, numbered, stanzas, unaccented } from '../dist/corpus/originals/sanskrit.js';
+import {
+  loadSanskrit,
+  numbered,
+  paragraphs,
+  stanzas,
+  unaccented,
+} from '../dist/corpus/originals/sanskrit.js';
 import { scanText } from '../dist/corpus/originals/scans.js';
 import { cleanVerse } from '../dist/corpus/originals/sefaria.js';
 import { sirachVerses } from '../dist/corpus/originals/sirach.js';
@@ -329,6 +335,20 @@ test('sanskrit: units that end with their number', () => {
     [
       ['1.1', 'atha yogānuśāsanam'],
       ['1.2', 'yogaś cittavṛttinirodhaḥ | x'],
+    ],
+  );
+});
+
+test('sanskrit: the paragraphs of each chapter, between its numbered verses', () => {
+  const tei =
+    '<p>Saddhp_2: upāyakauśalyaparivartaḥ |</p><p>atha khalu <hi>bhagavān</hi> (<hi rend="bold">Vaidya 21</hi>)</p>' +
+    '<lg><l>aprameyā mahāvīrā /</l><l>loke // Saddhp_2.1 //</l></lg><p>punaḥ</p>';
+  assert.deepEqual(
+    [...paragraphs(tei)],
+    [
+      ['2 §1', 'atha khalu bhagavān'],
+      ['2.1', 'aprameyā mahāvīrā |\nloke'],
+      ['2 §2', 'punaḥ'],
     ],
   );
 });

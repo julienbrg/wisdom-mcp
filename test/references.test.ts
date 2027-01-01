@@ -840,6 +840,42 @@ test('anchored: the Corpus Hermeticum, without the notes and numbers of its page
   );
 });
 
+test('anchored: the Instructions of Ptahhotep and Amenemhat, without notes or page numbers', () => {
+  const blocks = [
+    'THE INSTRUCTION OF PTAH-HOTEP',
+    'The Instruction of the Governor of his City, the Vizier',
+    '2.  If thou find an arguer, let thine arms {43} fall, bend thy back,[3] be not angry',
+    '{54}',
+    '32.  [Concerning continence].',
+    '[1] The King.',
+    "The Instruction of Amenemhe'et I. is here given as a contrast",
+    'This King was the founder',
+    'Beginneth here the Instruction made by the Majesty',
+    'AN EXPLANATION OF NAMES OCCURRING IN THIS BOOK.',
+    'HEUNI . . . _I have smitten_.',
+  ];
+  assert.deepEqual(
+    anchored('instruction-of-ptah-hotep', blocks, [
+      ['Ptahhotep Title', 'The Instruction'],
+      ['Ptahhotep 2', 'If thou'],
+      ['Amenemhat Title', 'Beginneth'],
+    ]).map((s) => [s.ref, s.text.slice(0, 80)]),
+    [
+      [null, blocks[0]],
+      ['Ptahhotep Title', blocks[1]],
+      ['Ptahhotep 2', 'If thou find an arguer, let thine arms fall, bend thy back, be not angry'],
+      [null, ''],
+      [null, '[Concerning continence].'],
+      [null, ' The King.'],
+      [null, blocks[6]],
+      [null, blocks[7]],
+      ['Amenemhat Title', blocks[8]],
+      [null, blocks[9]],
+      [null, 'HEUNI . . . I have smitten.'],
+    ],
+  );
+});
+
 test('anchored: the Emerald Tablet and its commentary, without their titles', () => {
   const blocks = [
     'The Smaragdine Table',

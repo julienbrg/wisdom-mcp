@@ -13,6 +13,7 @@ type OriginalSource =
   | 'tibetan'
   | 'japanese'
   | 'coptic'
+  | 'tla'
   | 'english';
 
 export interface Work {
@@ -1628,5 +1629,17 @@ export const PILOT_WORKS: Work[] = [
     year: 1597,
     source: 'https://archive.org/details/mirrorofalchimy00baco',
     original: 'edition',
+  },
+  {
+    id: 'instruction-of-ptah-hotep',
+    author: 'Ptahhotep (attributed)',
+    title: 'The Instruction of Ptah-hotep, with those of Kagemni and Amenemhat',
+    originalTitle: 'sbꜣy,t n.t (j)m(,j)-rʾ-nʾ,t ṯꜣ,tj Ptḥ-ḥtp',
+    originalLanguage: 'egy',
+    tradition: 'ancient-near-east',
+    translator: 'Battiscombe G. Gunn',
+    year: 1906,
+    source: 'https://www.gutenberg.org/ebooks/30508',
+    original: 'tla',
   },
 ];

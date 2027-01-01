@@ -16,6 +16,7 @@ import { loadScans } from './scans.js';
 import type { SourceText } from './source.js';
 import { loadSuttaCentral } from './suttacentral.js';
 import { loadTibetan } from './tibetan.js';
+import { loadTla } from './tla.js';
 import { loadWikisource } from './wikisource.js';
 
 export interface Original {
@@ -56,6 +57,8 @@ export function loadSource(work: Work, cacheDir: string): Promise<SourceText> {
       return loadJapanese(id, cacheDir);
     case 'coptic':
       return loadCoptic(cacheDir);
+    case 'tla':
+      return loadTla(id, cacheDir);
     case 'gita':
       return loadGita(cacheDir);
     case 'edition':

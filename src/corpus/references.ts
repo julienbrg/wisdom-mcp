@@ -1188,6 +1188,15 @@ const ANCHORED: Record<string, Layout> = {
     clean: (raw) => raw.replace(/_/g, ''),
     apparatus: (_, raw) => /^ |^_[^_]*_$/.test(raw),
   },
+  // Gunn prints no translation of section 32, and his own introduction stands before the
+  // Instruction of Amenemhat.
+  'instruction-of-ptah-hotep': {
+    start: /^The Instruction of the Governor of his City/,
+    end: /^AN EXPLANATION OF NAMES/,
+    skip: [/^The Instruction of Amenemhe'et I\. is/, /^Beginneth here the Instruction made/],
+    clean: (raw) => raw.replace(/\{\d+\}\s?|\[\d+\]|_/g, '').replace(/^(?:\d+|[A-D])\.\s+/, ''),
+    apparatus: (text, raw) => !LOWER.test(text) || /^(?:\[\d|32\.)/.test(raw),
+  },
   // The titles between its sections are Keene's.
   hojoki: {
     start: /^The flow of the river/,

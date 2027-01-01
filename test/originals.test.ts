@@ -25,6 +25,7 @@ import { scanText } from '../dist/corpus/originals/scans.js';
 import { cleanVerse } from '../dist/corpus/originals/sefaria.js';
 import { sirachVerses } from '../dist/corpus/originals/sirach.js';
 import { paragraphsOf, versesOf } from '../dist/corpus/originals/suttacentral.js';
+import { tlaSentences } from '../dist/corpus/originals/tla.js';
 
 const TEI = `<TEI><teiHeader><title>skip me</title></teiHeader><text><body>
 <div type="edition"><head>ΚΑΤΑ ΜΑΘΘΑΙΟΝ</head>
@@ -518,4 +519,15 @@ test('Coptic Scriptorium sayings: bound groups joined, and the closing title lef
       ['114', 'ⲁ ⲃ'],
     ],
   );
+});
+
+test('Thesaurus Linguae Aegyptiae: sentences with their editorial marks, suffixes joined', () => {
+  const tei = `<teiHeader><s>x</s></teiHeader><body><ab><s xml:id="a">
+<lb n="[4,1]"/><w>jr</w> <w>gmi̯</w> <w>=k</w>
+<w><supplied reason="defective">j</supplied>m</w> <note>a note</note>
+<w><supplied reason="lost">mꜣj</supplied></w> <w><supplied reason="lost">.w</supplied></w>
+</s><s xml:id="b"><w><surplus>r</surplus><unclear>nb</unclear></w> <gap reason="lost"/>
+<w><supplied reason="omitted">jb</supplied></w> <w><supplied reason="omitted">=f</supplied></w>
+</s></ab></body>`;
+  assert.deepEqual(tlaSentences(tei), ['jr gmi̯=k (j)m [mꜣj .w]', '{r}⸮nb? [...] 〈jb=f〉']);
 });

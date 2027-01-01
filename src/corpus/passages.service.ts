@@ -12,6 +12,7 @@ const LANGUAGES: Record<string, string> = {
   san: 'Sanskrit',
   bod: 'Tibetan',
   cop: 'Coptic',
+  egy: 'Ancient Egyptian',
   ja: 'Classical Japanese',
   grc: 'Ancient Greek',
   hbo: 'Ancient Hebrew',

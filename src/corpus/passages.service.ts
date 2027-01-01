@@ -11,6 +11,7 @@ const LANGUAGES: Record<string, string> = {
   pli: 'Pali',
   san: 'Sanskrit',
   bod: 'Tibetan',
+  cop: 'Coptic',
   ja: 'Classical Japanese',
   grc: 'Ancient Greek',
   hbo: 'Ancient Hebrew',
@@ -29,6 +30,7 @@ const LANGUAGES: Record<string, string> = {
 
 const SCHEMES: Record<string, string> = {
   lzh: 'Hanyu Pinyin, classical readings',
+  cop: 'Library of Congress romanization',
   grc: 'romanization',
   hbo: 'romanization',
   san: 'IAST',

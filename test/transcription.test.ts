@@ -12,6 +12,13 @@ test('Greek keeps accents and breathings, and writes the iota subscript', () => 
   assert.equal(transcribe('grc', 'ῥῆμα ἄγγελος'), 'rhêma ángelos');
 });
 
+test('Coptic keeps the diaeresis only, and parts letters that would read as one', () => {
+  assert.equal(
+    transcribe('cop', 'ⲡⲉϫⲉⲓ︤ⲥ︥ ϫⲉϯⲙⲛ̄ⲧϩⲏⲕⲉ ⲡ[ⲥⲛⲁⲩ] ⲛ̄ϭⲓⲓ̈ⲁⲕⲱⲃⲟⲥ ⲡⲉⲧ⳿ϣⲓⲛⲉ ⲁ̣ⲩ̣ⲱ̣ ⲥⲟⲩⲱ⳯ⲧⲏⲛⲉ'),
+    'pečeis četimntʹhēke p[ʹsnau] nkyiïakōbos petšine auō souōntēne',
+  );
+});
+
 test('Hebrew is read from the points, without cantillation', () => {
   assert.equal(
     transcribe('hbo', 'דִּבְרֵי֙ קֹהֶ֣לֶת בֶּן־דָּוִ֔ד מֶ֖לֶךְ בִּירוּשָׁלָֽ͏ִם׃'),

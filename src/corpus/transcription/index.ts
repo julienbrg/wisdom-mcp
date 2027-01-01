@@ -1,9 +1,11 @@
+import { romanizeCoptic } from './coptic.js';
 import { romanizeGreek } from './greek.js';
 import { romanizeHebrew } from './hebrew.js';
 import { loadReadings, toPinyin } from './pinyin.js';
 import { romanizeSanskrit } from './sanskrit.js';
 
 const SCHEMES: Record<string, (text: string) => string> = {
+  cop: romanizeCoptic,
   grc: romanizeGreek,
   hbo: romanizeHebrew,
   san: romanizeSanskrit,

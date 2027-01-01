@@ -1116,6 +1116,15 @@ const ANCHORED: Record<string, Layout> = {
       (text.match(/\p{L}/gu)?.length ?? 0) < 3,
     corrected: true,
   },
+  'heart-sutra': {
+    start: /^Adoration to the Omniscient/,
+    clean: (raw) => raw.replace(/ +(?=[;:!?](?:\s|$))/g, ''),
+    apparatus: (text) =>
+      !LOWER.test(text) ||
+      /^(?:\* L|\^ |P R A G|\(What is left out)|(?:LARGER|SMALLER) /.test(text),
+    hyphenated: true,
+    corrected: true,
+  },
   // A scan, with its page heads and the pieces of its footnotes left out by the anchors.
   // Only the verses have a Sanskrit text to set beside them, so Avalon's introduction, the commentary
   // and the notes are left out. The file lacks verses 3, 5, 12, 31 and 55.

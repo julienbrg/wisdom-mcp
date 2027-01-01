@@ -63,6 +63,9 @@ export function numbered(text: string, number: RegExp, unit = (n: string) => n):
 const lines = (markup: string) =>
   markupText(markup, (tag) => /^(?:note|head|orig|teiheader)$/.test(tag));
 
+/** The text without the page numbers of the edition, in brackets or not. */
+const unpaged = (body: string) => lines(body.replace(/\(<hi[^>]*>[^<]*<\/hi>\)/g, ''));
+
 /** The stanzas of a TEI text, by their id: "RV_1.001.01" is 1.1.1. */
 export function stanzas(markup: string): Units {
   return [...markup.matchAll(/<lg xml:id="\w+?_([\d.]+)">([\s\S]*?)<\/lg>/g)].map(
@@ -189,6 +192,19 @@ const WORKS: Record<string, Page[]> = {
     },
   ],
   'rig-veda-hymns': [gretil('Rgveda-edAufrecht', unaccented)],
+  'heart-sutra': (
+    [
+      ['vistara', /^Larger/],
+      ['saMkSipta', /^Smaller/],
+    ] as const
+  ).map(([version, units]) =>
+    gretil(`prajJApAramitAhRdayasUtra${version}mAtRkA`, (body) =>
+      divided(
+        unpaged(body),
+        loadOpenings('heart-sutra').filter(([unit]) => units.test(unit)),
+      ).map(([unit, text]) => [unit, verse(text)] as const),
+    ),
+  ),
 };
 
 function digits(devanagari: string): number {

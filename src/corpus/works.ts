@@ -1494,4 +1494,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://www.gutenberg.org/ebooks/64623',
     original: 'cbeta',
   },
+  {
+    id: 'heart-sutra',
+    author: 'Anonymous',
+    title: 'The Heart Sutra (Larger and Smaller)',
+    originalTitle: 'Prajñāpāramitāhṛdayasūtra',
+    originalLanguage: 'san',
+    tradition: 'indian',
+    translator: 'F. Max Müller',
+    year: 1894,
+    source: 'https://archive.org/details/buddhistmahy02cowe',
+    original: 'sanskrit',
+  },
 ];

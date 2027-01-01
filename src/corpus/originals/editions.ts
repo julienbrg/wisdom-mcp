@@ -269,6 +269,17 @@ const EDITIONS: Record<string, Edition> = {
     ),
     text: (raw) => wikisourceText(raw.replace(/<(h[1-6])\b.*?<\/\1>/g, '')),
   },
+  // Bugge's text of the Codex Regius, whose letters it keeps. Each stanza is a row of a table.
+  havamal: {
+    license: "Public domain (Sophus Bugge's edition, 1867)",
+    pages: [{ file: 'bugge-havamal.html', url: 'http://etext.old.no/Bugge/havamal.html' }],
+    text: (raw) =>
+      raw
+        .split('<tr valign=top>')
+        .slice(2)
+        .map((row) => markupText(row.slice(row.indexOf('<td nowrap>')), () => false))
+        .join('\n'),
+  },
   // Read from the pages of the Nuremberg print of 1541, with its abbreviations written out.
   'emerald-tablet': archive('inhocvoluminede00garlgoog', 'emerald-tablet.txt'),
   // The texts Mead translates: Parthey's of 1854 for II-XII and XIV, Reitzenstein's of 1904 for I,

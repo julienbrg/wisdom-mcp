@@ -1197,6 +1197,14 @@ const ANCHORED: Record<string, Layout> = {
     clean: (raw) => raw.replace(/\{\d+\}\s?|\[\d+\]|_/g, '').replace(/^(?:\d+|[A-D])\.\s+/, ''),
     apparatus: (text, raw) => !LOWER.test(text) || /^(?:\[\d|32\.)/.test(raw),
   },
+  // Bellows orders some stanzas his own way, and the anchors give the numbers of the manuscript. He
+  // parts each long line with a bar.
+  havamal: {
+    start: /^Within the gates/,
+    end: /^NOTES$/,
+    clean: (raw) => raw.replace(/^\d+\.\s+/, '').replace(/ +\| +/g, ' '),
+    apparatus: (text) => !LOWER.test(text),
+  },
   // The titles between its sections are Keene's.
   hojoki: {
     start: /^The flow of the river/,

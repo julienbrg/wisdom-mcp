@@ -876,6 +876,31 @@ test('anchored: the Instructions of Ptahhotep and Amenemhat, without notes or pa
   );
 });
 
+test("anchored: the Hovamol by the manuscript's stanzas, without the bars of its lines", () => {
+  const blocks = [
+    'HOVAMOL',
+    '1.  Within the gates   |   ere a man shall go,\n      (Full warily',
+    '39. None so free with gifts   |   or food',
+    '*    *    *',
+    'NOTES',
+    '1. This stanza is quoted by Snorri',
+  ];
+  assert.deepEqual(
+    anchored('havamal', blocks, [
+      ['1', 'Within the gates ere'],
+      ['39', 'None so free with gifts or'],
+    ]).map((s) => [s.ref, s.text.slice(0, 40)]),
+    [
+      [null, 'HOVAMOL'],
+      ['1', 'Within the gates ere a man shall go,\n   '],
+      ['39', 'None so free with gifts or food'],
+      [null, '*    *    *'],
+      [null, 'NOTES'],
+      [null, 'This stanza is quoted by Snorri'],
+    ],
+  );
+});
+
 test('anchored: the Emerald Tablet and its commentary, without their titles', () => {
   const blocks = [
     'The Smaragdine Table',

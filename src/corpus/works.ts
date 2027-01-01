@@ -1642,4 +1642,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://www.gutenberg.org/ebooks/30508',
     original: 'tla',
   },
+  {
+    id: 'havamal',
+    author: 'Anonymous',
+    title: 'Hávamál (Sayings of the High One)',
+    originalTitle: 'Hávamál',
+    originalLanguage: 'non',
+    tradition: 'indigenous-oral',
+    translator: 'Henry Adams Bellows',
+    year: 1923,
+    source: 'https://archive.org/details/poeticedda00belluoft',
+    original: 'edition',
+  },
 ];

@@ -509,7 +509,7 @@ test('Coptic Scriptorium sayings: bound groups joined, and the closing title lef
 ⲥⲛo
 </w>
 </phr>
-</s></p></div1><div1 n="114"><p n="1"><phr><w>ⲁ</w></phr></p><p n="2"><phr><w>ⲃ</w></phr></p>
+</s></p></div1><div1 n="114"><p n="1"><phr><w>ⲁ:</w></phr></p><p n="2"><phr><w>ⲃ</w></phr></p>
 <p n="1"><phr><w>ⲡⲉⲩⲁⲅⲅⲉⲗⲓⲟⲛ</w></phr></p></div1></body>`;
   assert.deepEqual(
     [...copticSayings(tei)],

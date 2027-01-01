@@ -23,9 +23,10 @@ export function copticSayings(tei: string): Map<string, string> {
     sayings.set(
       parts[i],
       squash(groups.join(' '))
-        // A letter inserted above the line, marked as on a keyboard, and a Latin o.
+        // A letter inserted above the line, marked as on a keyboard, a Latin o, and stray marks.
         .replaceAll('\\bⲉ/', 'ⲃⲉ')
-        .replace(/o/g, 'ⲟ'),
+        .replace(/o/g, 'ⲟ')
+        .replace(/[:/]/g, ''),
     );
   }
   return sayings;

@@ -8,6 +8,7 @@ import { parseChapter } from '../dist/corpus/originals/ebible.js';
 import { poemText } from '../dist/corpus/originals/ganjoor.js';
 import { verseUnits } from '../dist/corpus/originals/gita.js';
 import { gitaRange, gitaVerses } from '../dist/corpus/originals/gita-verses.js';
+import { aozoraText } from '../dist/corpus/originals/japanese.js';
 import { meditationsChapters } from '../dist/corpus/originals/meditations.js';
 import { group, parseCards, parseStephanus, parseTei } from '../dist/corpus/originals/perseus.js';
 import { correct } from '../dist/corpus/originals/corrections.js';
@@ -451,4 +452,11 @@ ${division('第四十九則語', '<p>經云</p><lg><l>語火是燈，</l><l>一�
   assert.deepEqual(units[0], ['1', '則1']);
   assert.deepEqual(units[47], ['48', '則48']);
   assert.deepEqual(units[48], ['49', '無門老禪\n經云\n語火是燈，\n一問即承。']);
+});
+
+test('aozora: the text without its variant readings, section marks and colophon', () => {
+  const html = `<div class="metadata">方丈記</div><div class="main_text"><br />
+或はこぞ破れ（やけイ）て。』五※<span class="notes">［＃「穀」の「禾」に代えて「釆」、544-14］</span>みのらず。<br />
+</div><div class="bibliographical_information">底本</div>`;
+  assert.equal(aozoraText(html), '或はこぞ破れて。五穀みのらず。');
 });

@@ -1139,6 +1139,12 @@ const ANCHORED: Record<string, Layout> = {
       (text.match(/\p{L}/gu)?.length ?? 0) < 3,
     corrected: true,
   },
+  // The titles between its sections are Keene's.
+  hojoki: {
+    start: /^The flow of the river/,
+    end: /^TRANSLATED BY/,
+    apparatus: (text) => !/[.?!]”?$/.test(text),
+  },
   bodhicaryavatara: {
     start: /^Reverently bowing/,
     clean: (raw) => raw.replace(/\s+\(\d+\)|[ ]+(?=[;:!?,](?:\s|$))/g, ''),

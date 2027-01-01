@@ -11,6 +11,7 @@ type OriginalSource =
   | 'sanskrit'
   | 'cbeta'
   | 'tibetan'
+  | 'japanese'
   | 'english';
 
 export interface Work {
@@ -1566,5 +1567,17 @@ export const PILOT_WORKS: Work[] = [
     year: 1934,
     source: 'https://en.wikisource.org/wiki/The_Gateless_Gate',
     original: 'cbeta',
+  },
+  {
+    id: 'hojoki',
+    author: 'Kamo no Chōmei',
+    title: 'An Account of My Hut (Hōjōki)',
+    originalTitle: '方丈記',
+    originalLanguage: 'ja',
+    tradition: 'japanese',
+    translator: 'Donald Keene',
+    year: 1955,
+    source: 'https://en.wikisource.org/wiki/Anthology_of_Japanese_Literature/An_Account_of_My_Hut',
+    original: 'japanese',
   },
 ];

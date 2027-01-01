@@ -801,6 +801,24 @@ test('mumonkan: cases by the Chinese number, the 37th and 38th exchanged, notes 
   ]);
 });
 
+test('anchored: the sections of Hojoki, without its titles and notes', () => {
+  const blocks = [
+    'An introduction.',
+    'The flow of the river is ceaseless.',
+    'The Great Fire',
+    'How much had been wasted on them!',
+    'TRANSLATED BY DONALD KEENE',
+    'A note.',
+  ];
+  assert.deepEqual(
+    anchored('hojoki', blocks, [
+      ['1.1', 'The flow'],
+      ['2.1', 'How much'],
+    ]).map((s) => s.ref),
+    [null, '1.1', null, '2.1', null, null],
+  );
+});
+
 test('anchored: marks of the scan and printed verse numbers are dropped from the verses', () => {
   const read = (work: string, blocks: string[], anchors: [string | null, string][]) =>
     anchored(work, blocks, anchors).map((s) => [s.refUnit, s.text]);

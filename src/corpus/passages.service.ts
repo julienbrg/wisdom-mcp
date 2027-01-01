@@ -11,6 +11,7 @@ const LANGUAGES: Record<string, string> = {
   pli: 'Pali',
   san: 'Sanskrit',
   bod: 'Tibetan',
+  ja: 'Classical Japanese',
   grc: 'Ancient Greek',
   hbo: 'Ancient Hebrew',
   jrb: 'Judeo-Arabic',

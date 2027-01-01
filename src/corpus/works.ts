@@ -9,6 +9,7 @@ type OriginalSource =
   | 'ganjoor'
   | 'scans'
   | 'sanskrit'
+  | 'cbeta'
   | 'english';
 
 export interface Work {
@@ -1480,5 +1481,17 @@ export const PILOT_WORKS: Work[] = [
     year: 1896,
     source: 'https://en.wikisource.org/wiki/The_Rig_Veda',
     original: 'sanskrit',
+  },
+  {
+    id: 'diamond-sutra',
+    author: 'Attributed to the Buddha',
+    title: 'The Diamond Sutra',
+    originalTitle: '金剛般若波羅蜜經',
+    originalLanguage: 'lzh',
+    tradition: 'indian',
+    translator: 'William Gemmell',
+    year: 1912,
+    source: 'https://www.gutenberg.org/ebooks/64623',
+    original: 'cbeta',
   },
 ];

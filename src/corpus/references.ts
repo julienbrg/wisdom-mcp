@@ -513,7 +513,25 @@ function rigVeda(): Scheme {
   };
 }
 
+// Gemmell's chapters are the 32 the Chinese text is traditionally divided into, and his notes follow
+// each. He runs the third and the fourth together.
+function diamondSutra(): Scheme {
+  let unit = '';
+  let notes = false;
+  return {
+    start: /^\[Chapter 1\]$/,
+    read(piece) {
+      const head = piece.match(/^\[Chapter (\d+)(?: and (\d+))?\]$/);
+      if (head) [unit, notes] = [head[2] ? `${head[1]}-${head[2]}` : head[1], false];
+      notes ||= /^\[\d+\]/.test(piece);
+      return head || notes ? { heading: true } : { text: piece };
+    },
+    ref: () => ({ ref: unit, refUnit: unit }),
+  };
+}
+
 const SCHEMES: Record<string, () => Scheme> = {
+  'diamond-sutra': diamondSutra,
   upanishads,
   'yoga-sutras': yogaSutras,
   'rig-veda-hymns': rigVeda,

@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { cbetaText } from '../dist/corpus/originals/cbeta.js';
 import { parseChapter } from '../dist/corpus/originals/ebible.js';
 import { poemText } from '../dist/corpus/originals/ganjoor.js';
 import { verseUnits } from '../dist/corpus/originals/gita.js';
@@ -406,4 +407,10 @@ test('divided: a text cut at the opening words of its units, all of them in orde
     ],
   );
   assert.throws(() => divided('a b', [['1', 'x']]), /1: "x" not found/);
+});
+
+test('cbeta: the sutra without its title, translator, notes or added spell', () => {
+  const xml = `<text><body><cb:juan><cb:jhead>金剛經</cb:jhead></cb:juan><byline>鳩摩羅什譯</byline>
+<p>如是我聞：<note>案</note>「一時，\n佛在</p><p>舍衛國。」</p><cb:div type="w"><p>真言</p></cb:div></body></text>`;
+  assert.equal(cbetaText(xml).replace(/\s/g, ''), '如是我聞：「一時，佛在舍衛國。」');
 });

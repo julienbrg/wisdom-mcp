@@ -585,7 +585,7 @@ export function fill(
 }
 
 // Works no 音義 covers: each polyphone takes its usual reading, to be reviewed by hand.
-export const UNANNOTATED = ['art-of-war', 'mozi', 'xunzi'];
+export const UNANNOTATED = ['art-of-war', 'mozi', 'xunzi', 'diamond-sutra'];
 
 export function draftPlain(units: Unit[]): Readings {
   const readings: Readings = {};

@@ -767,6 +767,22 @@ test('rig veda: a verse per number, in the order of the selection, notes left ou
   );
 });
 
+test('diamond sutra: chapters by number, two run together, notes left out', () => {
+  const segs = segment('diamond-sutra', [
+    'PREFACE',
+    '[Chapter 1]',
+    'Thus have I heard',
+    '[1] A note',
+    'that goes on.',
+    '[Chapter 3 and 4]',
+    'The Lord Buddha',
+  ]);
+  assert.deepEqual(
+    segs.map((s) => s.ref),
+    [null, null, '1', null, null, null, '3-4'],
+  );
+});
+
 test('anchored: marks of the scan and printed verse numbers are dropped from the verses', () => {
   const read = (work: string, blocks: string[], anchors: [string | null, string][]) =>
     anchored(work, blocks, anchors).map((s) => [s.refUnit, s.text]);

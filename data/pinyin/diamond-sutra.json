@@ -1,0 +1,5402 @@
+{
+  "1": [
+    {
+      "pos": 11,
+      "char": "舍",
+      "pinyin": "shè",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 21,
+      "char": "與",
+      "pinyin": "yǔ",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 22,
+      "char": "大",
+      "pinyin": "dà",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 39,
+      "char": "食",
+      "pinyin": "shí",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 42,
+      "char": "著",
+      "pinyin": "zhuó",
+      "source": "no 音義",
+      "note": "to put on, 入聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 43,
+      "char": "衣",
+      "pinyin": "yī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 48,
+      "char": "舍",
+      "pinyin": "shè",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 50,
+      "char": "大",
+      "pinyin": "dà",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 53,
+      "char": "食",
+      "pinyin": "shí",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 55,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 58,
+      "char": "中",
+      "pinyin": "zhōng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 68,
+      "char": "處",
+      "pinyin": "chù",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 71,
+      "char": "食",
+      "pinyin": "shí",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 75,
+      "char": "衣",
+      "pinyin": "yī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 79,
+      "char": "足",
+      "pinyin": "zú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    }
+  ],
+  "2": [
+    {
+      "pos": 2,
+      "char": "長",
+      "pinyin": "zhǎng",
+      "source": "no 音義",
+      "note": "tall",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 8,
+      "char": "大",
+      "pinyin": "dà",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 10,
+      "char": "中",
+      "pinyin": "zhōng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 12,
+      "char": "從",
+      "pinyin": "cóng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 23,
+      "char": "著",
+      "pinyin": "zhuó",
+      "source": "no 音義",
+      "note": "to touch, 入聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 65,
+      "char": "女",
+      "pinyin": "nǚ",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 80,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 87,
+      "char": "降",
+      "pinyin": "xiáng",
+      "source": "no 音義",
+      "note": "to subdue",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 111,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 136,
+      "char": "當",
+      "pinyin": "dāng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 137,
+      "char": "為",
+      "pinyin": "wèi",
+      "source": "no 音義",
+      "note": "for, 去聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 139,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 146,
+      "char": "女",
+      "pinyin": "nǚ",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 161,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 168,
+      "char": "降",
+      "pinyin": "xiáng",
+      "source": "no 音義",
+      "note": "to subdue",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 183,
+      "char": "樂",
+      "pinyin": "yào",
+      "source": "no 音義",
+      "note": "to wish for, 魚教切",
+      "reviewed": "claude"
+    }
+  ],
+  "3": [
+    {
+      "pos": 1,
+      "char": "告",
+      "pinyin": "gào",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 13,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 16,
+      "char": "降",
+      "pinyin": "xiáng",
+      "source": "no 音義",
+      "note": "to subdue",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 73,
+      "char": "令",
+      "pinyin": "lìng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 81,
+      "char": "度",
+      "pinyin": "dù",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 87,
+      "char": "度",
+      "pinyin": "dù",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 89,
+      "char": "量",
+      "pinyin": "liàng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 92,
+      "char": "數",
+      "pinyin": "shù",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 105,
+      "char": "度",
+      "pinyin": "dù",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 122,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 125,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 129,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 133,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    }
+  ],
+  "4": [
+    {
+      "pos": 10,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 12,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 16,
+      "char": "行",
+      "pinyin": "xíng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 17,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 19,
+      "char": "施",
+      "pinyin": "shī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 27,
+      "char": "施",
+      "pinyin": "shī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 41,
+      "char": "施",
+      "pinyin": "shī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 49,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 53,
+      "char": "施",
+      "pinyin": "shī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 57,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 58,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 69,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 71,
+      "char": "施",
+      "pinyin": "shī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 79,
+      "char": "量",
+      "pinyin": "liáng",
+      "source": "no 音義",
+      "note": "to measure, 平聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 87,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 98,
+      "char": "量",
+      "pinyin": "liáng",
+      "source": "no 音義",
+      "note": "to measure, 平聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 99,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 134,
+      "char": "量",
+      "pinyin": "liáng",
+      "source": "no 音義",
+      "note": "to measure, 平聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 135,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 157,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 159,
+      "char": "施",
+      "pinyin": "shī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 170,
+      "char": "量",
+      "pinyin": "liáng",
+      "source": "no 音義",
+      "note": "to measure, 平聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 179,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    }
+  ],
+  "5": [
+    {
+      "pos": 5,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 13,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 14,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 17,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 32,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 34,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 45,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 47,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 52,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 57,
+      "char": "告",
+      "pinyin": "gào",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 66,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 74,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 76,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 78,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 81,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    }
+  ],
+  "6": [
+    {
+      "pos": 21,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 28,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 33,
+      "char": "告",
+      "pinyin": "gào",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 39,
+      "char": "莫",
+      "pinyin": "mò",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 42,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 60,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 71,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 74,
+      "char": "當",
+      "pinyin": "dāng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 75,
+      "char": "知",
+      "pinyin": "zhī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 79,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 92,
+      "char": "種",
+      "pinyin": "zhòng",
+      "source": "no 音義",
+      "note": "to plant, 去聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 97,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 99,
+      "char": "量",
+      "pinyin": "liàng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 104,
+      "char": "種",
+      "pinyin": "zhòng",
+      "source": "no 音義",
+      "note": "to plant, 去聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 130,
+      "char": "知",
+      "pinyin": "zhī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 132,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 141,
+      "char": "量",
+      "pinyin": "liàng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 156,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 159,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 163,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 167,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 173,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 179,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 192,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 195,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 196,
+      "char": "著",
+      "pinyin": "zhuó",
+      "source": "no 音義",
+      "note": "to cling to, 入聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 212,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 215,
+      "char": "著",
+      "pinyin": "zhuó",
+      "source": "no 音義",
+      "note": "to cling to, 入聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 234,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 237,
+      "char": "著",
+      "pinyin": "zhuó",
+      "source": "no 音義",
+      "note": "to cling to, 入聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 251,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 256,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 269,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 277,
+      "char": "知",
+      "pinyin": "zhī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 279,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 289,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    }
+  ],
+  "7": [
+    {
+      "pos": 5,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 28,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 42,
+      "char": "解",
+      "pinyin": "jiě",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 45,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 71,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 80,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 90,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 111,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 115,
+      "char": "差",
+      "pinyin": "chā",
+      "source": "no 音義",
+      "note": "a difference, 平聲",
+      "reviewed": "claude"
+    }
+  ],
+  "8": [
+    {
+      "pos": 5,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 15,
+      "char": "大",
+      "pinyin": "dà",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 24,
+      "char": "施",
+      "pinyin": "shī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 34,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 36,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 69,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 82,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 85,
+      "char": "中",
+      "pinyin": "zhōng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 95,
+      "char": "為",
+      "pinyin": "wèi",
+      "source": "no 音義",
+      "note": "for, 去聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 98,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 102,
+      "char": "勝",
+      "pinyin": "shèng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 132,
+      "char": "從",
+      "pinyin": "cóng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    }
+  ],
+  "9": [
+    {
+      "pos": 5,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 26,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 50,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 86,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 107,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 154,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 175,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 199,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 222,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 243,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 292,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 293,
+      "char": "著",
+      "pinyin": "zhuó",
+      "source": "no 音義",
+      "note": "to cling to, 入聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 308,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 316,
+      "char": "中",
+      "pinyin": "zhōng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 318,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 368,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 373,
+      "char": "樂",
+      "pinyin": "yào",
+      "source": "no 音義",
+      "note": "to wish for, 魚教切",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 377,
+      "char": "行",
+      "pinyin": "xíng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 387,
+      "char": "行",
+      "pinyin": "xíng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 395,
+      "char": "樂",
+      "pinyin": "yào",
+      "source": "no 音義",
+      "note": "to wish for, 魚教切",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 399,
+      "char": "行",
+      "pinyin": "xíng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    }
+  ],
+  "10": [
+    {
+      "pos": 1,
+      "char": "告",
+      "pinyin": "gào",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 7,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 21,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 26,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 42,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 56,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 67,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 113,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 122,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 129,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 143,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 168,
+      "char": "王",
+      "pinyin": "wáng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 170,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 177,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 178,
+      "char": "大",
+      "pinyin": "dà",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 179,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 190,
+      "char": "大",
+      "pinyin": "dà",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 200,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 206,
+      "char": "大",
+      "pinyin": "dà",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    }
+  ],
+  "11": [
+    {
+      "pos": 8,
+      "char": "中",
+      "pinyin": "zhōng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 12,
+      "char": "數",
+      "pinyin": "shù",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 21,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 32,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 34,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 57,
+      "char": "數",
+      "pinyin": "shù",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 75,
+      "char": "告",
+      "pinyin": "gào",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 85,
+      "char": "女",
+      "pinyin": "nǚ",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 97,
+      "char": "數",
+      "pinyin": "shù",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 100,
+      "char": "大",
+      "pinyin": "dà",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 107,
+      "char": "施",
+      "pinyin": "shī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 112,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 131,
+      "char": "告",
+      "pinyin": "gào",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 143,
+      "char": "女",
+      "pinyin": "nǚ",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 145,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 148,
+      "char": "中",
+      "pinyin": "zhōng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 159,
+      "char": "為",
+      "pinyin": "wèi",
+      "source": "no 音義",
+      "note": "for, 去聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 162,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 168,
+      "char": "勝",
+      "pinyin": "shèng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    }
+  ],
+  "12": [
+    {
+      "pos": 9,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 20,
+      "char": "當",
+      "pinyin": "dāng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 21,
+      "char": "知",
+      "pinyin": "zhī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 23,
+      "char": "處",
+      "pinyin": "chù",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 28,
+      "char": "間",
+      "pinyin": "jiān",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 37,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 61,
+      "char": "當",
+      "pinyin": "dāng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 62,
+      "char": "知",
+      "pinyin": "zhī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 85,
+      "char": "處",
+      "pinyin": "chù",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 88,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 94,
+      "char": "重",
+      "pinyin": "zhòng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 95,
+      "char": "弟",
+      "pinyin": "dì",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    }
+  ],
+  "13": [
+    {
+      "pos": 14,
+      "char": "當",
+      "pinyin": "dāng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 30,
+      "char": "告",
+      "pinyin": "gào",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 39,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 43,
+      "char": "般",
+      "pinyin": "bō",
+      "source": "no 音義",
+      "note": "般若 prajñā",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 44,
+      "char": "若",
+      "pinyin": "rě",
+      "source": "no 音義",
+      "note": "般若 prajñā",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 56,
+      "char": "當",
+      "pinyin": "dāng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 70,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 71,
+      "char": "般",
+      "pinyin": "bō",
+      "source": "no 音義",
+      "note": "般若 prajñā",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 72,
+      "char": "若",
+      "pinyin": "rě",
+      "source": "no 音義",
+      "note": "般若 prajñā",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 79,
+      "char": "般",
+      "pinyin": "bō",
+      "source": "no 音義",
+      "note": "般若 prajñā",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 80,
+      "char": "若",
+      "pinyin": "rě",
+      "source": "no 音義",
+      "note": "般若 prajñā",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 89,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 98,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 100,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 119,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 128,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 135,
+      "char": "大",
+      "pinyin": "dà",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 144,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 146,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 175,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 187,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 206,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 216,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 217,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 220,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 237,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 239,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 249,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 253,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 258,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 265,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 281,
+      "char": "女",
+      "pinyin": "nǚ",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 292,
+      "char": "施",
+      "pinyin": "shī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 299,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 302,
+      "char": "中",
+      "pinyin": "zhōng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 313,
+      "char": "為",
+      "pinyin": "wèi",
+      "source": "no 音義",
+      "note": "for, 去聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 316,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    }
+  ],
+  "14": [
+    {
+      "pos": 7,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 12,
+      "char": "解",
+      "pinyin": "jiě",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 33,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 42,
+      "char": "從",
+      "pinyin": "cóng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 51,
+      "char": "曾",
+      "pinyin": "céng",
+      "source": "no 音義",
+      "note": "already, by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 79,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 81,
+      "char": "當",
+      "pinyin": "dāng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 82,
+      "char": "知",
+      "pinyin": "zhī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 100,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 106,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 112,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 115,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 130,
+      "char": "解",
+      "pinyin": "jiě",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 135,
+      "char": "足",
+      "pinyin": "zú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 136,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 137,
+      "char": "難",
+      "pinyin": "nán",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 140,
+      "char": "當",
+      "pinyin": "dāng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 158,
+      "char": "解",
+      "pinyin": "jiě",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 166,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 180,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 183,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 187,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 191,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 199,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 203,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 206,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 210,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 214,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 218,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 228,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 238,
+      "char": "告",
+      "pinyin": "gào",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 268,
+      "char": "當",
+      "pinyin": "dāng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 269,
+      "char": "知",
+      "pinyin": "zhī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 273,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 287,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 321,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 340,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 343,
+      "char": "王",
+      "pinyin": "wáng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 350,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 356,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 360,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 365,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 370,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 377,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 383,
+      "char": "解",
+      "pinyin": "jiě",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 389,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 392,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 396,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 400,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 402,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 415,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 425,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 432,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 436,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 441,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 446,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 457,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 461,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 476,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 483,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 497,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 510,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 518,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 523,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 527,
+      "char": "施",
+      "pinyin": "shī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 537,
+      "char": "為",
+      "pinyin": "wèi",
+      "source": "no 音義",
+      "note": "for, 去聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 545,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 549,
+      "char": "施",
+      "pinyin": "shī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 553,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 559,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 564,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 568,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 592,
+      "char": "語",
+      "pinyin": "yǔ",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 596,
+      "char": "語",
+      "pinyin": "yǔ",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 600,
+      "char": "語",
+      "pinyin": "yǔ",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 605,
+      "char": "語",
+      "pinyin": "yǔ",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 610,
+      "char": "語",
+      "pinyin": "yǔ",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 641,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 644,
+      "char": "行",
+      "pinyin": "xíng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 646,
+      "char": "施",
+      "pinyin": "shī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 656,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 666,
+      "char": "行",
+      "pinyin": "xíng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 668,
+      "char": "施",
+      "pinyin": "shī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 680,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 691,
+      "char": "當",
+      "pinyin": "dāng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 703,
+      "char": "女",
+      "pinyin": "nǚ",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 707,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 717,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 725,
+      "char": "知",
+      "pinyin": "zhī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 730,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 739,
+      "char": "量",
+      "pinyin": "liàng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    }
+  ],
+  "15": [
+    {
+      "pos": 12,
+      "char": "女",
+      "pinyin": "nǚ",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 17,
+      "char": "分",
+      "pinyin": "fèn",
+      "source": "no 音義",
+      "note": "a part of the day, 去聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 25,
+      "char": "施",
+      "pinyin": "shī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 27,
+      "char": "中",
+      "pinyin": "zhōng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 29,
+      "char": "分",
+      "pinyin": "fèn",
+      "source": "no 音義",
+      "note": "a part of the day, 去聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 38,
+      "char": "施",
+      "pinyin": "shī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 42,
+      "char": "分",
+      "pinyin": "fèn",
+      "source": "no 音義",
+      "note": "a part of the day, 去聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 51,
+      "char": "施",
+      "pinyin": "shī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 56,
+      "char": "量",
+      "pinyin": "liàng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 65,
+      "char": "施",
+      "pinyin": "shī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 84,
+      "char": "勝",
+      "pinyin": "shèng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 98,
+      "char": "為",
+      "pinyin": "wèi",
+      "source": "no 音義",
+      "note": "for, 去聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 100,
+      "char": "解",
+      "pinyin": "jiě",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 101,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 110,
+      "char": "要",
+      "pinyin": "yào",
+      "source": "no 音義",
+      "note": "the gist, 去聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 124,
+      "char": "稱",
+      "pinyin": "chēng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 125,
+      "char": "量",
+      "pinyin": "liáng",
+      "source": "no 音義",
+      "note": "to measure, 平聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 134,
+      "char": "為",
+      "pinyin": "wèi",
+      "source": "no 音義",
+      "note": "for, 去聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 136,
+      "char": "大",
+      "pinyin": "dà",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 137,
+      "char": "乘",
+      "pinyin": "shèng",
+      "source": "no 音義",
+      "note": "a vehicle, 去聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 139,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 141,
+      "char": "為",
+      "pinyin": "wèi",
+      "source": "no 音義",
+      "note": "for, 去聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 145,
+      "char": "乘",
+      "pinyin": "shèng",
+      "source": "no 音義",
+      "note": "a vehicle, 去聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 147,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 160,
+      "char": "為",
+      "pinyin": "wèi",
+      "source": "no 音義",
+      "note": "for, 去聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 162,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 167,
+      "char": "知",
+      "pinyin": "zhī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 172,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 182,
+      "char": "量",
+      "pinyin": "liáng",
+      "source": "no 音義",
+      "note": "to measure, 平聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 186,
+      "char": "稱",
+      "pinyin": "chēng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 205,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 206,
+      "char": "荷",
+      "pinyin": "hè",
+      "source": "no 音義",
+      "note": "to bear, 去聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 229,
+      "char": "樂",
+      "pinyin": "yào",
+      "source": "no 音義",
+      "note": "to wish for, 魚教切",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 234,
+      "char": "著",
+      "pinyin": "zhuó",
+      "source": "no 音義",
+      "note": "to cling to, 入聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 236,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 239,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 243,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 247,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 250,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 262,
+      "char": "為",
+      "pinyin": "wèi",
+      "source": "no 音義",
+      "note": "for, 去聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 264,
+      "char": "解",
+      "pinyin": "jiě",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 265,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 275,
+      "char": "處",
+      "pinyin": "chù",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 276,
+      "char": "處",
+      "pinyin": "chù",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 285,
+      "char": "間",
+      "pinyin": "jiān",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 294,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 298,
+      "char": "當",
+      "pinyin": "dāng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 299,
+      "char": "知",
+      "pinyin": "zhī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 301,
+      "char": "處",
+      "pinyin": "chù",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 303,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 308,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 325,
+      "char": "處",
+      "pinyin": "chù",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    }
+  ],
+  "16": [
+    {
+      "pos": 13,
+      "char": "女",
+      "pinyin": "nǚ",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 24,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 31,
+      "char": "先",
+      "pinyin": "xiān",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 35,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 37,
+      "char": "惡",
+      "pinyin": "è",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 48,
+      "char": "先",
+      "pinyin": "xiān",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 53,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 57,
+      "char": "當",
+      "pinyin": "dāng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 80,
+      "char": "量",
+      "pinyin": "liàng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 86,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 123,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 142,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 153,
+      "char": "分",
+      "pinyin": "fēn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 161,
+      "char": "分",
+      "pinyin": "fēn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 165,
+      "char": "數",
+      "pinyin": "shù",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 186,
+      "char": "女",
+      "pinyin": "nǚ",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 188,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 209,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 231,
+      "char": "當",
+      "pinyin": "dāng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 232,
+      "char": "知",
+      "pinyin": "zhī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    }
+  ],
+  "17": [
+    {
+      "pos": 19,
+      "char": "女",
+      "pinyin": "nǚ",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 35,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 40,
+      "char": "降",
+      "pinyin": "xiáng",
+      "source": "no 音義",
+      "note": "to subdue",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 48,
+      "char": "告",
+      "pinyin": "gào",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 59,
+      "char": "女",
+      "pinyin": "nǚ",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 73,
+      "char": "當",
+      "pinyin": "dāng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 81,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 83,
+      "char": "度",
+      "pinyin": "dù",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 90,
+      "char": "度",
+      "pinyin": "dù",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 105,
+      "char": "度",
+      "pinyin": "dù",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 122,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 125,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 129,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 133,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 171,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 178,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 196,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 209,
+      "char": "解",
+      "pinyin": "jiě",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 212,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 216,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 297,
+      "char": "與",
+      "pinyin": "yǔ",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 304,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 307,
+      "char": "當",
+      "pinyin": "dāng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 340,
+      "char": "與",
+      "pinyin": "yǔ",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 351,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 354,
+      "char": "當",
+      "pinyin": "dāng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 440,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 442,
+      "char": "中",
+      "pinyin": "zhōng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 452,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 498,
+      "char": "長",
+      "pinyin": "cháng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 500,
+      "char": "大",
+      "pinyin": "dà",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 515,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 518,
+      "char": "長",
+      "pinyin": "cháng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 520,
+      "char": "大",
+      "pinyin": "dà",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 523,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 525,
+      "char": "大",
+      "pinyin": "dà",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 530,
+      "char": "大",
+      "pinyin": "dà",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 552,
+      "char": "當",
+      "pinyin": "dāng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 554,
+      "char": "度",
+      "pinyin": "dù",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 556,
+      "char": "量",
+      "pinyin": "liàng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 580,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 588,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 621,
+      "char": "當",
+      "pinyin": "dāng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 640,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 674,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    }
+  ],
+  "18": [
+    {
+      "pos": 5,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 15,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 39,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 49,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 73,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 83,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 107,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 117,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 141,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 151,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 175,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 182,
+      "char": "中",
+      "pinyin": "zhōng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 188,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 191,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 204,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 215,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 224,
+      "char": "中",
+      "pinyin": "zhōng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 243,
+      "char": "數",
+      "pinyin": "shù",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 251,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 253,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 267,
+      "char": "告",
+      "pinyin": "gào",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 277,
+      "char": "中",
+      "pinyin": "zhōng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 291,
+      "char": "知",
+      "pinyin": "zhī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 299,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 304,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 310,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    }
+  ],
+  "19": [
+    {
+      "pos": 5,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 16,
+      "char": "大",
+      "pinyin": "dà",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 25,
+      "char": "施",
+      "pinyin": "shī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 36,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 74,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 88,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    }
+  ],
+  "20": [
+    {
+      "pos": 5,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 14,
+      "char": "足",
+      "pinyin": "zú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 17,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 18,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 32,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 35,
+      "char": "足",
+      "pinyin": "zú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 38,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 46,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 48,
+      "char": "足",
+      "pinyin": "zú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 55,
+      "char": "足",
+      "pinyin": "zú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 62,
+      "char": "足",
+      "pinyin": "zú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 73,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 83,
+      "char": "足",
+      "pinyin": "zú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 85,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 86,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 87,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 101,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 104,
+      "char": "足",
+      "pinyin": "zú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 106,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 107,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 115,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 117,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 119,
+      "char": "足",
+      "pinyin": "zú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 124,
+      "char": "足",
+      "pinyin": "zú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 129,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 131,
+      "char": "足",
+      "pinyin": "zú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    }
+  ],
+  "21": [
+    {
+      "pos": 16,
+      "char": "當",
+      "pinyin": "dāng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 19,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 23,
+      "char": "莫",
+      "pinyin": "mò",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 40,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 45,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 51,
+      "char": "解",
+      "pinyin": "jiě",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 54,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 61,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 68,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 72,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 97,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 103,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 109,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 148,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    }
+  ],
+  "22": [
+    {
+      "pos": 23,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 43,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 57,
+      "char": "少",
+      "pinyin": "shǎo",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    }
+  ],
+  "23": [
+    {
+      "pos": 75,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    }
+  ],
+  "24": [
+    {
+      "pos": 8,
+      "char": "大",
+      "pinyin": "dà",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 12,
+      "char": "中",
+      "pinyin": "zhōng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 19,
+      "char": "王",
+      "pinyin": "wáng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 33,
+      "char": "施",
+      "pinyin": "shī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 40,
+      "char": "般",
+      "pinyin": "bō",
+      "source": "no 音義",
+      "note": "般若 prajñā",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 41,
+      "char": "若",
+      "pinyin": "rě",
+      "source": "no 音義",
+      "note": "般若 prajñā",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 61,
+      "char": "為",
+      "pinyin": "wèi",
+      "source": "no 音義",
+      "note": "for, 去聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 64,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 66,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 71,
+      "char": "分",
+      "pinyin": "fēn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 80,
+      "char": "分",
+      "pinyin": "fēn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 85,
+      "char": "數",
+      "pinyin": "shù",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    }
+  ],
+  "25": [
+    {
+      "pos": 5,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 22,
+      "char": "當",
+      "pinyin": "dāng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 23,
+      "char": "度",
+      "pinyin": "dù",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 32,
+      "char": "莫",
+      "pinyin": "mò",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 48,
+      "char": "度",
+      "pinyin": "dù",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 57,
+      "char": "度",
+      "pinyin": "dù",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 80,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 92,
+      "char": "夫",
+      "pinyin": "fū",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 96,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 105,
+      "char": "夫",
+      "pinyin": "fū",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 110,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 114,
+      "char": "夫",
+      "pinyin": "fū",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    }
+  ],
+  "26": [
+    {
+      "pos": 5,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 15,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 16,
+      "char": "觀",
+      "pinyin": "guān",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 19,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 39,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 40,
+      "char": "觀",
+      "pinyin": "guān",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 59,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 60,
+      "char": "觀",
+      "pinyin": "guān",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 68,
+      "char": "王",
+      "pinyin": "wáng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 89,
+      "char": "解",
+      "pinyin": "jiě",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 92,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 96,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 101,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 102,
+      "char": "觀",
+      "pinyin": "guān",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 114,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 123,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 135,
+      "char": "行",
+      "pinyin": "xíng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 141,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    }
+  ],
+  "27": [
+    {
+      "pos": 17,
+      "char": "足",
+      "pinyin": "zú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 18,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 37,
+      "char": "莫",
+      "pinyin": "mò",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 48,
+      "char": "足",
+      "pinyin": "zú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 49,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 89,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 94,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 97,
+      "char": "莫",
+      "pinyin": "mò",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 119,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 122,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 125,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    }
+  ],
+  "28": [
+    {
+      "pos": 19,
+      "char": "施",
+      "pinyin": "shī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 25,
+      "char": "知",
+      "pinyin": "zhī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 34,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 40,
+      "char": "勝",
+      "pinyin": "shèng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 100,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 102,
+      "char": "著",
+      "pinyin": "zhuó",
+      "source": "no 音義",
+      "note": "to cling to, 入聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 106,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    }
+  ],
+  "29": [
+    {
+      "pos": 26,
+      "char": "解",
+      "pinyin": "jiě",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 29,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 42,
+      "char": "從",
+      "pinyin": "cóng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    }
+  ],
+  "30": [
+    {
+      "pos": 11,
+      "char": "女",
+      "pinyin": "nǚ",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 16,
+      "char": "大",
+      "pinyin": "dà",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 21,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 25,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 35,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 37,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 64,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 76,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 99,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 102,
+      "char": "大",
+      "pinyin": "dà",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 132,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 136,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 139,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 145,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 151,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 162,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 169,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 173,
+      "char": "夫",
+      "pinyin": "fū",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 177,
+      "char": "著",
+      "pinyin": "zhuó",
+      "source": "no 音義",
+      "note": "to cling to, 入聲",
+      "reviewed": "claude"
+    }
+  ],
+  "31": [
+    {
+      "pos": 10,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 12,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 15,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 19,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 23,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 30,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 37,
+      "char": "解",
+      "pinyin": "jiě",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 40,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 42,
+      "char": "不",
+      "pinyin": "fǒu",
+      "source": "no 音義",
+      "note": "ends a question, 音否",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 53,
+      "char": "解",
+      "pinyin": "jiě",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 57,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 66,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 68,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 71,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 75,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 79,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 84,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 87,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 91,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 95,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 100,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 103,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 107,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 111,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 133,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 138,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 141,
+      "char": "知",
+      "pinyin": "zhī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 145,
+      "char": "見",
+      "pinyin": "jiàn",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 150,
+      "char": "解",
+      "pinyin": "jiě",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 155,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 164,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 169,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 173,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 178,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    }
+  ],
+  "32": [
+    {
+      "pos": 11,
+      "char": "量",
+      "pinyin": "liàng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 22,
+      "char": "施",
+      "pinyin": "shī",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 31,
+      "char": "女",
+      "pinyin": "nǚ",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 40,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 56,
+      "char": "為",
+      "pinyin": "wèi",
+      "source": "no 音義",
+      "note": "for, 去聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 59,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 63,
+      "char": "勝",
+      "pinyin": "shèng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 68,
+      "char": "為",
+      "pinyin": "wèi",
+      "source": "no 音義",
+      "note": "for, 去聲",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 71,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 75,
+      "char": "於",
+      "pinyin": "yú",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 76,
+      "char": "相",
+      "pinyin": "xiàng",
+      "source": "no 音義",
+      "note": "相 lakṣaṇa, a mark",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 92,
+      "char": "為",
+      "pinyin": "wéi",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 111,
+      "char": "應",
+      "pinyin": "yīng",
+      "source": "no 音義",
+      "note": "by sense",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 115,
+      "char": "觀",
+      "pinyin": "guān",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 120,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 125,
+      "char": "長",
+      "pinyin": "zhǎng",
+      "source": "no 音義",
+      "note": "tall",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 150,
+      "char": "間",
+      "pinyin": "jiān",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 162,
+      "char": "說",
+      "pinyin": "shuō",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 165,
+      "char": "大",
+      "pinyin": "dà",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 172,
+      "char": "行",
+      "pinyin": "xíng",
+      "source": "no 音義",
+      "note": "如字 (no note)",
+      "reviewed": "claude"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -86,4 +87,45 @@ test('buildIndexes reuses cached keywords and embeddings', async () => {
     embeddings: 2,
   });
   assert.deepEqual(calls, { keywords: 0, embed: 0 });
+});
+
+test('buildIndexes resumes after the batches saved before a failure', async () => {
+  const cache = mkdtempSync(join(tmpdir(), 'wisdom-index-'));
+  const failing = fakes();
+  failing.generators.embed = async () => {
+    throw new Error('Mistral /embeddings: 503');
+  };
+  await assert.rejects(buildIndexes(seed(), cache, failing.generators), /503/);
+
+  const { calls, generators } = fakes();
+  await buildIndexes(seed(), cache, generators);
+  assert.deepEqual(calls, { keywords: 0, embed: 2 });
+});
+
+test('buildIndexes takes over the JSON caches of earlier versions', async () => {
+  const cache = mkdtempSync(join(tmpdir(), 'wisdom-index-'));
+  const key = createHash('sha256').update('Vanity of vanities').digest('hex');
+  const vector = new Float32Array(1024);
+  vector[0] = 1;
+  const json = join(cache, 'embeddings-fake-embed.json');
+  writeFileSync(json, JSON.stringify({ [key]: Buffer.from(vector.buffer).toString('base64') }));
+  writeFileSync(
+    join(cache, 'keywords-fake-keywords.json'),
+    JSON.stringify({ [key]: 'pointlessness' }),
+  );
+
+  const { calls, generators } = fakes();
+  const db = seed();
+  await buildIndexes(db, cache, generators);
+  assert.deepEqual(calls, { keywords: 1, embed: 1 });
+  assert.equal(
+    db.prepare(`select keywords from passages where id = 'ecclesiastes:2'`).pluck().get(),
+    'pointlessness',
+  );
+  const stored = db
+    .prepare(`select embedding from passages_vec where passage_id = 'ecclesiastes:2'`)
+    .pluck()
+    .get() as Buffer;
+  assert.deepEqual(stored, Buffer.from(vector.buffer));
+  assert.ok(existsSync(json));
 });

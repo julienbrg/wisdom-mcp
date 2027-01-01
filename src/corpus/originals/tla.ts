@@ -22,12 +22,18 @@ const bodyOf = (tei: string) =>
 
 /**
  * A piece of a text of the Thesaurus Linguae Aegyptiae in transliteration, with its marks for what
- * is restored, corrected or damaged. Suffixes join the word before them.
+ * is restored, corrected or damaged. Suffixes join the word before them. The source marks with the
+ * same empty gap a break in the papyrus and, between two words, a second reading of the first one.
  */
 function transliteration(piece: string): string {
   const open: string[] = [];
   const text = piece
     .replace(/\s+/g, ' ')
+    .replace(
+      /-<supplied reason="omitted"><supplied reason="defective">[^<]*<\/supplied><\/supplied>-/g,
+      '〈...〉',
+    )
+    .replace(/(?<=<\/w> ?)<gap[^>]*> ?(?=<w[ >])/g, ' / ')
     .replace(/<(\/?)(\w+)([^>]*?)(\/?)>/g, (_, closing, tag, attributes, empty) => {
       if (tag === 'gap') return ' [...] ';
       if (empty || !/^(?:supplied|surplus|unclear|damage)$/.test(tag)) return '';

@@ -529,8 +529,13 @@ test('Thesaurus Linguae Aegyptiae: sentences with their editorial marks, suffixe
 <w><supplied reason="lost">mꜣj</supplied></w> <w><supplied reason="lost">.w</supplied></w>
 </s><s xml:id="b"><w><surplus>r</surplus><unclear>nb</unclear></w> <gap reason="lost"/>
 <w><supplied reason="omitted">jb</supplied></w> <w><supplied reason="omitted">=f</supplied></w>
-</s></ab></body>`;
-  assert.deepEqual(tlaSentences(tei), ['jr gmi̯=k (j)m [mꜣj .w]', '{r}⸮nb? [...] 〈jb=f〉']);
+</s><s xml:id="c"><w>wn</w> <w>-<supplied reason="omitted"><supplied reason="defective">Verb</supplied></supplied>-</w>
+<w>ḥꜣ,t</w> <gap reason="lost" /></s></ab></body>`;
+  assert.deepEqual(tlaSentences(tei), [
+    'jr gmi̯=k (j)m [mꜣj .w]',
+    '{r}⸮nb? / 〈jb=f〉',
+    'wn 〈...〉 ḥꜣ,t [...]',
+  ]);
 });
 
 test('Thesaurus Linguae Aegyptiae: the lines of a papyrus, over its sentences', () => {

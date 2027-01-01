@@ -77,8 +77,8 @@ export class PassagesService {
       `select body, transcription, source_url, license from originals
        where work_id = ? and ref_unit = ?`,
     );
-    this.aid = db.prepare<[string, string], { body: string }>(
-      `select p.body from passages p join texts t on t.id = p.text_id
+    this.aid = db.prepare<[string, string], { id: string; body: string }>(
+      `select p.id, p.body from passages p join texts t on t.id = p.text_id
        where p.work_id = ? and p.ref_unit = ? and p.is_apparatus = 0 and t.quotable = 1
        order by p.position`,
     );
@@ -130,10 +130,7 @@ export class PassagesService {
   private format(u: Unit, share: number) {
     const w = this.unit.get(u.workId)!;
     const original = this.original.get(u.workId, u.refUnit);
-    let aid = this.aid
-      .all(u.workId, u.refUnit)
-      .map((r) => r.body)
-      .join('\n\n');
+    const translation = this.aid.all(u.workId, u.refUnit);
     const aidLabel = `${w.translator ?? 'unknown translator'}${w.year ? `, ${w.year}` : ''}, public domain`;
     const lines = [
       `${w.author}, ${w.title}${w.original_title ? ` (${w.original_title})` : ''}, ${u.refUnit}`,
@@ -141,7 +138,7 @@ export class PassagesService {
     ];
 
     if (!original) {
-      const cut = cutWords(aid, share);
+      const cut = cutAroundHit(translation, u.hits, share);
       lines.push(
         'No original is available for this passage: quote the translation below with its ' +
           'translator and year.',
@@ -160,10 +157,13 @@ export class PassagesService {
       ? cutWords(original.transcription, countWords(orig.text)).text
       : '';
     // The stored text of a work written in English is its original, not a translation.
-    if (w.original_language === ENGLISH) aid = '';
     const aidBudget = Math.max(share - countWords(orig.text) - countWords(transcription), 0);
-    const aidCut = cutWords(aid, aidBudget);
-    aid = aidCut.text;
+    const aidCut = cutAroundHit(
+      w.original_language === ENGLISH ? [] : translation,
+      u.hits,
+      aidBudget,
+    );
+    const aid = aidCut.text;
 
     lines.push(
       `Original language: ${language}. Source: ${original.source_url} (${original.license}).`,
@@ -193,6 +193,26 @@ export class PassagesService {
     }
     return { text: lines.join('\n'), truncated: orig.cut || aidCut.cut };
   }
+}
+
+/** From the start, or from the first hit when it lies past the limit. */
+function cutAroundHit(
+  passages: { id: string; body: string }[],
+  hits: { id: string }[],
+  max: number,
+) {
+  const join = (from: number, to?: number) =>
+    passages
+      .slice(from, to)
+      .map((p) => p.body)
+      .join('\n\n');
+  const hit = Math.max(
+    passages.findIndex((p) => hits.some((h) => h.id === p.id)),
+    0,
+  );
+  if (!hit || countWords(join(0, hit + 1)) <= max) return cutWords(join(0), max);
+  const { text } = cutWords(join(hit), max);
+  return { text: text && `[Earlier passages left out.]\n${text}`, cut: true };
 }
 
 // Each Chinese character counts as a word, since Classical Chinese has no spaces.

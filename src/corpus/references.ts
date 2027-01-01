@@ -524,7 +524,7 @@ function diamondSutra(): Scheme {
       const head = piece.match(/^\[Chapter (\d+)(?: and (\d+))?\]$/);
       if (head) [unit, notes] = [head[2] ? `${head[1]}-${head[2]}` : head[1], false];
       notes ||= /^\[\d+\]/.test(piece);
-      return head || notes ? { heading: true } : { text: piece };
+      return head || notes ? { heading: true } : { text: piece.replace(/\[\d+\]/g, '') };
     },
     ref: () => ({ ref: unit, refUnit: unit }),
   };

@@ -1096,6 +1096,7 @@ const ANCHORED: Record<string, Layout> = {
         text,
       ) ||
       (text.match(/\p{L}/gu)?.length ?? 0) < 3,
+    corrected: true,
   },
   // A scan, with its page heads and the pieces of its footnotes left out by the anchors.
   // Only the verses have a Sanskrit text to set beside them, so Avalon's introduction, the commentary
@@ -1130,6 +1131,7 @@ const ANCHORED: Record<string, Layout> = {
     skip: [/^### Footnotes/, /^-{5}/],
     clean: (raw) => raw.replace(/\s*\u00a0\d(?=\W|$)/g, '').replace('[paragraph continues] ', ''),
     apparatus: (text) => /^(?:#|-{5}|Next: )/.test(text) || !LOWER.test(text),
+    corrected: true,
   },
   // A scan. The verse numbers printed every fifth verse run up to two ahead of the Sanskrit's, so they
   // are dropped, and each block is placed by what it says.
@@ -1213,8 +1215,6 @@ function span(from: string, to: string): string {
   }
   const [, prefix, a] = from.match(/^(.*?)(\d+)$/)!;
   const [, prefix2, b] = to.match(/^(.*?)(\d+)$/)!;
-  // The end of one part and the start of the next: "2.2.45, 2.3.1".
-  if (prefix !== prefix2 && /^\d+\.\d+\.1$/.test(to)) return `${from}, ${to}`;
   if (prefix !== prefix2 || +b <= +a) throw new Error(`no range from ${from} to ${to}`);
   return `${from}-${b}`;
 }

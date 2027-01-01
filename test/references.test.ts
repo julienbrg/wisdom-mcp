@@ -814,17 +814,6 @@ test('anchored: a scan is read in the spelling its correct words are kept in', (
   );
 });
 
-test('anchored: a block that ends one part and starts the next holds a unit of each', () => {
-  const blocks = ['1. Then therefore the enquiry. 2. Next.'];
-  assert.equal(
-    anchored('brahma-sutra-bhashya-thibaut', blocks, [
-      ['2.2.45', '1. Then'],
-      ['2.3.1', '…2. Next'],
-    ])[0].refUnit,
-    '2.2.45, 2.3.1',
-  );
-});
-
 test('anchored: where only some blocks are quotable, each anchor is for its own', () => {
   const blocks = [
     'PREFACE',

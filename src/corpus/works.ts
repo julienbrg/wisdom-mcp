@@ -1506,4 +1506,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://archive.org/details/buddhistmahy02cowe',
     original: 'sanskrit',
   },
+  {
+    id: 'bodhicaryavatara',
+    author: 'Shantideva',
+    title: 'The Path of Light (Bodhicaryavatara)',
+    originalTitle: 'Bodhicaryāvatāra',
+    originalLanguage: 'san',
+    tradition: 'indian',
+    translator: 'L. D. Barnett',
+    year: 1909,
+    source: 'https://archive.org/details/pathoflight00santiala',
+    original: 'sanskrit',
+  },
 ];

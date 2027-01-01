@@ -1116,6 +1116,14 @@ const ANCHORED: Record<string, Layout> = {
       (text.match(/\p{L}/gu)?.length ?? 0) < 3,
     corrected: true,
   },
+  bodhicaryavatara: {
+    start: /^Reverently bowing/,
+    clean: (raw) => raw.replace(/\s+\(\d+\)|[ ]+(?=[;:!?,](?:\s|$))/g, ''),
+    apparatus: () => false,
+    hyphenated: true,
+    corrected: true,
+    alone: true,
+  },
   'heart-sutra': {
     start: /^Adoration to the Omniscient/,
     clean: (raw) => raw.replace(/ +(?=[;:!?](?:\s|$))/g, ''),

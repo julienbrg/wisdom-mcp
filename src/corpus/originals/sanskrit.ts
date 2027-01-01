@@ -192,6 +192,16 @@ const WORKS: Record<string, Page[]> = {
     },
   ],
   'rig-veda-hymns': [gretil('Rgveda-edAufrecht', unaccented)],
+  bodhicaryavatara: [
+    gretil('zAntideva-bodhicaryAvatAra', stanzas),
+    gretil('zikSAsamuccayakArikA', (body) =>
+      numbered(
+        lines(body).replace(/^Śikṣāsamuccaya.*$/m, ''),
+        /\/\/ Śsk_(\d+) \/\//,
+        (n) => `Karika ${n}`,
+      ),
+    ),
+  ],
   'heart-sutra': (
     [
       ['vistara', /^Larger/],

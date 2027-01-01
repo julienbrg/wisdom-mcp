@@ -830,6 +830,18 @@ test('anchored: a scan is read in the spelling its correct words are kept in', (
   );
 });
 
+test('anchored: the path of light without its note marks', () => {
+  const blocks = Array.from({ length: 138 }, () => '');
+  blocks[136] =
+    '~T)EVERENTLY  bowing  before  the  Blessed \n•*-»  Ones (1),  I  will  tell  the  way ;';
+  assert.deepEqual(
+    anchored('bodhicaryavatara', blocks.slice(0, 137), [['1.1-3', 'Reverently bowing']])
+      .filter((s) => s.ref)
+      .map((s) => [s.ref, s.text.replace(/\s+/g, ' ')]),
+    [['1.1-3', 'Reverently bowing before the Blessed Ones, I will tell the way;']],
+  );
+});
+
 test('anchored: where only some blocks are quotable, each anchor is for its own', () => {
   const blocks = [
     'PREFACE',

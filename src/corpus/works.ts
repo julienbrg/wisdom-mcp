@@ -1643,6 +1643,18 @@ export const PILOT_WORKS: Work[] = [
     original: 'tla',
   },
   {
+    id: 'instruction-of-amenemope',
+    author: 'Amenemope',
+    title: 'The Instruction of Amenemope',
+    originalTitle: 'ḥꜣ,t-ꜥ-m sbꜣ,yt m ꜥnḫ',
+    originalLanguage: 'egy',
+    tradition: 'ancient-near-east',
+    translator: 'E. A. Wallis Budge',
+    year: 1924,
+    source: 'https://archive.org/details/teachingofamenem0000vari_i4b8',
+    original: 'tla',
+  },
+  {
     id: 'havamal',
     author: 'Anonymous',
     title: 'Hávamál (Sayings of the High One)',

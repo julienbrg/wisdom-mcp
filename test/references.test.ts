@@ -901,6 +901,28 @@ test("anchored: the Hovamol by the manuscript's stanzas, without the bars of its
   );
 });
 
+test("anchored: the Instruction of Amenemope, without Budge's numbers, headings or notes", () => {
+  const blocks = [
+    '1. (Cot. I). THE BEGINNING OF THE TEACHING \nCONCERNING LIFE (t.e., of how to live), ',
+    'THE TEACHING OF AMEN-EM-APT 159',
+    '250. Make not thy mind to be divided \nXLVIL. \n252. Be weighty (7.e., dignified) \n253. (Cor. XIV). Put',
+    '202. Shall say, ‘‘ Great is Ra.”’ ',
+  ];
+  assert.deepEqual(
+    anchored('instruction-of-amenemope', blocks, [
+      ['1.1', 'THE BEGINNING'],
+      ['13.17-19, 14.1', 'Make not'],
+      ['7.8', 'Shall'],
+    ]).map((s) => [s.ref, s.text]),
+    [
+      ['1.1', 'THE BEGINNING OF THE TEACHING \nCONCERNING LIFE (i.e., of how to live), '],
+      [null, 'THE TEACHING OF AMEN-EM-APT 159'],
+      ['13.17-19, 14.1', 'Make not thy mind to be divided \nBe weighty (i.e., dignified) \nPut'],
+      ['7.8', 'Shall say, “Great is Ra.” '],
+    ],
+  );
+});
+
 test('anchored: the Emerald Tablet and its commentary, without their titles', () => {
   const blocks = [
     'The Smaragdine Table',

@@ -25,7 +25,7 @@ import { scanText } from '../dist/corpus/originals/scans.js';
 import { cleanVerse } from '../dist/corpus/originals/sefaria.js';
 import { sirachVerses } from '../dist/corpus/originals/sirach.js';
 import { paragraphsOf, versesOf } from '../dist/corpus/originals/suttacentral.js';
-import { tlaSentences } from '../dist/corpus/originals/tla.js';
+import { tlaLines, tlaSentences } from '../dist/corpus/originals/tla.js';
 
 const TEI = `<TEI><teiHeader><title>skip me</title></teiHeader><text><body>
 <div type="edition"><head>ΚΑΤΑ ΜΑΘΘΑΙΟΝ</head>
@@ -530,4 +530,16 @@ test('Thesaurus Linguae Aegyptiae: sentences with their editorial marks, suffixe
 <w><supplied reason="omitted">jb</supplied></w> <w><supplied reason="omitted">=f</supplied></w>
 </s></ab></body>`;
   assert.deepEqual(tlaSentences(tei), ['jr gmi̯=k (j)m [mꜣj .w]', '{r}⸮nb? [...] 〈jb=f〉']);
+});
+
+test('Thesaurus Linguae Aegyptiae: the lines of a papyrus, over its sentences', () => {
+  const tei = `<body><s xml:id="a"><lb n="[3.9]"/><w>jmm</w> <w>ꜥnḫ</w><w>=k</w></s>
+<s xml:id="b"><w>sḏm</w> <lb n="[3.10]"/><w>jmm</w></s></body>`;
+  assert.deepEqual(
+    [...tlaLines(tei)],
+    [
+      ['3.9', 'jmm ꜥnḫ=k sḏm'],
+      ['3.10', 'jmm'],
+    ],
+  );
 });

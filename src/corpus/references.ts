@@ -1197,6 +1197,24 @@ const ANCHORED: Record<string, Layout> = {
     clean: (raw) => raw.replace(/\{\d+\}\s?|\[\d+\]|_/g, '').replace(/^(?:\d+|[A-D])\.\s+/, ''),
     apparatus: (text, raw) => !LOWER.test(text) || /^(?:\[\d|32\.)/.test(raw),
   },
+  // A scan. Budge numbers the 551 lines of the papyrus, and the anchors give their columns and lines.
+  // Chapter headings, his section numbers, notes and page heads are left out.
+  'instruction-of-amenemope': {
+    start: /^THE BEGINNING OF THE TEACHING/,
+    clean: (raw) =>
+      raw
+        .replace(/\((?:Co[^ )]{1,2}|CoL\.|Cov\.\w*) ?[^)]{0,6}\)[,.]?\s*/g, '')
+        .replace(/^[^\S\n]*(?:\d{1,3}|[1Izto]\w{1,2}|g[ot]|6s)[.,]+(?: |$)/gm, '')
+        .replace(/^(?:[^\p{Ll}\s]+ *){1,3}(?:\n|$)/gmu, '')
+        .replace(/(?<![\w.])[a-zA-Z0-9¢]\.\s?[e¢c]\.?(?=,)/g, 'i.e.')
+        .replace(/‘‘ ?|(?<=“) /g, (quote) => (quote === ' ' ? '' : '“'))
+        .replace(/ ?’’|”’/g, '”')
+        .replace(/ +(?=[;:?!,.”](?:\s|$))/g, ''),
+    apparatus: () => false,
+    hyphenated: true,
+    corrected: true,
+    alone: true,
+  },
   // Bellows orders some stanzas his own way, and the anchors give the numbers of the manuscript. He
   // parts each long line with a bar.
   havamal: {

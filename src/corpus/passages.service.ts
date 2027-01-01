@@ -10,6 +10,7 @@ const LANGUAGES: Record<string, string> = {
   lzh: 'Classical Chinese',
   pli: 'Pali',
   san: 'Sanskrit',
+  bod: 'Tibetan',
   grc: 'Ancient Greek',
   hbo: 'Ancient Hebrew',
   jrb: 'Judeo-Arabic',

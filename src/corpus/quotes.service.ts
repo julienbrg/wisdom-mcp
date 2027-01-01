@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { DB, type Db } from '../database/database.module.js';
 import { STOP_WORDS } from './search.service.js';
-import { romanizeSanskrit } from './transcription/sanskrit.js';
+import { romanizeSanskrit, toDevanagari } from './transcription/sanskrit.js';
 
 const FTS_CANDIDATES = 500;
 /** Scoring is slower than looking for an exact match, so only the best ranked are scored. */
@@ -157,10 +157,12 @@ export class QuotesService {
       .normalize('NFKC')
       .toLowerCase()
       .split(/[\p{P}\p{S}\p{Z}\s]+/u);
+    const iast = /[āīūṛṝṅñṭḍṇśṣṃṁḥ]/.test(quote.normalize('NFKC').toLowerCase());
     const spellings = runs.flatMap((r) => {
       const folded = canonical(r);
-      const latin = romanizeSanskrit(r);
-      return [r, latin, latin.replace(/ṁ/g, 'ṃ'), folded, folded.replace(/u/g, 'v')];
+      const latin = romanizeSanskrit(r).replace(/ṁ/g, 'ṃ');
+      const devanagari = iast ? [toDevanagari(latin)] : [];
+      return [r, latin, folded, folded.replace(/u/g, 'v'), ...devanagari];
     });
     const segments = new Set(spellings.flatMap((r) => [...trigrams(r)]));
     if (segments.size) {

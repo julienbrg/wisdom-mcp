@@ -1179,5 +1179,20 @@
     "id": "i-did-great-harm",
     "situation": "I did terrible harm to people when I was young. Can I still become a good person?",
     "relevant": ["milarepa:723", "milarepa:1818", "milarepa:1957"]
+  },
+  {
+    "id": "overthinking-the-answer",
+    "situation": "I keep studying and overthinking, looking for some deep answer about how to live, instead of just getting on with my day.",
+    "relevant": ["mumonkan:120", "mumonkan:252", "mumonkan:254"]
+  },
+  {
+    "id": "always-tomorrow",
+    "situation": "I keep telling myself I will start what really matters once I have finished everything else, and the years go by.",
+    "relevant": ["essays-in-idleness:447", "essays-in-idleness:639", "essays-in-idleness:1165"]
+  },
+  {
+    "id": "a-tiny-place-of-my-own",
+    "situation": "I left my career and a big house for one small room in the country. People pity me, but I have never felt so at peace.",
+    "relevant": ["hojoki:54", "hojoki:58", "hojoki:59"]
   }
 ]

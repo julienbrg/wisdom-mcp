@@ -783,6 +783,63 @@ test('diamond sutra: chapters by number, two run together, notes left out', () =
   );
 });
 
+test('mumonkan: cases by the Chinese number, the 37th and 38th exchanged, notes left out', () => {
+  const titles = Array.from({ length: 49 }, (_, i) => [
+    i ? `## Case ${i + 1}` : "## Joshu's Dog",
+    `Text ${i + 1} †`,
+  ]);
+  titles[0].push('"Mu" is the negative symbol in Chinese', 'See also: article on Mu');
+  const segs = segment('mumonkan', ['## The Gateless Gate', ...titles.flat()]);
+  assert.deepEqual(
+    segs.slice(0, 5).map((s) => s.ref),
+    [null, null, '1', null, null],
+  );
+  assert.equal(segs[2].text, 'Text 1');
+  const refs = segs.flatMap((s) => s.ref ?? []);
+  assert.deepEqual(refs.slice(35), [
+    ...['36', '38', '37', '39', '40', '41', '42', '43', '44', '45', '46', '47', '48', '49'],
+  ]);
+});
+
+test('anchored: the sections of Hojoki, without its titles and notes', () => {
+  const blocks = [
+    'An introduction.',
+    'The flow of the river is ceaseless.',
+    'The Great Fire',
+    'How much had been wasted on them!',
+    'TRANSLATED BY DONALD KEENE',
+    'A note.',
+  ];
+  assert.deepEqual(
+    anchored('hojoki', blocks, [
+      ['1.1', 'The flow'],
+      ['2.1', 'How much'],
+    ]).map((s) => s.ref),
+    [null, '1.1', null, '2.1', null, null],
+  );
+});
+
+test('anchored: only the anchored blocks of Essays in Idleness are text, without their number', () => {
+  const blocks = [
+    '12 TRANSACTIONS',
+    'To while away ( the idle hours',
+    '( 2 ) a note',
+    '2.—Happy is he',
+  ];
+  assert.deepEqual(
+    anchored('essays-in-idleness', blocks, [
+      ['1', 'To while'],
+      ['2', 'Happy'],
+    ]).map((s) => [s.ref, s.text]),
+    [
+      [null, '12 TRANSACTIONS'],
+      ['1', 'To while away (the idle hours'],
+      [null, '(2) a note'],
+      ['2', 'Happy is he'],
+    ],
+  );
+});
+
 test('anchored: marks of the scan and printed verse numbers are dropped from the verses', () => {
   const read = (work: string, blocks: string[], anchors: [string | null, string][]) =>
     anchored(work, blocks, anchors).map((s) => [s.refUnit, s.text]);

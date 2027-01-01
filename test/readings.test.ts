@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { fits } from '../dist/corpus/transcription/guangyun.js';
 import { VOLUMES } from '../dist/corpus/transcription/jizhu.js';
+import { keepReviewed } from '../dist/corpus/transcription/pinyin.js';
 import {
   align,
   draftPlain,
@@ -207,6 +208,35 @@ test('a work with no 音義 takes the usual readings, to be reviewed', () => {
       ['將', 'jiāng', 'no 音義'],
       ['於', 'yú', 'no 音義'],
       ['夫', 'fú', 'no 音義'],
+    ],
+  );
+});
+
+test('a new draft keeps the reviewed readings that are still in place', () => {
+  const reading = (pos: number, char: string, pinyin: string, reviewed?: string) => ({
+    ...{ pos, char, pinyin, source: 'no 音義', note: '' },
+    ...(reviewed && { reviewed }),
+  });
+  const merged = keepReviewed(
+    { '1': [reading(2, '為', 'wéi'), reading(3, '行', 'xíng')] },
+    {
+      '1': [
+        reading(1, '葉', 'shè', 'a'),
+        reading(2, '為', 'wèi', 'a'),
+        reading(3, '行', 'háng'),
+        reading(4, '著', 'zhuó', 'a'),
+      ],
+      '2': [reading(0, '那', 'nà', 'a')],
+    },
+    new Map([['1', '迦葉為行者']]),
+  );
+  assert.deepEqual(Object.keys(merged), ['1']);
+  assert.deepEqual(
+    merged['1'].map((r) => [r.char, r.pinyin]),
+    [
+      ['葉', 'shè'],
+      ['為', 'wèi'],
+      ['行', 'xíng'],
     ],
   );
 });

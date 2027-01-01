@@ -530,7 +530,30 @@ function diamondSutra(): Scheme {
   };
 }
 
+// Senzaki's cases run in the Chinese order, but for the 37th and the 38th, which he exchanges. His
+// note on Mu closes the first.
+function mumonkan(): Scheme {
+  let unit = 0;
+  return {
+    start: /^## Joshu's Dog$/,
+    read(piece) {
+      if (piece.startsWith('## ')) {
+        unit++;
+        return { heading: true };
+      }
+      return /^(?:"Mu" is the negative symbol|See also:)/.test(piece)
+        ? { heading: true }
+        : { text: piece.replace(/ †/g, '') };
+    },
+    ref() {
+      const ref = `${{ 37: 38, 38: 37 }[unit] ?? unit}`;
+      return { ref, refUnit: ref };
+    },
+  };
+}
+
 const SCHEMES: Record<string, () => Scheme> = {
+  mumonkan,
   'diamond-sutra': diamondSutra,
   upanishads,
   'yoga-sutras': yogaSutras,
@@ -1115,6 +1138,27 @@ const ANCHORED: Record<string, Layout> = {
       ) ||
       (text.match(/\p{L}/gu)?.length ?? 0) < 3,
     corrected: true,
+  },
+  // The titles between its sections are Keene's.
+  hojoki: {
+    start: /^The flow of the river/,
+    end: /^TRANSLATED BY/,
+    apparatus: (text) => !/[.?!]”?$/.test(text),
+  },
+  // A scan, with its page heads and Sansom's footnotes left out by the anchors. He leaves out
+  // sections 16, 34, 91, 118, 124, 144, 218-220 and 222-224, and the anchors give the Japanese
+  // edition's section where his numbers run off it, in 16-18, 77 and 193.
+  'essays-in-idleness': {
+    start: /^To while away/,
+    clean: (raw) =>
+      raw
+        .replace(/^(?:\d ?){1,3}[.,]? ?[-—]+(?: ?—)? ?(?=[“‘]?\p{Lu})/u, '')
+        .replace(/([“‘(]) +/g, '$1')
+        .replace(/ +(?=[,.;:?!)”’])/g, ''),
+    apparatus: () => false,
+    hyphenated: true,
+    corrected: true,
+    alone: true,
   },
   bodhicaryavatara: {
     start: /^Reverently bowing/,

@@ -5,6 +5,7 @@ import { loadEdition } from './editions.js';
 import { loadGanjoor } from './ganjoor.js';
 import { loadGita } from './gita.js';
 import { gitaVerses } from './gita-verses.js';
+import { loadJapanese } from './japanese.js';
 import { meditationsChapters } from './meditations.js';
 import { loadPerseus } from './perseus.js';
 import { loadSefaria } from './sefaria.js';
@@ -48,6 +49,8 @@ export function loadSource(work: Work, cacheDir: string): Promise<SourceText> {
       return loadCbeta(id, cacheDir);
     case 'tibetan':
       return loadTibetan(id, cacheDir);
+    case 'japanese':
+      return loadJapanese(id, cacheDir);
     case 'gita':
       return loadGita(cacheDir);
     case 'edition':

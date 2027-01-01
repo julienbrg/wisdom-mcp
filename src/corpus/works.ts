@@ -11,6 +11,7 @@ type OriginalSource =
   | 'sanskrit'
   | 'cbeta'
   | 'tibetan'
+  | 'japanese'
   | 'english';
 
 export interface Work {
@@ -1554,5 +1555,41 @@ export const PILOT_WORKS: Work[] = [
     year: 1928,
     source: 'https://archive.org/details/dli.ministry.06735',
     original: 'tibetan',
+  },
+  {
+    id: 'mumonkan',
+    author: 'Wumen Huikai',
+    title: 'The Gateless Gate (Mumonkan)',
+    originalTitle: '無門關',
+    originalLanguage: 'lzh',
+    tradition: 'japanese',
+    translator: 'Nyogen Senzaki and Paul Reps',
+    year: 1934,
+    source: 'https://en.wikisource.org/wiki/The_Gateless_Gate',
+    original: 'cbeta',
+  },
+  {
+    id: 'essays-in-idleness',
+    author: 'Yoshida Kenkō',
+    title: 'Essays in Idleness (Tsurezuregusa)',
+    originalTitle: '徒然草',
+    originalLanguage: 'ja',
+    tradition: 'japanese',
+    translator: 'G. B. Sansom',
+    year: 1911,
+    source: 'https://archive.org/details/in.ernet.dli.2015.69047',
+    original: 'japanese',
+  },
+  {
+    id: 'hojoki',
+    author: 'Kamo no Chōmei',
+    title: 'An Account of My Hut (Hōjōki)',
+    originalTitle: '方丈記',
+    originalLanguage: 'ja',
+    tradition: 'japanese',
+    translator: 'Donald Keene',
+    year: 1955,
+    source: 'https://en.wikisource.org/wiki/Anthology_of_Japanese_Literature/An_Account_of_My_Hut',
+    original: 'japanese',
   },
 ];

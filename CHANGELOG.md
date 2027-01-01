@@ -49,6 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Three classical Japanese works can now be searched and quoted, each with its original: the Gateless Gate (Nyogen Senzaki and Paul Reps) in Chinese from CBETA with reviewed pinyin, the Essays in Idleness (G. B. Sansom) from Japanese Wikisource, and An Account of My Hut (Donald Keene) from Aozora Bunko. The licence of each is stored with it. The corpus grows to 135 texts and 205,479 passages.
+- One retrieval situation per work added with them in `test/eval/situations.json`, three in all.
 - Six Mahayana and Tibetan works can now be searched and quoted, each with its original: the Diamond Sutra (William Gemmell) in Chinese from CBETA, the Heart Sutra (F. Max Müller), the Lotus Sutra (H. Kern) and the Bodhicaryavatara (L. D. Barnett, abridged) in Sanskrit from GRETIL, and the Tibetan Book of the Dead and the life of Milarepa (Kazi Dawa-Samdup and W. Y. Evans-Wentz) in Tibetan from Tibetan Wikipedia. The licence of each is stored with it. The corpus grows to 132 texts and 203,401 passages.
 - One retrieval situation per work added with them in `test/eval/situations.json`, six in all.
 - Ten Vedic, Vedanta, Yoga and Tantra works can now be searched and quoted, each with its Sanskrit original: the Isa, Katha and Kena Upanishads (Swami Paramananda), selected Rig Veda hymns (Ralph T. H. Griffith), the Yoga Sutras and the Crest Jewel of Wisdom (Charles Johnston), the Vivekachudamani (Swami Madhavananda), the Ashtavakra Gita (Lala Baijnath), the Vedanta-Sutras with Shankara's and with Ramanuja's commentary (George Thibaut), and the Mahanirvana Tantra and The Serpent Power (Arthur Avalon; of the latter, only the verses). The originals come from GRETIL, Sanskrit Wikisource, Muktabodha and a scan of 1924, with the licence of each stored. The corpus grows to 126 texts and 194,201 passages.
@@ -114,6 +116,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `pnpm readings:draft` keeps reviewed readings of characters it doesn't draft itself; it dropped them from the Diamond Sutra's file.
 - A large, small or raised letter in a Sefaria verse no longer splits its word in two, as in Ecclesiastes 7:1 and 12:13 (`ט֥ וֹב`).
 - `pnpm readings:draft` placed every 音義 note after a character outside the Basic Multilingual Plane one character too far, which gave 65 Zhuangzi occurrences the wrong reading; they are redrafted.
 - The Tao Te Ching `PART II.` heading is now imported as apparatus instead of a passage in chapter 37, so `read_passages` no longer appends it to that chapter's translation.

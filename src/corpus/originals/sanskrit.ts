@@ -70,6 +70,12 @@ export function stanzas(markup: string): Units {
   );
 }
 
+/** The digits that mark an accent are dropped, but not the one of a lengthened "ī3m̐". */
+export const unaccented = (markup: string): Units =>
+  [...stanzas(markup)].map(
+    ([unit, body]) => [unit, body.replace(/(?<=\p{L}\p{M}*)[13](?!m̐)/gu, '')] as const,
+  );
+
 /**
  * The verses of the Mahanirvana Tantra, set between rules with a commentary on them after each. A
  * slash stands for the candrabindu. Two verses have lost their number, each before the next one, and
@@ -182,10 +188,7 @@ const WORKS: Record<string, Page[]> = {
       units: headed,
     },
   ],
-  // The digits mark an accent, as the signs left out do.
-  'rig-veda-hymns': [
-    gretil('Rgveda-edAufrecht', (body) => stanzas(body.replace(/(?<=\p{L})[13](?!m̐)/gu, ''))),
-  ],
+  'rig-veda-hymns': [gretil('Rgveda-edAufrecht', unaccented)],
 };
 
 function digits(devanagari: string): number {

@@ -7,6 +7,7 @@ const MAX_WORDS = 6000;
 const ENGLISH = 'en';
 
 const LANGUAGES: Record<string, string> = {
+  ae: 'Avestan',
   lzh: 'Classical Chinese',
   pli: 'Pali',
   san: 'Sanskrit',

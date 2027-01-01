@@ -1668,6 +1668,18 @@ export const PILOT_WORKS: Work[] = [
     original: 'gilgamesh',
   },
   {
+    id: 'gathas',
+    author: 'Zarathustra (attributed)',
+    title: 'The Gathas',
+    originalTitle: 'Gāθā',
+    originalLanguage: 'ae',
+    tradition: 'ancient-near-east',
+    translator: 'L. H. Mills',
+    year: 1887,
+    source: 'https://archive.org/details/zendavesta03darm',
+    original: 'edition',
+  },
+  {
     id: 'havamal',
     author: 'Anonymous',
     title: 'Hávamál (Sayings of the High One)',

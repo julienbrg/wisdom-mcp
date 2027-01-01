@@ -965,6 +965,32 @@ test('gilgamesh: whole sentences of the translation, by the lines of the two tab
   );
 });
 
+test('anchored: the Gathas, without the marks of the notes or the numbers of the stanzas', () => {
+  const blocks = [
+    'THE GATHA(A) AHUNAVAITI(I).',
+    '1. Accustomed to instruct the masses',
+    'i. Unto you the Soul of \nthe Kine cried aloud: \nby 1 whom did ye \nfashion me ? (my \nhope of welfare 5 )!',
+    '2 The Pahlavi',
+    'herds) asked of Right¬ \neousness 1 : Zarathurtra 3 * !',
+  ];
+  assert.deepEqual(
+    anchored('gathas', blocks, [
+      ['Yasna 29.1', 'Unto you'],
+      ['Yasna 29.2', 'herds) asked'],
+    ]).map((s) => [s.ref, s.text]),
+    [
+      [null, 'THE GATHA(A) AHUNAVAITI(I).'],
+      [null, 'Accustomed to instruct the masses'],
+      [
+        'Yasna 29.1',
+        'Unto you the Soul of \nthe Kine cried aloud: \nby whom did ye \nfashion me? (my \nhope of welfare)!',
+      ],
+      [null, '2 The Pahlavi'],
+      ['Yasna 29.2', 'herds) asked of Righteousness: Zarathustra!'],
+    ],
+  );
+});
+
 test('anchored: the Emerald Tablet and its commentary, without their titles', () => {
   const blocks = [
     'The Smaragdine Table',

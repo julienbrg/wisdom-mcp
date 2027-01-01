@@ -1223,6 +1223,22 @@ const ANCHORED: Record<string, Layout> = {
     clean: (raw) => raw.replace(/^\d+\.\s+/, '').replace(/ +\| +/g, ' '),
     apparatus: (text) => !LOWER.test(text),
   },
+  // A scan. Mills's arguments and notes have no anchor, and the marks of the notes are left out of
+  // the stanzas.
+  gathas: {
+    start: /^THE GATHA\(A\) AHUNAVAITI/,
+    clean: (raw) => {
+      const text = raw.replace(/^(?:Y\. XLIX, 12 1|Y\. L, 1|\d{1,2}(?: \d)?|io?)\s?\.\s+/, '');
+      if (/^[\d*] |\bY\. [XVIL]+,|\bPahl|\bNer\.|\bverse \d+[;,.)]/.test(text)) return raw;
+      return text
+        .replace(/\s*(?:[®°*\\]|\d+)(?=[\s;:!?,.)*]|$)/g, '')
+        .replace(/ +(?=[;:!?,.)])/g, '');
+    },
+    apparatus: () => false,
+    hyphenated: true,
+    corrected: true,
+    alone: true,
+  },
   // The titles between its sections are Keene's.
   hojoki: {
     start: /^The flow of the river/,

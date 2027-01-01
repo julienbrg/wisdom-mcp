@@ -49,6 +49,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- The Hermetic texts and the Gospel of Thomas can now be searched and quoted, each with its original: the Corpus Hermeticum and the Asclepius (G. R. S. Mead) in Greek from the editions of Parthey and Reitzenstein and in Latin from Hildebrand's, the Emerald Tablet with the commentary of Hortulanus (the English of 1597) in the Latin of 1541, and the Gospel of Thomas (Mark M. Mattison) in Coptic from Coptic Scriptorium, with a romanization. The licence of each is stored with it. The corpus grows to 138 texts and 209,745 passages.
+- An original can have another language than its work, as the Latin Asclepius has among Greek treatises, and `read_passages` names it.
+- One retrieval situation per work added with them in `test/eval/situations.json`, three in all.
 - Three classical Japanese works can now be searched and quoted, each with its original: the Gateless Gate (Nyogen Senzaki and Paul Reps) in Chinese from CBETA with reviewed pinyin, the Essays in Idleness (G. B. Sansom) from Japanese Wikisource, and An Account of My Hut (Donald Keene) from Aozora Bunko. The licence of each is stored with it. The corpus grows to 135 texts and 205,479 passages.
 - One retrieval situation per work added with them in `test/eval/situations.json`, three in all.
 - Six Mahayana and Tibetan works can now be searched and quoted, each with its original: the Diamond Sutra (William Gemmell) in Chinese from CBETA, the Heart Sutra (F. Max Müller), the Lotus Sutra (H. Kern) and the Bodhicaryavatara (L. D. Barnett, abridged) in Sanskrit from GRETIL, and the Tibetan Book of the Dead and the life of Milarepa (Kazi Dawa-Samdup and W. Y. Evans-Wentz) in Tibetan from Tibetan Wikipedia. The licence of each is stored with it. The corpus grows to 132 texts and 203,401 passages.

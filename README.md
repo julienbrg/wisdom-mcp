@@ -35,7 +35,7 @@ Settings come from `.env` and the environment, which takes precedence, and are v
 | `PORT`                  | `3000`                  | HTTP port, bound to `127.0.0.1`                           |
 | `PUBLIC_URL`            | `http://localhost:3000` | Public origin; the only host and origin allowed on `/mcp` |
 | `DATABASE_PATH`         | `./data/app.db`         | SQLite file                                               |
-| `CORPUS_CACHE`          | `./data/cache`          | Downloaded texts used by the corpus import                |
+| `CORPUS_CACHE`          | `./data/cache`          | Downloaded texts and cached index results                 |
 | `MISTRAL_API_KEY`       |                         | Mistral API key for keywords and embeddings               |
 | `EMBEDDING_MODEL`       | `mistral-embed`         | Embedding model (1,024 dimensions)                        |
 | `KEYWORDS_MODEL`        | `ministral-8b-latest`   | Model that writes search keywords                         |
@@ -322,7 +322,7 @@ To fix or add a reading, edit the entry: set `pinyin`, remove `todo`, add `"revi
 pnpm corpus:index
 ```
 
-This writes search keywords for each quotable passage, rebuilds the keyword index and embeds the passages, using `MISTRAL_API_KEY`. Results are cached in `CORPUS_CACHE` by passage text, so run it again after every import at no extra cost.
+This writes search keywords for each quotable passage, rebuilds the keyword index and embeds the passages, using `MISTRAL_API_KEY`. Results are cached by passage text in `index.db`, in `CORPUS_CACHE`, as each batch arrives: a stopped run resumes where it left off, and running it again after an import only pays for new or changed passages. Indexing the full corpus takes about 1.5 GB of memory.
 
 ## Tools
 

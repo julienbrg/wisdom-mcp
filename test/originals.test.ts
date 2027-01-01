@@ -441,7 +441,12 @@ test('cbeta: the sutra without its title, translator, notes or added spell', () 
 test('cbeta: the cases of the Gateless Gate by number, then the one Amban adds', () => {
   const division = (title: string, text: string) =>
     `<cb:div type="other"><cb:mulu level="1">${title}</cb:mulu><head>${title}</head>${text}</cb:div>`;
-  const cases = Array.from({ length: 48 }, (_, i) => division(`題${i + 1}`, `<p>則${i + 1}</p>`));
+  const cases = Array.from({ length: 48 }, (_, i) =>
+    division(
+      `題${i + 1}`,
+      `<p>則${i + 1}</p><lg><l>頌</l></lg>${i === 47 ? '<p>從上佛祖</p>' : ''}`,
+    ),
+  );
   const xml = `<body><cb:div type="xu"><cb:mulu>序</cb:mulu><p>佛語心</p></cb:div>
 ${division('目錄', '<p>趙州狗子</p>')}${cases.join('\n')}
 <cb:div type="w">${division('禪箴', '<p>循規</p>')}</cb:div>
@@ -449,8 +454,8 @@ ${division('目錄', '<p>趙州狗子</p>')}${cases.join('\n')}
 ${division('第四十九則語', '<p>經云</p><lg><l>語火是燈，</l><l>一問即承。</l></lg>')}<p>舊板</p></cb:div></body>`;
   const units = koans(xml);
   assert.equal(units.length, 49);
-  assert.deepEqual(units[0], ['1', '則1']);
-  assert.deepEqual(units[47], ['48', '則48']);
+  assert.deepEqual(units[0], ['1', '則1\n頌']);
+  assert.deepEqual(units[47], ['48', '則48\n頌']);
   assert.deepEqual(units[48], ['49', '無門老禪\n經云\n語火是燈，\n一問即承。']);
 });
 

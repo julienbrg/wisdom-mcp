@@ -16,7 +16,10 @@ const text = (xml: string) =>
 export const cbetaText = (xml: string) =>
   text(body(xml).replace(/<(cb:div) type="w">[\s\S]*?<\/\1>/g, ''));
 
-/** The 48 cases that follow the contents, and the 49th that Amban adds, with the letter before it. */
+/**
+ * The 48 cases that follow the contents, each up to its verse since Wumen's postface runs on from
+ * the last, and the 49th that Amban adds, with the letter before it.
+ */
 export function koans(xml: string): [unit: string, body: string][] {
   const divisions = body(xml)
     .split(/(?=<cb:div )/)
@@ -25,7 +28,7 @@ export function koans(xml: string): [unit: string, body: string][] {
   const first = titled('目錄') + 1;
   const added = titled('第四十九則語');
   return [
-    ...divisions.slice(first, first + 48),
+    ...divisions.slice(first, first + 48).map((d) => d.replace(/<\/lg>[^]*$/, '</lg>')),
     divisions.slice(added - 1, added + 1).join(''),
   ].map((d, i) => [`${i + 1}`, text(d)]);
 }

@@ -82,6 +82,14 @@ test('pinyin lists polyphones that have no reading', () => {
   assert.throws(() => toPinyin('知者樂水', [ref(1, '樂', 'yào')]), /reading at 1 is for 樂/);
 });
 
+test('an original in another language than its work gets no transcription of the work', () => {
+  const originals = [
+    { refUnit: '2.1', body: 'Πᾶν' },
+    { refUnit: 'Asclepius 1', body: 'Deus', language: 'lat' },
+  ];
+  assert.deepEqual(transcribeOriginals('corpus-hermeticum', 'grc', originals), ['Pân', null]);
+});
+
 test('the Analects take their readings from data/pinyin/analects.json', () => {
   const body = '子曰：「學而時習之，不亦說乎？有朋自遠方來，不亦樂乎？人不知而不慍，不亦君子乎？」';
   assert.deepEqual(transcribeOriginals('analects', 'lzh', [{ refUnit: '1.1', body }]), [

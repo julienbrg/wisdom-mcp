@@ -88,6 +88,15 @@ test('cutWords cuts at a sentence boundary when asked', () => {
   assert.deepEqual(cutWords('short', 4, true), { text: 'short', cut: false });
 });
 
+test('read names the language of the original, not of the work', () => {
+  const db = seed();
+  db.prepare(
+    `insert into originals (work_id, ref_unit, language, body, source_url, license)
+     values ('ecc', '7.1', 'lat', 'Vanitas', 'https://archive.org/', 'Public domain')`,
+  ).run();
+  assert.match(new PassagesService(db).read(['ecc:1']).text, /Original language: Latin\./);
+});
+
 test('read cuts the aid translation first, then the original, within about 6,000 words', () => {
   const db = seed();
   const sentence = 'Vanity of vanities, saith the Preacher. ';

@@ -26,9 +26,14 @@ export function transcribe(language: string, text: string): string | null {
 export function transcribeOriginals(
   workId: string,
   language: string,
-  originals: { refUnit: string; body: string; parts?: { unit: string; body: string }[] }[],
+  originals: {
+    refUnit: string;
+    body: string;
+    language?: string;
+    parts?: { unit: string; body: string }[];
+  }[],
 ): (string | null)[] {
-  if (language !== 'lzh') return originals.map((o) => transcribe(language, o.body));
+  if (language !== 'lzh') return originals.map((o) => transcribe(o.language ?? language, o.body));
   const readings = loadReadings(workId);
   const missing: string[] = [];
   const pinyin = (unit: string, body: string) => {

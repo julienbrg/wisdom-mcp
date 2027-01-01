@@ -11,6 +11,8 @@ interface Page {
   link?: string;
   /** Kept in `data/originals`, as no text of the scan at `url` can be downloaded clean. */
   kept?: true;
+  /** Where it is not the work's. */
+  language?: string;
 }
 
 interface Edition {
@@ -348,7 +350,14 @@ export async function loadEdition(workId: string, cacheDir: string): Promise<Sou
   const ends = texts.map((t) => (end += t.length + 1));
   const units = [...cutText(workId, texts.join('\n'), cuts)].map(([unit, { body, from }]) => {
     const page = pages[ends.findIndex((e) => from < e)];
-    return [unit, { body: correct(unit, body, corrections), url: page.link ?? page.url }] as const;
+    return [
+      unit,
+      {
+        body: correct(unit, body, corrections),
+        url: page.link ?? page.url,
+        language: page.language,
+      },
+    ] as const;
   });
   return { license, units: new Map(units) };
 }

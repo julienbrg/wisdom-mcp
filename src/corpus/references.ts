@@ -513,7 +513,25 @@ function rigVeda(): Scheme {
   };
 }
 
+// Gemmell's chapters are the 32 the Chinese text is traditionally divided into, and his notes follow
+// each. He runs the third and the fourth together.
+function diamondSutra(): Scheme {
+  let unit = '';
+  let notes = false;
+  return {
+    start: /^\[Chapter 1\]$/,
+    read(piece) {
+      const head = piece.match(/^\[Chapter (\d+)(?: and (\d+))?\]$/);
+      if (head) [unit, notes] = [head[2] ? `${head[1]}-${head[2]}` : head[1], false];
+      notes ||= /^\[\d+\]/.test(piece);
+      return head || notes ? { heading: true } : { text: piece.replace(/\[\d+\]/g, '') };
+    },
+    ref: () => ({ ref: unit, refUnit: unit }),
+  };
+}
+
 const SCHEMES: Record<string, () => Scheme> = {
+  'diamond-sutra': diamondSutra,
   upanishads,
   'yoga-sutras': yogaSutras,
   'rig-veda-hymns': rigVeda,
@@ -1096,6 +1114,61 @@ const ANCHORED: Record<string, Layout> = {
         text,
       ) ||
       (text.match(/\p{L}/gu)?.length ?? 0) < 3,
+    corrected: true,
+  },
+  bodhicaryavatara: {
+    start: /^Reverently bowing/,
+    clean: (raw) => raw.replace(/\s+\(\d+\)|[ ]+(?=[;:!?,](?:\s|$))/g, ''),
+    apparatus: () => false,
+    hyphenated: true,
+    corrected: true,
+    alone: true,
+  },
+  // A scan in part, with its footnotes left out by the anchors. The verses of chapters 2 and 5 run
+  // one behind the Sanskrit's from verses 27 and 63 on, so the anchors give the Sanskrit's.
+  'lotus-sutra': {
+    start: /^Thus have I heard/,
+    clean: (raw) => raw.replace(/[*^]/g, '').replace(/ +(?=[;:!?,.](?:\s|$))/g, ''),
+    apparatus: () => false,
+    hyphenated: true,
+    corrected: true,
+    alone: true,
+  },
+  // A scan, with its page heads and footnotes left out by the anchors.
+  'bardo-thodol': {
+    start: /^To the Divine Body of Truth/,
+    clean: (raw) =>
+      raw
+        .replace(/(?<=[.,;:]['’]?\]?)(?:[!?*®°"'‘+}:_]|\d)+(?=\s|$)/g, '')
+        .replace(/ +(?=[;:!?](?:\s|$))/g, ''),
+    apparatus: () => false,
+    hyphenated: true,
+    corrected: true,
+    alone: true,
+  },
+  // A scan, with its page heads and footnotes left out by the anchors.
+  milarepa: {
+    start: /^\[HEREIN\] I wish to narrate/,
+    clean: (raw) =>
+      raw
+        .replace(/^['‘]?\s*(?:\*+|[«“]+)+\s*(?=\S)/, (open) =>
+          /[«“]|\*\*|‘\s*\*/.test(open) ? '‘“' : '‘',
+        )
+        .replace(/(?<=(?:^|\s)[‘“]) +(?=\S)/g, '')
+        .replace(/(?<=[.,;:][’”]?\]?)(?:[!?*®°"'+}]|\d)+(?=\s|$)/g, '')
+        .replace(/ +(?=[;:!?](?:\s|$))/g, ''),
+    apparatus: () => false,
+    hyphenated: true,
+    corrected: true,
+    alone: true,
+  },
+  'heart-sutra': {
+    start: /^Adoration to the Omniscient/,
+    clean: (raw) => raw.replace(/ +(?=[;:!?](?:\s|$))/g, ''),
+    apparatus: (text) =>
+      !LOWER.test(text) ||
+      /^(?:\* L|\^ |P R A G|\(What is left out)|(?:LARGER|SMALLER) /.test(text),
+    hyphenated: true,
     corrected: true,
   },
   // A scan, with its page heads and the pieces of its footnotes left out by the anchors.

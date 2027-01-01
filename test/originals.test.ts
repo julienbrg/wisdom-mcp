@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { cbetaText } from '../dist/corpus/originals/cbeta.js';
 import { parseChapter } from '../dist/corpus/originals/ebible.js';
 import { poemText } from '../dist/corpus/originals/ganjoor.js';
 import { verseUnits } from '../dist/corpus/originals/gita.js';
@@ -11,7 +12,13 @@ import { meditationsChapters } from '../dist/corpus/originals/meditations.js';
 import { group, parseCards, parseStephanus, parseTei } from '../dist/corpus/originals/perseus.js';
 import { correct } from '../dist/corpus/originals/corrections.js';
 import { divided, shankarabhashya, sribhashyaText } from '../dist/corpus/originals/bhashya.js';
-import { loadSanskrit, numbered, stanzas, unaccented } from '../dist/corpus/originals/sanskrit.js';
+import {
+  loadSanskrit,
+  numbered,
+  paragraphs,
+  stanzas,
+  unaccented,
+} from '../dist/corpus/originals/sanskrit.js';
 import { scanText } from '../dist/corpus/originals/scans.js';
 import { cleanVerse } from '../dist/corpus/originals/sefaria.js';
 import { sirachVerses } from '../dist/corpus/originals/sirach.js';
@@ -332,6 +339,22 @@ test('sanskrit: units that end with their number', () => {
   );
 });
 
+test('sanskrit: the paragraphs of each chapter, between its numbered verses', () => {
+  const tei =
+    '<p>Saddhp_2: upāyakauśalyaparivartaḥ |</p><p>atha khalu <hi>bhagavān</hi> (<hi rend="bold">Vaidya 21</hi>)</p>' +
+    '<lg><l>aprameyā mahāvīrā /</l><l>loke // Saddhp_2.1 //</l></lg><p>punaḥ</p>' +
+    '<p>Saddhp_21: dhāraṇīparivartaḥ |\natha khalu</p>';
+  assert.deepEqual(
+    [...paragraphs(tei)],
+    [
+      ['2 §1', 'atha khalu bhagavān'],
+      ['2.1', 'aprameyā mahāvīrā |\nloke'],
+      ['2 §2', 'punaḥ'],
+      ['21 §1', 'atha khalu'],
+    ],
+  );
+});
+
 test('sanskrit: stanzas by their id, without accents', () => {
   const tei = `<lg xml:id="RV_1.001.02"><l n="1.001.02a">a<orig>̱</orig>gniḥ pūrve |</l>
     <l n="1.001.02c">sa devām̐ eha ||</l></lg><note><lg><l>agniḥ</l></lg></note>`;
@@ -406,4 +429,10 @@ test('divided: a text cut at the opening words of its units, all of them in orde
     ],
   );
   assert.throws(() => divided('a b', [['1', 'x']]), /1: "x" not found/);
+});
+
+test('cbeta: the sutra without its title, translator, notes or added spell', () => {
+  const xml = `<text><body><cb:juan><cb:jhead>金剛經</cb:jhead></cb:juan><byline>鳩摩羅什譯</byline>
+<p>如是我聞：<note>案</note>「一時，\n佛在</p><p>舍衛國。」</p><cb:div type="w"><p>真言</p></cb:div></body></text>`;
+  assert.equal(cbetaText(xml).replace(/\s/g, ''), '如是我聞：「一時，佛在舍衛國。」');
 });

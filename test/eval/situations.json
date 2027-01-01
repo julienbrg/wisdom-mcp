@@ -1149,5 +1149,35 @@
       "serpent-power:3339",
       "serpent-power:3363"
     ]
+  },
+  {
+    "id": "giving-and-keeping-score",
+    "situation": "I volunteer and give a lot, and I catch myself keeping score of how much good I do.",
+    "relevant": ["diamond-sutra:182", "diamond-sutra:414", "diamond-sutra:479"]
+  },
+  {
+    "id": "nothing-solid-in-me",
+    "situation": "When I look closely, my feelings, my thoughts, even who I am seem to have nothing solid behind them, and it scares me.",
+    "relevant": ["heart-sutra:31", "heart-sutra:33", "heart-sutra:38"]
+  },
+  {
+    "id": "white-lie-to-my-children",
+    "situation": "I tricked my children with a promise to get them out of danger. Was it wrong to lie to them?",
+    "relevant": ["lotus-sutra:807", "lotus-sutra:809", "lotus-sutra:810"]
+  },
+  {
+    "id": "angry-at-who-hurts-me",
+    "situation": "Someone keeps hurting me and I am furious. How do I not hate them back?",
+    "relevant": ["bodhicaryavatara:206", "bodhicaryavatara:212", "bodhicaryavatara:213"]
+  },
+  {
+    "id": "beside-my-dying-father",
+    "situation": "I am sitting with my father who is dying. What can I say to him?",
+    "relevant": ["bardo-thodol:1055", "bardo-thodol:957", "bardo-thodol:923"]
+  },
+  {
+    "id": "i-did-great-harm",
+    "situation": "I did terrible harm to people when I was young. Can I still become a good person?",
+    "relevant": ["milarepa:723", "milarepa:1818", "milarepa:1957"]
   }
 ]

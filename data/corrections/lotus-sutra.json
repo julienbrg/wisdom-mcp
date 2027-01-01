@@ -1,0 +1,7646 @@
+{
+ "*": [
+  [
+   "Afita",
+   "Agita"
+  ],
+  [
+   "Aita",
+   "Agita"
+  ],
+  [
+   "Asankhyeyas",
+   "Asaṅkhyeyas"
+  ],
+  [
+   "Avalokitcrvara",
+   "Avalokitesvara"
+  ],
+  [
+   "Avalokiteivara",
+   "Avalokitesvara"
+  ],
+  [
+   "Avalokitejvara",
+   "Avalokitesvara"
+  ],
+  [
+   "Avalokitevara",
+   "Avalokitesvara"
+  ],
+  [
+   "Bhaishayara",
+   "Bhaishagyarâga"
+  ],
+  [
+   "Bhaishayaria",
+   "Bhaishagyarâga"
+  ],
+  [
+   "DharmaparyAya",
+   "Dharmaparyâya"
+  ],
+  [
+   "Dharmaparyaya",
+   "Dharmaparyâya"
+  ],
+  [
+   "Dharmaparydya",
+   "Dharmaparyâya"
+  ],
+  [
+   "Dharmaparyiya",
+   "Dharmaparyâya"
+  ],
+  [
+   "Dharmaparylya",
+   "Dharmaparyâya"
+  ],
+  [
+   "Gayd",
+   "Gayâ"
+  ],
+  [
+   "JEon",
+   "Æon"
+  ],
+  [
+   "Mafishakas",
+   "Mañgûshakas"
+  ],
+  [
+   "MahAsattva",
+   "Mahâsattva"
+  ],
+  [
+   "MahAsattvas",
+   "Mahâsattvas"
+  ],
+  [
+   "Mahasattva",
+   "Mahâsattva"
+  ],
+  [
+   "Mahdsattvas",
+   "Mahâsattvas"
+  ],
+  [
+   "Mahisattva",
+   "Mahâsattva"
+  ],
+  [
+   "Mahisattvas",
+   "Mahâsattvas"
+  ],
+  [
+   "Mahsattva",
+   "Mahâsattva"
+  ],
+  [
+   "Mahsattvas",
+   "Mahâsattvas"
+  ],
+  [
+   "MandAravas",
+   "Mandâravas"
+  ],
+  [
+   "Mandirava",
+   "Mandârava"
+  ],
+  [
+   "Mandiravas",
+   "Mandâravas"
+  ],
+  [
+   "MangMsrt",
+   "Mañgusrî"
+  ],
+  [
+   "Mangusrt",
+   "Mañgusrî"
+  ],
+  [
+   "Maurri",
+   "Mañgusrî"
+  ],
+  [
+   "Mira",
+   "Mâra"
+  ],
+  [
+   "Nigas",
+   "Nâgas"
+  ],
+  [
+   "Nirva",
+   "Nirvâna"
+  ],
+  [
+   "Padmasrf",
+   "Padmasrî"
+  ],
+  [
+   "Padmasri",
+   "Padmasrî"
+  ],
+  [
+   "Prabhfitaratna",
+   "Prabhûtaratna"
+  ],
+  [
+   "Prabhfltaratna",
+   "Prabhûtaratna"
+  ],
+  [
+   "Prabhfttaratna",
+   "Prabhûtaratna"
+  ],
+  [
+   "Prabhtitaratna",
+   "Prabhûtaratna"
+  ],
+  [
+   "SAtra",
+   "Sûtra"
+  ],
+  [
+   "SSkyamuni",
+   "Sâkyamuni"
+  ],
+  [
+   "SSriputra",
+   "Sâriputra"
+  ],
+  [
+   "Sahaworld",
+   "Saha-world"
+  ],
+  [
+   "Sarvartipasandarcana",
+   "Sarvarûpasandarsana"
+  ],
+  [
+   "Sarvasattvapriyadanrana",
+   "Sarvasattvapriyadarsana"
+  ],
+  [
+   "Sarvasattvapriyadarcana",
+   "Sarvasattvapriyadarsana"
+  ],
+  [
+   "Sarvasattvapriyadarrana",
+   "Sarvasattvapriyadarsana"
+  ],
+  [
+   "Sdtra",
+   "Sûtra"
+  ],
+  [
+   "Sendpati",
+   "Senâpati"
+  ],
+  [
+   "Sfitra",
+   "Sûtra"
+  ],
+  [
+   "Sfitras",
+   "Sûtras"
+  ],
+  [
+   "Sfltra",
+   "Sûtra"
+  ],
+  [
+   "Sfttra",
+   "Sûtra"
+  ],
+  [
+   "Sfttras",
+   "Sûtras"
+  ],
+  [
+   "Sikyamuni",
+   "Sâkyamuni"
+  ],
+  [
+   "Siriputra",
+   "Sâriputra"
+  ],
+  [
+   "Skyamuni",
+   "Sâkyamuni"
+  ],
+  [
+   "Stfipa",
+   "Stûpa"
+  ],
+  [
+   "Stflpa",
+   "Stûpa"
+  ],
+  [
+   "Stflpas",
+   "Stûpas"
+  ],
+  [
+   "Stilpas",
+   "Stûpas"
+  ],
+  [
+   "Stitras",
+   "Sûtras"
+  ],
+  [
+   "Stitrinta",
+   "Sûtrânta"
+  ],
+  [
+   "Sttipa",
+   "Stûpa"
+  ],
+  [
+   "Sttipas",
+   "Stûpas"
+  ],
+  [
+   "Subhavyfiha",
+   "Subhavyûha"
+  ],
+  [
+   "Subhavyflha",
+   "Subhavyûha"
+  ],
+  [
+   "Subhavytiha",
+   "Subhavyûha"
+  ],
+  [
+   "TatMgata",
+   "Tathâgata"
+  ],
+  [
+   "Tatgata",
+   "Tathâgata"
+  ],
+  [
+   "Tathfigatas",
+   "Tathâgatas"
+  ],
+  [
+   "Tathgata",
+   "Tathâgata"
+  ],
+  [
+   "Tathgatas",
+   "Tathâgatas"
+  ],
+  [
+   "Vimaladattd",
+   "Vimaladattâ"
+  ],
+  [
+   "Virata",
+   "Viraga"
+  ],
+  [
+   "iEons",
+   "Æons"
+  ],
+  [
+   "yoanas",
+   "yoganas"
+  ]
+ ],
+ "332": [
+  [
+   "6 of",
+   "of"
+  ],
+  [
+   "Tath&gatas;",
+   "Tathâgatas;"
+  ],
+  [
+   "Bddhisattvas,",
+   "Bodhisattvas,"
+  ],
+  [
+   "R&hula,",
+   "Râhula,"
+  ],
+  [
+   "Yarodhari,",
+   "Yasodharâ,"
+  ],
+  [
+   "Mah&praApati 3,",
+   "Mahâpragâpatî,"
+  ],
+  [
+   "RAhula;",
+   "Râhula;"
+  ],
+  [
+   "SubhAti,",
+   "Subhûti,"
+  ],
+  [
+   "Pllraa Maitrdyatputra,",
+   "Pûrna Maitrâyanîputra,"
+  ],
+  [
+   "Upananda 1,",
+   "Upananda,"
+  ]
+ ],
+ "336": [
+  [
+   "Mah£sattva Simha.",
+   "Mahâsattva Simha,"
+  ],
+  [
+   "Mah sattvaMaitreya,",
+   "Mahâsattva Maitreya,"
+  ],
+  [
+   "Padmasrl,",
+   "Padmasrî,"
+  ],
+  [
+   "Pftr#a>6andra, Mahdvikrdmin, Trailokavikr£min, Anantavikrimin, Mah£pratibh£na, Satatasamit&bhiyukta, Dharaldhara 8,",
+   "Pûrnakandra, Mahâvikrâmin, Trailokavikrâmin, Anantavikrâmin, Mahâpratibhâna, Satatasamitâbhiyukta, Dharanîdhara,"
+  ],
+  [
+   "Pradinarftra, Ratnaandra,",
+   "Pradânasûra, Ratnakandra,"
+  ],
+  [
+   "royal 2;",
+   "royal;"
+  ],
+  [
+   "I have followed … myriad. Mahâsattva Magusr,",
+   "Mahâsattva! Mañgusrî,"
+  ]
+ ],
+ "337": [
+  [
+   "Mahejvara,",
+   "Mahesvara,"
+  ],
+  [
+   "tavara",
+   "Îsvara"
+  ],
+  [
+   "Vairavaa;",
+   "Vaisravana"
+  ],
+  [
+   "Virpâksha,",
+   "Virûpâksha,"
+  ],
+  [
+   "Virfid/fcaka,",
+   "Virûdhaka,"
+  ],
+  [
+   "Samantkgandha",
+   "Samantagandha"
+  ],
+  [
+   "Sftrya",
+   "Sûrya"
+  ],
+  [
+   ".Sakra,",
+   "Sakra,"
+  ],
+  [
+   "Dharawldhara;",
+   "Dharanîdhara;"
+  ],
+  [
+   "Sftryagarbha,",
+   "Sûryagarbha,"
+  ],
+  [
+   "Vieshamati, Vardhamcinamati, Amoghadarrin, Susawsthita, Suvikr&ntavikrâmin,",
+   "Viseshamati, Vardhamânamati, Amoghadarsin, Susamsthita, Suvikrântavikrâmin,"
+  ],
+  [
+   "Susdrthav&ha,",
+   "Susârthavâha,"
+  ],
+  [
+   "Bhadrapdla,",
+   "Bhadrapâla,"
+  ],
+  [
+   "Bhadrap&la,",
+   "Bhadrapâla,"
+  ]
+ ],
+ "339": [
+  [
+   "Vaidehl.",
+   "Vaidehî."
+  ],
+  [
+   "A&taatru,",
+   "Agâtasatru,"
+  ],
+  [
+   "Maharddhipr£pta,",
+   "Maharddhiprâpta,"
+  ],
+  [
+   "Mahiteas, Mah&k£ya, Mah&pfiraa,",
+   "Mahâtegas, Mahâkâya, Mahâpûrna,"
+  ],
+  [
+   "ko/is of Garudas,",
+   "kotis of Garudas,"
+  ],
+  [
+   "R£hu;",
+   "Râhu;"
+  ],
+  [
+   "Kharaskandha, Vemaitri 2,",
+   "Kharaskandha Vemakitri,"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "In chap. XXIV he occurs as Bodhisattva Mahâsattva Dharanndhara. Brahma",
+   "Brahma"
+  ]
+ ],
+ "340": [
+  [
+   "MawHshakas 4,",
+   "Mañgûshakas,"
+  ],
+  [
+   "Manddravas 4",
+   "Mandâravas"
+  ],
+  [
+   "Exposition/",
+   "Exposition,'"
+  ],
+  [
+   "Dharmapary&ya 3",
+   "Dharmaparyâya"
+  ]
+ ],
+ "344": [
+  [
+   "Mand&rava, or rather … or dewdrop. removed,",
+   "removed,"
+  ]
+ ],
+ "345": [
+  [
+   "N&gas,",
+   "Nâgas,"
+  ]
+ ],
+ "346": [
+  [
+   "Mahfisattvas",
+   "Mahâsattvas"
+  ],
+  [
+   "Avki",
+   "Avîki"
+  ]
+ ],
+ "349": [
+  [
+   "MangMsrl,",
+   "Mañgusrî,"
+  ],
+  [
+   "Ma«£unri,",
+   "Mañgusrî,"
+  ]
+ ],
+ "350": [
+  [
+   "Ma%urrt,",
+   "Mañgusrî,"
+  ]
+ ],
+ "351": [
+  [
+   "Maftfiurt,",
+   "Mañgusrî,"
+  ]
+ ],
+ "355": [
+  [
+   "Avl£i",
+   "Avîki"
+  ],
+  [
+   "5. (The",
+   "(The"
+  ]
+ ],
+ "357": [
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "2 many",
+   "many"
+  ]
+ ],
+ "358": [
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "362": [
+  [
+   "Prajv&sam&ndn, var. lect. … having 'instruisent.' accomplished",
+   "accomplished"
+  ]
+ ],
+ "363": [
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Ma#fughosha,",
+   "Mañgughosha,"
+  ]
+ ],
+ "364": [
+  [
+   "ko/is,",
+   "kotis,"
+  ]
+ ],
+ "365": [
+  [
+   "stones 1,",
+   "stones,"
+  ]
+ ],
+ "370": [
+  [
+   "The text has … to convey. others",
+   "others"
+  ]
+ ],
+ "371": [
+  [
+   "Tathdgatas.",
+   "Tathâgatas."
+  ]
+ ],
+ "372": [
+  [
+   "Maflgurri,",
+   "Mañgusrî,"
+  ]
+ ],
+ "379": [
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "383": [
+  [
+   "sons of the Gina.",
+   "sons of the Gina"
+  ]
+ ],
+ "386": [
+  [
+   "(&ryas);",
+   "(Aryas);"
+  ]
+ ],
+ "409": [
+  [
+   "2 be",
+   "be"
+  ],
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ],
+  [
+   "Tath&gata, &c,",
+   "Tathâgata, &c,"
+  ],
+  [
+   "Tath£gata",
+   "Tathâgata"
+  ],
+  [
+   "Tathdgatas,",
+   "Tathâgatas,"
+  ],
+  [
+   "Tath&gatas 1,",
+   "Tathâgatas,"
+  ],
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ]
+ ],
+ "411": [
+  [
+   "The rendering of … Sanskrit vipratyantkaka. I",
+   "I"
+  ]
+ ],
+ "412": [
+  [
+   "Tathigatas,",
+   "Tathâgatas,"
+  ]
+ ],
+ "413": [
+  [
+   "svay",
+   "sway"
+  ]
+ ],
+ "422": [
+  [
+   "Yaaskma,",
+   "Yasaskâma,"
+  ],
+  [
+   "Yasaskima,",
+   "Yasaskâma,"
+  ],
+  [
+   "Bodhisvattva Mah&sattva",
+   "Bodhisattva Mahâsattva"
+  ]
+ ],
+ "423": [
+  [
+   "' the",
+   "'the"
+  ],
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ]
+ ],
+ "424": [
+  [
+   "Ma#£uyri,",
+   "Mañgusrî,"
+  ]
+ ],
+ "425": [
+  [
+   "the Gina. of",
+   "the Gina of"
+  ]
+ ],
+ "426": [
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "428": [
+  [
+   "Stitra,",
+   "Sûtra,"
+  ]
+ ],
+ "439": [
+  [
+   "de- voted",
+   "devoted"
+  ]
+ ],
+ "441": [
+  [
+   "mighty 1 Afandr&rka-",
+   "mighty"
+  ]
+ ],
+ "442": [
+  [
+   "The text has … means unlikely dlpa",
+   "Kandrârkadîpa,"
+  ]
+ ],
+ "446": [
+  [
+   "Gins,",
+   "Gina"
+  ]
+ ],
+ "447": [
+  [
+   "Ganas,",
+   "Ginas,"
+  ],
+  [
+   "Nirvda;",
+   "Nirvâna;"
+  ]
+ ],
+ "449": [
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "This name is … has A\"andrapradipa. seers,",
+   "seers,"
+  ]
+ ],
+ "450": [
+  [
+   "Nirv&tfa",
+   "Nirvâna"
+  ]
+ ],
+ "451": [
+  [
+   "Nirvdwa",
+   "Nirvâna"
+  ],
+  [
+   "' Be",
+   "Be"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "452": [
+  [
+   "Vimal&granetra.'",
+   "Vimalâgranetra."
+  ],
+  [
+   "Gna",
+   "Gina"
+  ],
+  [
+   "Srigarbha,",
+   "Srîgarbha,"
+  ],
+  [
+   "' The",
+   "The"
+  ]
+ ],
+ "453": [
+  [
+   "ko/is.",
+   "kotis."
+  ]
+ ],
+ "455": [
+  [
+   "- expounded",
+   "expounded"
+  ]
+ ],
+ "456": [
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "513": [
+  [
+   "Tath£gatas,",
+   "Tathâgatas,"
+  ],
+  [
+   ".Sâriputra,",
+   "Sâriputra,"
+  ],
+  [
+   ".Sariputra,",
+   "Sâriputra,"
+  ],
+  [
+   "The TathSgatas,",
+   "The Tathâgatas,"
+  ],
+  [
+   "emancipations 4;",
+   "emancipations;"
+  ],
+  [
+   "Bodhi 3;",
+   "Bodhi;"
+  ],
+  [
+   "conditions 2;",
+   "conditions;"
+  ],
+  [
+   "powers 1;",
+   "powers;"
+  ],
+  [
+   ".5£riputra,",
+   "Sâriputra,"
+  ],
+  [
+   "The'TathSgatas,",
+   "The Tathâgatas,"
+  ]
+ ],
+ "517": [
+  [
+   "Tathigata, and",
+   "Tathâgata, and"
+  ],
+  [
+   "S&riputra, are",
+   "Sâriputra, are"
+  ],
+  [
+   "Tathigata knows.",
+   "Tathâgata knows."
+  ],
+  [
+   "Tathigata those",
+   "Tathâgata those"
+  ],
+  [
+   "Tathigata, S&riputra,",
+   "Tathâgata, Sâriputra,"
+  ],
+  [
+   ".Sâriputra.",
+   "Sâriputra."
+  ],
+  [
+   "Vimoksha, vimukti, for … 2, 27. wonderful,",
+   "wonderful,"
+  ]
+ ],
+ "522": [
+  [
+   "Eons,",
+   "Æons,"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "526": [
+  [
+   "(ina-knowledge",
+   "Gina-knowledge"
+  ]
+ ],
+ "527": [
+  [
+   ".Sirisuta,",
+   "Sârisuta,"
+  ]
+ ],
+ "531": [
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "534": [
+  [
+   "JEonSy",
+   "Æons,"
+  ]
+ ],
+ "536": [
+  [
+   "Cinas",
+   "Ginas"
+  ]
+ ],
+ "537": [
+  [
+   "£ina",
+   "Gina"
+  ],
+  [
+   ".Sâriputra,",
+   "Sâriputra,"
+  ]
+ ],
+ "538": [
+  [
+   "Nirvda 1,",
+   "Nirvâna,"
+  ]
+ ],
+ "539": [
+  [
+   "vehicles 2.",
+   "vehicles."
+  ]
+ ],
+ "540": [
+  [
+   "Pratyeka-",
+   "Pratyekabuddhas,"
+  ],
+  [
+   "A\"«ita-Kau»inya,",
+   "gñâta-Kaundinya,"
+  ]
+ ],
+ "542": [
+  [
+   "Nirv£»a.",
+   "Nirvâna."
+  ],
+  [
+   "it/",
+   "it.'"
+  ],
+  [
+   "Tath&gatas?",
+   "Tathâgatas"
+  ],
+  [
+   "The word y&na … course.' buddhas, all",
+   "all"
+  ]
+ ],
+ "543": [
+  [
+   "Tathdgatas.",
+   "Tathâgatas."
+  ],
+  [
+   "Tathfgata",
+   "Tathâgata"
+  ],
+  [
+   "Tathdgatas/",
+   "Tathâgatas.'"
+  ],
+  [
+   "Tath&gata?",
+   "Tathâgata?"
+  ],
+  [
+   ".Sâriputra,",
+   "Sâriputra,"
+  ]
+ ],
+ "544": [
+  [
+   ".Sâriputra",
+   "Sâriputra"
+  ]
+ ],
+ "545": [
+  [
+   "meditations/",
+   "meditations."
+  ]
+ ],
+ "546": [
+  [
+   "enlightenenlightenment",
+   "enlightenment"
+  ]
+ ],
+ "552": [
+  [
+   "of Gina.",
+   "of Gina"
+  ]
+ ],
+ "555": [
+  [
+   ".S&riputra,",
+   "Sâriputra,?"
+  ],
+  [
+   "6riputra;",
+   "Sâriputra;"
+  ],
+  [
+   ".5$riputra",
+   "Sâriputra"
+  ]
+ ],
+ "556": [
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   ".5$riputra",
+   "Sâriputra"
+  ]
+ ],
+ "557": [
+  [
+   ".Sâriputra",
+   "Sâriputra"
+  ]
+ ],
+ "558": [
+  [
+   "£inas!",
+   "Ginas!"
+  ]
+ ],
+ "559": [
+  [
+   "6riputra;",
+   "Sâriputra;"
+  ],
+  [
+   "iSSriputra:",
+   "Sâriputra"
+  ]
+ ],
+ "570": [
+  [
+   ".Sâriputra,",
+   "Sâriputra,"
+  ],
+  [
+   "Tathâgata-knowledge 1;",
+   "Tathâgata-knowledge;"
+  ],
+  [
+   "Tathdgata-knowledge;",
+   "Tathâgata-knowledge;"
+  ],
+  [
+   "6riputra,",
+   "Sâriputra,"
+  ]
+ ],
+ "588": [
+  [
+   "SAtras.",
+   "Sûtras."
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "thei rduty",
+   "their duty"
+  ]
+ ],
+ "596": [
+  [
+   "The text has: … synonymous terms. reaching",
+   "reaching"
+  ]
+ ],
+ "597": [
+  [
+   "teaching 1.",
+   "teaching."
+  ]
+ ],
+ "599": [
+  [
+   ",S£riputra,",
+   "Sâriputra,"
+  ]
+ ],
+ "600": [
+  [
+   "2 reveal",
+   "reveal"
+  ]
+ ],
+ "601": [
+  [
+   ".SSri 3,",
+   "Sâri,"
+  ]
+ ],
+ "606": [
+  [
+   "Salica, one of … excellent duta. 63.",
+   "63."
+  ]
+ ],
+ "631": [
+  [
+   "Tathdgatas,",
+   "Tathâgatas,"
+  ]
+ ],
+ "634": [
+  [
+   "drums 2;",
+   "drums;"
+  ],
+  [
+   "(?) or",
+   "or"
+  ]
+ ],
+ "637": [
+  [
+   "Two words are … leurs mains.' flower,",
+   "flower,"
+  ]
+ ],
+ "664": [
+  [
+   "word 1,",
+   "word,"
+  ]
+ ],
+ "665": [
+  [
+   "fruits/",
+   "fruits."
+  ]
+ ],
+ "668": [
+  [
+   "Solitaries 2,",
+   "Solitaries,"
+  ],
+  [
+   "Siiri,",
+   "Sâri,"
+  ]
+ ],
+ "669": [
+  [
+   "Nirv£#a",
+   "Nirvâna"
+  ],
+  [
+   "moving 3,",
+   "moving,"
+  ]
+ ],
+ "673": [
+  [
+   "In chap. VII … Tath&gata Mahibhjnandn&bhibhfi. stage",
+   "stage"
+  ]
+ ],
+ "681": [
+  [
+   "l a",
+   "a"
+  ]
+ ],
+ "682": [
+  [
+   "Æons;",
+   "Æons"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "685": [
+  [
+   "(Dharmar-a);",
+   "(Dharmarâga);"
+  ]
+ ],
+ "686": [
+  [
+   ".S&riputra,",
+   "Sâriputra,"
+  ]
+ ],
+ "687": [
+  [
+   "depravities 2,",
+   "depravities,"
+  ]
+ ],
+ "689": [
+  [
+   "The five kashdyas … variously given. by",
+   "by"
+  ]
+ ],
+ "735": [
+  [
+   "S&riputra",
+   "Sâriputra"
+  ]
+ ],
+ "737": [
+  [
+   "1 of",
+   "of"
+  ]
+ ],
+ "739": [
+  [
+   "Rather, call.",
+   ""
+  ]
+ ],
+ "743": [
+  [
+   "knowledge! '",
+   "knowledge!'"
+  ],
+  [
+   "I am",
+   "'I am"
+  ]
+ ],
+ "745": [
+  [
+   "(inas,",
+   "Ginas,"
+  ]
+ ],
+ "746": [
+  [
+   "£inas",
+   "Ginas"
+  ],
+  [
+   "mysteriously 1;",
+   "mysteriously;"
+  ]
+ ],
+ "747": [
+  [
+   "Nirv£«a,",
+   "Nirvâna,"
+  ],
+  [
+   "heretics 1;",
+   "heretics;"
+  ],
+  [
+   "Sandhiya; the Chinese … la convenance.' 11.",
+   "11."
+  ]
+ ],
+ "750": [
+  [
+   "Nirv&#a)",
+   "Nirvâna)"
+  ],
+  [
+   "2 have",
+   "have"
+  ]
+ ],
+ "751": [
+  [
+   "M&ra,",
+   "Mâra,"
+  ]
+ ],
+ "754": [
+  [
+   "ko/is,",
+   "kotis,"
+  ],
+  [
+   "Or, thoughts; one … for ma£-£itt£nL ments,",
+   "ments,"
+  ]
+ ],
+ "755": [
+  [
+   "£inas",
+   "Ginas"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "l the",
+   "the"
+  ]
+ ],
+ "758": [
+  [
+   "Miras",
+   "Mâras"
+  ],
+  [
+   "Mâra;",
+   "Mâra"
+  ]
+ ],
+ "760": [
+  [
+   "2 rousing",
+   "rousing"
+  ],
+  [
+   "Tathigata,",
+   "Tathâgata,"
+  ]
+ ],
+ "761": [
+  [
+   ".Sâriputra, I",
+   "Sâriputra, I"
+  ],
+  [
+   ".Sâriputra,",
+   "Sâriputra,"
+  ]
+ ],
+ "763": [
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "•Sâriputra,",
+   "Sâriputra,"
+  ],
+  [
+   "Sandh&ya. Burnoufs rendering … 37, below. people,",
+   "people,"
+  ]
+ ],
+ "764": [
+  [
+   "com-",
+   "commandments."
+  ],
+  [
+   "S&riputra,",
+   "Sâriputra,"
+  ]
+ ],
+ "765": [
+  [
+   "Sfitrdnta,",
+   "Sûtrânta,"
+  ],
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ],
+  [
+   ">S£riputra,",
+   "Sâriputra,"
+  ],
+  [
+   ".Sâriputra,",
+   "Sâriputra,"
+  ],
+  [
+   "mandments. Thou,",
+   "Thou,"
+  ]
+ ],
+ "766": [
+  [
+   "men 2,",
+   "men,"
+  ],
+  [
+   "Padmaprabha 1,",
+   "Padmaprabha,"
+  ],
+  [
+   "Tathigatas,",
+   "Tathâgatas,"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "-#£ons,",
+   "Æons,"
+  ],
+  [
+   ".S&riputra,",
+   "Sâriputra,"
+  ]
+ ],
+ "768": [
+  [
+   "men 1;",
+   "men;"
+  ],
+  [
+   "Tath&gata",
+   "Tathâgata"
+  ],
+  [
+   ".Sâriputra,",
+   "Sâriputra,"
+  ],
+  [
+   "The supreme tamer … is often At",
+   "At"
+  ]
+ ],
+ "769": [
+  [
+   "Tath&gata",
+   "Tathâgata"
+  ],
+  [
+   ".Sâriputra,",
+   "Sâriputra,"
+  ],
+  [
+   "vehicles 2.",
+   "vehicles."
+  ],
+  [
+   "S$riputra,",
+   "Sâriputra,"
+  ]
+ ],
+ "770": [
+  [
+   ".Sâriputra,",
+   "Sâriputra,"
+  ],
+  [
+   "S$riputra,",
+   "Sâriputra,"
+  ],
+  [
+   "e. ornamented",
+   "ornamented"
+  ],
+  [
+   "t .S&riputra,",
+   "Sâriputra,"
+  ],
+  [
+   "(i. ornamented",
+   "(i.e. ornamented"
+  ]
+ ],
+ "771": [
+  [
+   ".S&riputra,",
+   "Sâriputra,"
+  ]
+ ],
+ "774": [
+  [
+   "Tathigata",
+   "Tathâgata"
+  ],
+  [
+   ",S&riputra,",
+   "Sâriputra,"
+  ],
+  [
+   "S&riputra,",
+   "Sâriputra,"
+  ],
+  [
+   "Tath&gatas",
+   "Tathâgatas"
+  ],
+  [
+   "lotuses 1.",
+   "lotuses."
+  ],
+  [
+   "Cf. the threefold … 47, 2. Bodhisattvas",
+   "Bodhisattvas"
+  ]
+ ],
+ "775": [
+  [
+   "Dhmipariptiraa 2",
+   "Dhritiparipûrna"
+  ],
+  [
+   "Tath&gata",
+   "Tathâgata"
+  ],
+  [
+   "S3riputra,",
+   "Sâriputra,"
+  ]
+ ],
+ "776": [
+  [
+   "Tathigata Padmav/Vshabhavikr&min",
+   "Tathâgata Padmavrishabhavikrâmin"
+  ],
+  [
+   ".S&riputra,",
+   "Sâriputra,"
+  ],
+  [
+   "Tathdgata Padmawzshabhavikrimin, Satriputra,",
+   "Tathâgata Padmavrishabhavikrâmin, Sâriputra,"
+  ],
+  [
+   "&c/",
+   "&c."
+  ],
+  [
+   "Padmavrzshabhavikr&min,",
+   "Padmavrishabhavikrâmin,"
+  ],
+  [
+   "TathAgata",
+   "Tathâgata"
+  ],
+  [
+   "Dhmipariptiraa,",
+   "Dhritiparipûrna,"
+  ],
+  [
+   "Nirv4#a. '",
+   "Nirvâna."
+  ]
+ ],
+ "778": [
+  [
+   "kalpas 1.",
+   "kalpas."
+  ],
+  [
+   "Dhr/'ti, perseverance, endurance. Dhr/'tiparipur«a is, full of perseverance or endurance. extinction,",
+   "extinction,"
+  ]
+ ],
+ "780": [
+  [
+   "beings 2.",
+   "beings."
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Tathigata",
+   "Tathâgata"
+  ],
+  [
+   "S&ri,",
+   "Sâri,"
+  ]
+ ],
+ "781": [
+  [
+   "8 strenuous",
+   "strenuous"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "782": [
+  [
+   "Viraja,",
+   "Viraga,"
+  ],
+  [
+   "Eon",
+   "Æon"
+  ]
+ ],
+ "787": [
+  [
+   "Upddayitvd, i.e. Pdli … specious enough. the",
+   "the"
+  ]
+ ],
+ "789": [
+  [
+   "£ina",
+   "Gina"
+  ]
+ ],
+ "790": [
+  [
+   "Eons",
+   "Æons"
+  ],
+  [
+   "TathAgata",
+   "Tathâgata"
+  ]
+ ],
+ "792": [
+  [
+   "S&ri,",
+   "Sâri,"
+  ]
+ ],
+ "793": [
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Sahimpati,",
+   "Sahâmpati,"
+  ],
+  [
+   ".SSriputras",
+   "Sâriputra's"
+  ],
+  [
+   "GaiWas,",
+   "Garudas,"
+  ],
+  [
+   "N&gas,",
+   "Nâgas,"
+  ]
+ ],
+ "801": [
+  [
+   "6aikshas",
+   "Saikshas,"
+  ]
+ ],
+ "803": [
+  [
+   "I.e. of those … 2, 27. said",
+   "said"
+  ]
+ ],
+ "806": [
+  [
+   "strong,and",
+   "strong, and"
+  ]
+ ],
+ "808": [
+  [
+   "bullock- carts",
+   "bullock-carts"
+  ]
+ ],
+ "815": [
+  [
+   "Buddha- vehicle",
+   "Buddha-vehicle"
+  ]
+ ],
+ "902": [
+  [
+   "side 1;",
+   "side;"
+  ]
+ ],
+ "907": [
+  [
+   "time 3,",
+   "time,"
+  ],
+  [
+   "earth 2,",
+   "earth,"
+  ]
+ ],
+ "909": [
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "912": [
+  [
+   "1 his",
+   "his"
+  ],
+  [
+   "In the darkness … the sun. 131.",
+   "131."
+  ]
+ ],
+ "914": [
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "916": [
+  [
+   "ion,",
+   "Æon,"
+  ],
+  [
+   ".S&riputra,",
+   "Sâriputra,"
+  ]
+ ],
+ "917": [
+  [
+   "Stitra",
+   "Sûtra"
+  ],
+  [
+   ".S&riputra,",
+   "Sâriputra,"
+  ]
+ ],
+ "919": [
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "920": [
+  [
+   "kind-hearted,",
+   "kindhearted,"
+  ]
+ ],
+ "921": [
+  [
+   "expqund",
+   "expound"
+  ],
+  [
+   "Ap£ya, properly 'going away, disappearance/ the reverse of updya, 'approaching.' 140.",
+   "140."
+  ]
+ ],
+ "925": [
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "928": [
+  [
+   "Tath&gata",
+   "Tathâgata"
+  ]
+ ],
+ "980": [
+  [
+   "8 the",
+   "the"
+  ],
+  [
+   "de- spondency 2",
+   "despondency?"
+  ],
+  [
+   "punishment 1;",
+   "punishment;"
+  ]
+ ],
+ "983": [
+  [
+   "MS, bhavanta enaw (var. lect. evaw) purusham ãyishur man",
+   "man"
+  ]
+ ],
+ "984": [
+  [
+   "1 in",
+   "in"
+  ],
+  [
+   "rich mans dwelling",
+   "rich man's dwelling"
+  ]
+ ],
+ "986": [
+  [
+   "The MSS. vary … and boards. price",
+   "price"
+  ]
+ ],
+ "987": [
+  [
+   "straw 2.",
+   "straw."
+  ]
+ ],
+ "990": [
+  [
+   "MSS. ya££a nidh&tavyam; we have to read yatra n°. owner",
+   "owner"
+  ]
+ ],
+ "994": [
+  [
+   "Nirvd#a",
+   "Nirvâna"
+  ],
+  [
+   "Nirvda",
+   "Nirvâna"
+  ],
+  [
+   "fee 8.",
+   "fee."
+  ],
+  [
+   "Nirvia",
+   "Nirvâna"
+  ]
+ ],
+ "996": [
+  [
+   "Divasamudrd, implying the … the day. reason",
+   "reason"
+  ]
+ ],
+ "1011": [
+  [
+   "father s mansion",
+   "father's mansion"
+  ]
+ ],
+ "1107": [
+  [
+   "Tathdgata,",
+   "Tathâgata,"
+  ]
+ ],
+ "1161": [
+  [
+   "mothers womb",
+   "mother's womb"
+  ]
+ ],
+ "1170": [
+  [
+   "moon l,",
+   "moon,"
+  ],
+  [
+   "Tath&gata",
+   "Tathâgata"
+  ]
+ ],
+ "1172": [
+  [
+   "2 for",
+   "for"
+  ]
+ ],
+ "1173": [
+  [
+   "Tath&gatas,",
+   "Tathâgatas,"
+  ],
+  [
+   "it 3,",
+   "it,"
+  ]
+ ],
+ "1179": [
+  [
+   "Pratyekaina (i.e.",
+   "Pratyekagina (i."
+  ],
+  [
+   "1 is",
+   "is"
+  ]
+ ],
+ "1184": [
+  [
+   "Of-all-colours-flavours-and-cases 1,",
+   "Of-all-colours-flavours-and-cases,"
+  ],
+  [
+   "Prawdmadhyavyavasthdndt Pratyekaina uiyate. the",
+   "the"
+  ]
+ ],
+ "1187": [
+  [
+   "toils 2.",
+   "toils."
+  ],
+  [
+   "' because",
+   "because"
+  ]
+ ],
+ "1191": [
+  [
+   "Nirviwa 3,",
+   "Nirvâna,"
+  ]
+ ],
+ "1194": [
+  [
+   "l Nirv&#a",
+   "Nirvâna"
+  ],
+  [
+   "In other words, … say, ivanmukti. laws",
+   "laws"
+  ]
+ ],
+ "1200": [
+  [
+   "track 2;",
+   "track;"
+  ]
+ ],
+ "1204": [
+  [
+   "Or, perhaps, without … such discrepancies. self",
+   "thyself"
+  ]
+ ],
+ "1206": [
+  [
+   "Nirv&a,",
+   "Nirvâna,"
+  ],
+  [
+   "but the Gina.",
+   "but the Gina"
+  ]
+ ],
+ "1207": [
+  [
+   "Nirv&#a",
+   "Nirvâna"
+  ]
+ ],
+ "1208": [
+  [
+   "finiteness 2;",
+   "finiteness;"
+  ],
+  [
+   "(Pdramitfis),",
+   "(Pâramitâs),"
+  ]
+ ],
+ "1209": [
+  [
+   "Nirvi/za,",
+   "Nirvâna,"
+  ]
+ ],
+ "1210": [
+  [
+   "Sangrahas 4,",
+   "Sangrahas,"
+  ],
+  [
+   "Brahmavihdras 8",
+   "Brahmavihâras"
+  ]
+ ],
+ "1214": [
+  [
+   "plantain 1,",
+   "plantain,"
+  ],
+  [
+   "Commonly called sangrahavastuni, … l. 1. that",
+   "that"
+  ]
+ ],
+ "1218": [
+  [
+   "Nirv£#a.",
+   "Nirvâna."
+  ]
+ ],
+ "1220": [
+  [
+   "Sarvadharm&n sam&(ft)£ khhny&(n) … respect is problematical.",
+   "Nirvâna."
+  ]
+ ],
+ "1292": [
+  [
+   "yognas",
+   "yoganas"
+  ]
+ ],
+ "1363": [
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "1367": [
+  [
+   "Lord Lord",
+   "Lord"
+  ]
+ ],
+ "1397": [
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "1416": [
+  [
+   "demo nswere",
+   "demons were"
+  ]
+ ],
+ "1433": [
+  [
+   "certainty 1.",
+   "certainty."
+  ]
+ ],
+ "1434": [
+  [
+   "meditation 2,",
+   "meditation,"
+  ]
+ ],
+ "1435": [
+  [
+   "kotis 4,",
+   "kotis,"
+  ],
+  [
+   "3 amply",
+   "amply"
+  ]
+ ],
+ "1439": [
+  [
+   "2 hundred",
+   "hundred"
+  ],
+  [
+   "l in",
+   "in"
+  ],
+  [
+   "One would expect … preferable reading. dhar",
+   "maparyâya"
+  ]
+ ],
+ "1441": [
+  [
+   "Honour",
+   "honour"
+  ],
+  [
+   "transmitted Buddha- knowledge",
+   "transmitted Buddha-knowledge"
+  ],
+  [
+   "honour these sixteen",
+   "Honour these sixteen"
+  ]
+ ],
+ "1443": [
+  [
+   "Shash/S/» shash/i (var. … into account. who",
+   "who"
+  ]
+ ],
+ "1444": [
+  [
+   "2 of",
+   "of"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "1445": [
+  [
+   "8 Abhirati",
+   "Abhirati"
+  ]
+ ],
+ "1448": [
+  [
+   "Lokadhdtu; it appears … are meant. the",
+   "the"
+  ]
+ ],
+ "1461": [
+  [
+   "livingbeings",
+   "living beings"
+  ]
+ ],
+ "1462": [
+  [
+   "carsin",
+   "cars in"
+  ]
+ ],
+ "1478": [
+  [
+   "absorbedin",
+   "absorbed in"
+  ]
+ ],
+ "1595": [
+  [
+   "Tath&gatas,",
+   "Tathâgatas,"
+  ],
+  [
+   "Lord s feet,",
+   "Lord's feet,"
+  ],
+  [
+   "pure-heartedness 3,",
+   "pure-heartedness,"
+  ],
+  [
+   "2 with",
+   "with"
+  ],
+  [
+   "Maitr!ya#t,",
+   "Maitrâyanî,"
+  ],
+  [
+   "Pfir#a,",
+   "Pûrna,"
+  ],
+  [
+   "1 of",
+   "of"
+  ],
+  [
+   "sinfulness",
+   "skilfulness,"
+  ]
+ ],
+ "1598": [
+  [
+   "Nirâmishakittena. Nirâmisha is … VI, 49. do,",
+   "do,"
+  ]
+ ],
+ "1603": [
+  [
+   "well- trained",
+   "well-trained"
+  ]
+ ],
+ "1678": [
+  [
+   "enlightenment'.",
+   "enlightenment."
+  ]
+ ],
+ "1680": [
+  [
+   "Eons, Eons",
+   "Æons,"
+  ],
+  [
+   "Tathigata,",
+   "Tathâgata,"
+  ],
+  [
+   "SigaravaradharabuddhivikrtjTitAbhia,",
+   "Sâgaravaradharabuddhivikrîditâbhigña,"
+  ],
+  [
+   "Manq£%asabdibhigaigita.",
+   "Manogñasabdâbhigargita."
+  ],
+  [
+   "Anavan&mita-vaiayanta",
+   "Anavanâmita-vaigayanta"
+  ],
+  [
+   "superabundant",
+   "superabundant."
+  ],
+  [
+   "Ganges 2.",
+   "Ganges."
+  ],
+  [
+   "of ko/is",
+   "of kotis"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "S&garavaradharabuddhivikrWit£bhi£«a",
+   "Sâgaravaradharabuddhivikrîditâbhigña"
+  ],
+  [
+   "Tathigata",
+   "Tathâgata"
+  ]
+ ],
+ "1682": [
+  [
+   "Tath4gata Sagaravaradharabuddhivikrlt4bh#a,",
+   "Tathâgata Sâgaravaradharabuddhivikrîditâbhigña,"
+  ],
+  [
+   "ko/is of Buddhas,",
+   "kotis of Buddhas,"
+  ],
+  [
+   "./Eons",
+   "Æons"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "According to the … Buddhako/inayutajata sahasr&m. the",
+   "the"
+  ]
+ ],
+ "1683": [
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "£ina,",
+   "Gina,"
+  ]
+ ],
+ "1684": [
+  [
+   "Anavanat& Vaiayantl",
+   "Anavanatâ Vaigayantî"
+  ],
+  [
+   "S&garabuddhidhfirin AbhiAprApta,",
+   "Sâgarabuddhidhârin Abhigñâprâpta,"
+  ]
+ ],
+ "1686": [
+  [
+   "£ina",
+   "Gina"
+  ]
+ ],
+ "1687": [
+  [
+   "£ina.",
+   "Gina."
+  ],
+  [
+   "1 of",
+   "of"
+  ]
+ ],
+ "1688": [
+  [
+   "8 to",
+   "to"
+  ],
+  [
+   "Tathdgata DharmagahandbhyudgatarSa 2,",
+   "Tathâgata Dharmagahanâbhyudgatarâga,"
+  ]
+ ],
+ "1692": [
+  [
+   "Prawidhdna. past,",
+   "past,"
+  ]
+ ],
+ "1706": [
+  [
+   "1 of",
+   "of"
+  ]
+ ],
+ "1707": [
+  [
+   "2 become",
+   "become"
+  ]
+ ],
+ "1709": [
+  [
+   "TathAgata,",
+   "Tathâgata,"
+  ]
+ ],
+ "1729": [
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ],
+  [
+   "Bhaisha-yara,",
+   "Bhaishagyarâga,"
+  ],
+  [
+   "Sugata.'",
+   "Sugata."
+  ],
+  [
+   "TathAgata? '",
+   "Tathâgata?"
+  ],
+  [
+   "Garurfas,",
+   "Garudas,"
+  ],
+  [
+   "Ndgas,",
+   "Nâgas,"
+  ],
+  [
+   "Bhaisha/yarAa,",
+   "Bhaishagyarâga,"
+  ],
+  [
+   "Bhaisha-gyar&ga.",
+   "Bhaishagyarâga"
+  ],
+  [
+   "Mah&sattvas",
+   "Mahâsattvas"
+  ]
+ ],
+ "1730": [
+  [
+   "NirvAa",
+   "Nirvâna"
+  ],
+  [
+   "Tathâgata 2,",
+   "Tathâgata,"
+  ],
+  [
+   "1 in",
+   "in"
+  ],
+  [
+   "Nirvâ'na,",
+   "Nirvâna,"
+  ]
+ ],
+ "1731": [
+  [
+   "Sdtrdnta,",
+   "Sûtrânta,"
+  ]
+ ],
+ "1733": [
+  [
+   "Tathâgata-bhuta; a var. … the Tathâgata. food,",
+   "food,"
+  ]
+ ],
+ "1737": [
+  [
+   "Stitra 2.",
+   "Sûtra."
+  ]
+ ],
+ "1738": [
+  [
+   "8 has",
+   "has"
+  ]
+ ],
+ "1739": [
+  [
+   "Stitra.",
+   "Sûtra."
+  ]
+ ],
+ "1743": [
+  [
+   "I. e. the preacher or catechiser. with",
+   "with"
+  ]
+ ],
+ "1744": [
+  [
+   "Stitra",
+   "Sûtra"
+  ],
+  [
+   "£inas",
+   "Ginas"
+  ]
+ ],
+ "1746": [
+  [
+   "Stitra.",
+   "Sûtra."
+  ]
+ ],
+ "1748": [
+  [
+   "Stitra,",
+   "Sûtra,"
+  ]
+ ],
+ "1752": [
+  [
+   "Stitra,",
+   "Sûtra,"
+  ],
+  [
+   "vEons,",
+   "Æons,"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "1753": [
+  [
+   "TathAgata;",
+   "Tathâgata;"
+  ],
+  [
+   "Bhaishafyaria,",
+   "Bhaishagyarâga,"
+  ],
+  [
+   "Bhaishayarâa,",
+   "Bhaishagyarâga,"
+  ],
+  [
+   "Bhaishafyarâa,",
+   "Bhaishagyarâga,"
+  ],
+  [
+   "Dharmapary&yas",
+   "Dharmaparyâyas"
+  ]
+ ],
+ "1755": [
+  [
+   "Bhaishayarifa,",
+   "Bhaishagyarâga,"
+  ],
+  [
+   "Stftpa,",
+   "Stûpa,"
+  ],
+  [
+   "Bhaisha yarSa,",
+   "Bhaishagyarâga,"
+  ]
+ ],
+ "1756": [
+  [
+   "vehicle If,",
+   "vehicle. If,"
+  ],
+  [
+   "BhaishayarAa,",
+   "Bhaishagyarâga,"
+  ],
+  [
+   "Mah&sattvas.",
+   "Mahâsattvas."
+  ],
+  [
+   "Tathdgatas,",
+   "Tathâgatas,"
+  ],
+  [
+   "Dharmapary&ya contains",
+   "Dharmaparyâya contains"
+  ],
+  [
+   "Dharmapary&ya,",
+   "Dharmaparyâya,"
+  ],
+  [
+   "Bhaishayar&a,",
+   "Bhaishagyarâga,"
+  ],
+  [
+   "Dharmapary£ya,",
+   "Dharmaparyâya,"
+  ],
+  [
+   "Mah&sattvas",
+   "Mahâsattvas"
+  ],
+  [
+   "Dharmapary&ya.",
+   "Dharmaparyâya."
+  ]
+ ],
+ "1757": [
+  [
+   "8 when",
+   "when"
+  ],
+  [
+   "h&ve",
+   "have"
+  ],
+  [
+   "Dharmapary&ya which",
+   "Dharmaparyâya which"
+  ],
+  [
+   "Bhaishafyar&a,",
+   "Bhaishagyarâga,"
+  ],
+  [
+   "him 2.",
+   "him."
+  ],
+  [
+   "Bhaishayar&fa,",
+   "Bhaishagyarâga,"
+  ],
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ]
+ ],
+ "1761": [
+  [
+   "Pratyukkarayishy&mi, literally, I … stanza 31. 17.",
+   "17."
+  ]
+ ],
+ "1767": [
+  [
+   "Cina,",
+   "Gina,"
+  ]
+ ],
+ "1768": [
+  [
+   "forbearence",
+   "forbearance"
+  ]
+ ],
+ "1771": [
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Viim£aya, decision, here … a Sutr&nta. kotis",
+   "kotis"
+  ]
+ ],
+ "1772": [
+  [
+   "Stitra",
+   "Sûtra"
+  ]
+ ],
+ "1776": [
+  [
+   "forgot 2.",
+   "forgot."
+  ]
+ ],
+ "1778": [
+  [
+   "Buddha 8.",
+   "Buddha."
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "j a",
+   "a"
+  ],
+  [
+   "j y whether",
+   "whether"
+  ]
+ ],
+ "1782": [
+  [
+   "[21] Q 35.",
+   "35."
+  ]
+ ],
+ "1799": [
+  [
+   "hourplates",
+   "hour-plates"
+  ],
+  [
+   "flowers 4,",
+   "flowers,"
+  ],
+  [
+   "3 successive",
+   "successive"
+  ],
+  [
+   "phenomenon 2,",
+   "phenomenon,"
+  ]
+ ],
+ "1804": [
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ],
+  [
+   ".Sâkyamuni!",
+   "Sâkyamuni!"
+  ],
+  [
+   "Mand&ra flowers 2.",
+   "Mandâra flowers."
+  ],
+  [
+   "Karketana-stone",
+   "Karketana-stone."
+  ],
+  [
+   "Musiragalva,",
+   "Musâragalva,"
+  ],
+  [
+   "Pushpagraha»ivedika horizon",
+   "horizon"
+  ]
+ ],
+ "1805": [
+  [
+   "Stûpa;",
+   "Stûpa"
+  ],
+  [
+   "Tath&gata",
+   "Tathâgata"
+  ],
+  [
+   "3 of",
+   "of"
+  ],
+  [
+   "substances, Mah&pratibh&na,",
+   "substances, Mahâpratibhâna,"
+  ],
+  [
+   "Mah&sattva,",
+   "Mahâsattva,"
+  ],
+  [
+   "Mah&pratibh&na,",
+   "Mahâpratibhâna,"
+  ],
+  [
+   "Mahdsattva Mahdpratibhdna,",
+   "Mahâsattva Mahâpratibhâna,"
+  ]
+ ],
+ "1808": [
+  [
+   "TathSgata,",
+   "Tathâgata,"
+  ],
+  [
+   "Mah&pratibh&na, the",
+   "Mahâpratibhâna, the"
+  ],
+  [
+   "Tath&- gata 8;",
+   "Tathâgata;"
+  ],
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ],
+  [
+   "Prabhdtaratna,",
+   "Prabhûtaratna,"
+  ],
+  [
+   "Mah&pratibh&na, that",
+   "Mahâpratibhâna, that"
+  ],
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ],
+  [
+   "Tath&gata",
+   "Tathâgata"
+  ],
+  [
+   "RatnavLmddha 2,",
+   "Ratnavisuddha,"
+  ],
+  [
+   "worlds Further",
+   "worlds. Further"
+  ],
+  [
+   "Mah&pratibh&na,",
+   "Mahâpratibhâna,"
+  ],
+  [
+   "Atmabhdva, also the very nature, the essential being. In",
+   "In"
+  ]
+ ],
+ "1811": [
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ],
+  [
+   "Prabhtltaratna,",
+   "Prabhûtaratna,"
+  ],
+  [
+   "Mahfipratibhina,",
+   "Mahâpratibhâna,"
+  ],
+  [
+   "Law 1.",
+   "Law."
+  ],
+  [
+   "preaching this Dharmapary&ya",
+   "preaching this Dharmaparyâya"
+  ],
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ],
+  [
+   "Asya Tath&gatatmabhavavigrahasya. it",
+   "it"
+  ]
+ ],
+ "1812": [
+  [
+   "MahApratibhAna,",
+   "Mahâpratibhâna,"
+  ],
+  [
+   "MahipratibhAna",
+   "Mahâpratibhâna"
+  ],
+  [
+   "aforementioned TathSgata.",
+   "afore-mentioned Tathâgata."
+  ],
+  [
+   "Mahfipratibh&na,",
+   "Mahâpratibhâna,"
+  ]
+ ],
+ "1813": [
+  [
+   "We shall see … in Buddhism. True",
+   "True"
+  ]
+ ],
+ "1815": [
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "1816": [
+  [
+   "Mand&rava",
+   "Mandârava"
+  ],
+  [
+   "Tathdgata,",
+   "Tathâgata,"
+  ],
+  [
+   ".Sâkyamuni,",
+   "Sâkyamuni,"
+  ],
+  [
+   "Tathdgatas,",
+   "Tathâgatas,"
+  ]
+ ],
+ "1817": [
+  [
+   "Tathigatas",
+   "Tathâgatas"
+  ]
+ ],
+ "1818": [
+  [
+   "Grzdhrakfl/a",
+   "Gridhrakûta"
+  ],
+  [
+   "1 by",
+   "by"
+  ]
+ ],
+ "1819": [
+  [
+   "Burnouf seems to … of °kotyo. him",
+   "him"
+  ]
+ ],
+ "1822": [
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ],
+  [
+   "Tath&gata",
+   "Tathâgata"
+  ]
+ ],
+ "1825": [
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "1826": [
+  [
+   "1 a",
+   "a"
+  ]
+ ],
+ "1827": [
+  [
+   "3 and",
+   "and"
+  ],
+  [
+   "2 the",
+   "the"
+  ],
+  [
+   "ko/is,",
+   "kotis,"
+  ]
+ ],
+ "1828": [
+  [
+   "4 for",
+   "for"
+  ]
+ ],
+ "1833": [
+  [
+   "Khoxitvi, Sansk. Ahuritvi … a creator. destined",
+   "destined"
+  ]
+ ],
+ "1840": [
+  [
+   "wandersthrough",
+   "wanders through"
+  ]
+ ],
+ "1851": [
+  [
+   "Brahma-world 1,",
+   "Brahma-world,"
+  ]
+ ],
+ "1855": [
+  [
+   "Stitra",
+   "Sûtra"
+  ]
+ ],
+ "1856": [
+  [
+   "2 and",
+   "and"
+  ]
+ ],
+ "1858": [
+  [
+   "Dharmaskandha, Pali Dhammakkhandha; … one monastery.' instructions",
+   "instructions"
+  ]
+ ],
+ "1871": [
+  [
+   "couch 1,",
+   "couch,"
+  ]
+ ],
+ "1873": [
+  [
+   "law 8.",
+   "law."
+  ],
+  [
+   "Dh&rmika 2,",
+   "Dhârmika,"
+  ]
+ ],
+ "1874": [
+  [
+   "Law 6.",
+   "Law."
+  ],
+  [
+   "Stitra",
+   "Sûtra"
+  ],
+  [
+   "Dharma 4.",
+   "Dharma."
+  ]
+ ],
+ "1875": [
+  [
+   "servant 6;",
+   "servant;"
+  ]
+ ],
+ "1876": [
+  [
+   "sake 8,",
+   "sake,"
+  ],
+  [
+   "7 for",
+   "for"
+  ]
+ ],
+ "1886": [
+  [
+   "hesitation 5,",
+   "hesitation,"
+  ],
+  [
+   "marks 4,",
+   "marks,"
+  ],
+  [
+   "(PHramit&s).",
+   "(Pâramitâs)."
+  ],
+  [
+   "monk 2,",
+   "monk,"
+  ]
+ ],
+ "1890": [
+  [
+   "Vaisradya; Burnouf, Lotus, p. 396; S. Hardy, Eastern Monachism, p. 291. properties,",
+   "properties,"
+  ]
+ ],
+ "1891": [
+  [
+   "Stitra,",
+   "Sûtra,"
+  ],
+  [
+   "Stitra",
+   "Sûtra"
+  ]
+ ],
+ "1892": [
+  [
+   "Ma£/un1>",
+   "Mañgusrî,"
+  ],
+  [
+   "GrzdhrakA/a",
+   "Gridhrakûta"
+  ],
+  [
+   "e. Ocean).",
+   "Ocean)."
+  ],
+  [
+   "Ma%urrt,",
+   "Mañgusrî,"
+  ],
+  [
+   "Ma#£urrt,",
+   "Mañgusrî,"
+  ],
+  [
+   "Pra£«&kti/a:",
+   "Pragñâkûta:"
+  ],
+  [
+   ".Sâkyamuni,",
+   "Sâkyamuni,"
+  ],
+  [
+   "Buddhafield",
+   "Buddha-field"
+  ],
+  [
+   "Praâkti/a,",
+   "Pragñâkûta,"
+  ]
+ ],
+ "1900": [
+  [
+   "happen,,",
+   "happen,"
+  ]
+ ],
+ "1946": [
+  [
+   "Ramisatasahasraparipftroadhvaa",
+   "Rasmisatasahasraparipûrnadhvaga"
+  ]
+ ],
+ "1947": [
+  [
+   "YarodharA,",
+   "Yasodharâ,"
+  ],
+  [
+   "Gautamt,",
+   "Gautami,"
+  ]
+ ],
+ "1949": [
+  [
+   "Dharmapary£ya",
+   "Dharmaparyâya"
+  ]
+ ],
+ "1950": [
+  [
+   "Dharmapary&ya,",
+   "Dharmaparyâya,"
+  ],
+  [
+   "lion s roar",
+   "lion's roar"
+  ],
+  [
+   "Dharmapary&ya.",
+   "Dharmaparyâya."
+  ]
+ ],
+ "1952": [
+  [
+   "Stitra.",
+   "Sûtra."
+  ]
+ ],
+ "1953": [
+  [
+   "1 at",
+   "at"
+  ]
+ ],
+ "1955": [
+  [
+   "ignorant 2.",
+   "ignorant."
+  ],
+  [
+   "' so",
+   "so"
+  ]
+ ],
+ "1958": [
+  [
+   "fictions 4.",
+   "fictions."
+  ],
+  [
+   "monks! — they",
+   "monks!—they"
+  ],
+  [
+   "and — shame",
+   "and—shame"
+  ],
+  [
+   "Tlrthikas 3,",
+   "Tîrthikas,"
+  ]
+ ],
+ "1962": [
+  [
+   "plagiarism 1.",
+   "plagiarism."
+  ],
+  [
+   "Ttrthik& vat ime bhikshu svini kivyani dejayu. Here 9.",
+   "9."
+  ]
+ ],
+ "1963": [
+  [
+   "kings peers",
+   "kings' peers"
+  ]
+ ],
+ "1964": [
+  [
+   "Tlrtha-doctrine 2.",
+   "Tîrtha-doctrine."
+  ]
+ ],
+ "1965": [
+  [
+   "enlightened 3,",
+   "enlightened,"
+  ]
+ ],
+ "1967": [
+  [
+   "1 4",
+   "I"
+  ]
+ ],
+ "1968": [
+  [
+   "6 do",
+   "do"
+  ]
+ ],
+ "1974": [
+  [
+   "Again a singular, anarthiko'smi. but",
+   "but"
+  ]
+ ],
+ "1975": [
+  [
+   "speech 1.",
+   "speech."
+  ]
+ ],
+ "1976": [
+  [
+   "abuses 2.",
+   "abuses."
+  ]
+ ],
+ "1977": [
+  [
+   "midst.",
+   "midst"
+  ]
+ ],
+ "1991": [
+  [
+   "Ma%usrl,",
+   "Mañgusrî,"
+  ],
+  [
+   "freely 6;",
+   "freely;"
+  ],
+  [
+   "K&ndkX&s,",
+   "Kândâlas,"
+  ],
+  [
+   "philosophy 4,",
+   "philosophy,"
+  ],
+  [
+   "spells 3,",
+   "spells,"
+  ],
+  [
+   "Aarakas, Parivrfiakas, Agtvakas 1, Nirgranthas 2,",
+   "Karakas, Parivrâgakas, Âgîvakas, Nirgranthas,"
+  ],
+  [
+   "Mangusrl,",
+   "Mañgusrî,"
+  ],
+  [
+   "Mahdsattva, Mañgusrî?",
+   "Mahâsattva, Mañgusrî?"
+  ],
+  [
+   "Mah&sattva.",
+   "Mahâsattva."
+  ],
+  [
+   "Mauri;",
+   "Mañgusrî;"
+  ],
+  [
+   "Ma&unl,",
+   "Mañgusrî,"
+  ],
+  [
+   "Mahdsattva, Ma£urrt,",
+   "Mahâsattva, Mañgusrî,"
+  ],
+  [
+   "Mah&sattva firm",
+   "Mahâsattva firm"
+  ],
+  [
+   "Maflgnsrl,",
+   "Mañgusrî,"
+  ],
+  [
+   "Maud,",
+   "Mañgusrî,"
+  ],
+  [
+   "is to promulgate this Dharmapary&ya",
+   "is to promulgate this Dharmaparyâya"
+  ],
+  [
+   "Mah&sattva,",
+   "Mahâsattva,"
+  ],
+  [
+   "Ma#£uyri,",
+   "Mañgusrî,"
+  ],
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ],
+  [
+   "Mah&sattvas to",
+   "Mahâsattvas to"
+  ],
+  [
+   "Mah&sattvas",
+   "Mahâsattvas"
+  ],
+  [
+   "CHAPTER XIII. PEACEFUL LIFE. Marl,",
+   "Mañgusrî,"
+  ]
+ ],
+ "1992": [
+  [
+   "Mah&sattva",
+   "Mahâsattva"
+  ],
+  [
+   "Matfurrl,",
+   "Mañgusrî,"
+  ]
+ ],
+ "1997": [
+  [
+   "them-",
+   "themselves"
+  ],
+  [
+   "isolated 3,",
+   "isolated,"
+  ],
+  [
+   "established 2,",
+   "established,"
+  ],
+  [
+   "Mah&sattva looks",
+   "Mahâsattva looks"
+  ],
+  [
+   "Mah&sattva.",
+   "Mahâsattva."
+  ],
+  [
+   "Magusrt,",
+   "Mañgusrî,"
+  ],
+  [
+   "address 1,",
+   "address,"
+  ],
+  [
+   "Tath&gata",
+   "Tathâgata"
+  ],
+  [
+   "Anurita; Burnouf renders it, 'sans me'me s'arrter.' not",
+   "not"
+  ]
+ ],
+ "2001": [
+  [
+   "Mahdsattva.",
+   "Mahâsattva."
+  ],
+  [
+   "Magusrl,",
+   "Mañgusrî,"
+  ],
+  [
+   "Mah&sattva",
+   "Mahâsattva"
+  ],
+  [
+   "Maflgufrt,",
+   "Mañgusrî,"
+  ],
+  [
+   "The original reading … unlike selves owing",
+   "owing"
+  ]
+ ],
+ "2003": [
+  [
+   "Stitra",
+   "Sûtra"
+  ]
+ ],
+ "2005": [
+  [
+   "general 1.",
+   "general."
+  ],
+  [
+   "Tirthikas",
+   "Tîrthikas"
+  ],
+  [
+   "A'&tfd&las,",
+   "Kândâlas,"
+  ],
+  [
+   "king s servants,",
+   "king's servants,"
+  ]
+ ],
+ "2006": [
+  [
+   "Arhat 3,",
+   "Arhat,"
+  ],
+  [
+   "religion 8.",
+   "religion."
+  ]
+ ],
+ "2012": [
+  [
+   "Or, Arhats: Arhantasa#?mat&(n) bhikhshun. The Gainas are meant. in",
+   "in"
+  ]
+ ],
+ "2015": [
+  [
+   "health 1.",
+   "health."
+  ]
+ ],
+ "2021": [
+  [
+   "conduct 2.",
+   "conduct."
+  ]
+ ],
+ "2022": [
+  [
+   "3 no",
+   "no"
+  ]
+ ],
+ "2025": [
+  [
+   "Karate. superior",
+   "superior"
+  ]
+ ],
+ "2026": [
+  [
+   "woman/",
+   "woman,'"
+  ]
+ ],
+ "2027": [
+  [
+   "1 of",
+   "of"
+  ]
+ ],
+ "2029": [
+  [
+   "produced2,",
+   "produced,"
+  ]
+ ],
+ "2031": [
+  [
+   "substantiality 4.",
+   "substantiality."
+  ]
+ ],
+ "2036": [
+  [
+   "insight 1,",
+   "insight,"
+  ],
+  [
+   "Satyena; in the margin tman. thoughts,",
+   "thoughts,"
+  ]
+ ],
+ "2038": [
+  [
+   "years 2,",
+   "years,"
+  ],
+  [
+   "Mahdsattva",
+   "Mahâsattva"
+  ],
+  [
+   "Magxmrt,",
+   "Mañgusrî,"
+  ]
+ ],
+ "2041": [
+  [
+   "disciples 1;",
+   "disciples;"
+  ],
+  [
+   "Anup£rigr&hikay&, ananyusu£anay£ dharmaw … stanza 30 below.",
+   ""
+  ]
+ ],
+ "2043": [
+  [
+   "ease 8,",
+   "ease,"
+  ],
+  [
+   "2 is",
+   "is"
+  ]
+ ],
+ "2044": [
+  [
+   "colours 4,",
+   "colours,"
+  ]
+ ],
+ "2045": [
+  [
+   "ointments 5,",
+   "ointments,"
+  ]
+ ],
+ "2046": [
+  [
+   "preachers pulpit",
+   "preacher's pulpit"
+  ]
+ ],
+ "2051": [
+  [
+   "According to the … p. 5a. attentive,",
+   "attentive,"
+  ]
+ ],
+ "2060": [
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "2061": [
+  [
+   "Mah&sattvas",
+   "Mahâsattvas"
+  ],
+  [
+   "Tath&gatas",
+   "Tathâgatas"
+  ],
+  [
+   "-deceitful;",
+   "deceitful;"
+  ],
+  [
+   "Mah&sattva who keeps",
+   "Mahâsattva who keeps"
+  ],
+  [
+   "Tath&gata",
+   "Tathâgata"
+  ],
+  [
+   "Mah&sattva",
+   "Mahâsattva"
+  ]
+ ],
+ "2071": [
+  [
+   "Maguni,",
+   "Mañgusrî,"
+  ],
+  [
+   "Tathigata,",
+   "Tathâgata,"
+  ],
+  [
+   "Mafufft,",
+   "Mañgusrî,"
+  ]
+ ],
+ "2072": [
+  [
+   "Tathigata now",
+   "Tathâgata now"
+  ],
+  [
+   "Maaisrl,",
+   "Mañgusrî,"
+  ],
+  [
+   "Tathlgatas;",
+   "Tathâgatas"
+  ],
+  [
+   "Manual,",
+   "Mañgusrî,"
+  ],
+  [
+   "Tathdgata bestows",
+   "Tathâgata bestows"
+  ],
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ],
+  [
+   "(drya) soldiers",
+   "soldiers"
+  ],
+  [
+   "M&ras,",
+   "Mâras,"
+  ],
+  [
+   "triple\"",
+   "triple"
+  ],
+  [
+   "M&ra of",
+   "Mâra of"
+  ],
+  [
+   "M4ra",
+   "Mâra"
+  ],
+  [
+   "Tathigata,",
+   "Tathâgata,"
+  ],
+  [
+   "Mangusri,",
+   "Mañgusrî,"
+  ],
+  [
+   "Mafiurt,",
+   "Mañgusrî,"
+  ],
+  [
+   "Mdra.",
+   "Mâra."
+  ],
+  [
+   "Tathdgata, fight",
+   "Tathâgata, fight"
+  ],
+  [
+   "M&ra,",
+   "Mâra,"
+  ],
+  [
+   "Tathdgata,",
+   "Tathâgata,"
+  ],
+  [
+   "Ma&uffrt,",
+   "Mañgusrî,"
+  ],
+  [
+   "Maaguni,",
+   "Mañgusrî,"
+  ]
+ ],
+ "2076": [
+  [
+   "Tath&gataship,",
+   "Tathâgataship,"
+  ]
+ ],
+ "2078": [
+  [
+   "Tato upaneshyi upayayitvâ satfur&vayishye imam agrabodhim. gives",
+   "gives"
+  ]
+ ],
+ "2079": [
+  [
+   "(?), coral;",
+   "coral;"
+  ]
+ ],
+ "2082": [
+  [
+   "Sfitr&ntas,",
+   "Sûtrântas,"
+  ]
+ ],
+ "2083": [
+  [
+   "Pary&yas,",
+   "Paryâyas,"
+  ]
+ ],
+ "2084": [
+  [
+   "Stitra",
+   "Sûtra"
+  ]
+ ],
+ "2117": [
+  [
+   "Dharmapary&ya.",
+   "Dharmaparyâya."
+  ],
+  [
+   "2 to",
+   "to"
+  ],
+  [
+   "ft,",
+   "it,"
+  ],
+  [
+   "Dharmaparyfiya",
+   "Dharmaparyâya"
+  ],
+  [
+   "1 then",
+   "then"
+  ]
+ ],
+ "2119": [
+  [
+   "Yogam dpadyemahi. in",
+   "in"
+  ]
+ ],
+ "2120": [
+  [
+   "⁠1/2⁠, ⁠1/4⁠, ⁠1/6⁠, … ⁠1/1000×10,000,000⁠, ⁠1/100×1000×10,000,000⁠, ⁠1/100×1000×10,000×10,000,000⁠",
+   "1/2, 1/4, 1/6, 1/10, 1/20, 1/50, 1/100, 1/1000, 1/100,000, 1/10,000,000, 1/100×10,000,000, 1/1000×10,000,000, 1/100×1000×10,000,000, 1/100×1000×10,000×10,000,000"
+  ]
+ ],
+ "2121": [
+  [
+   "Supratish/ita&ritra",
+   "Supratishthitakâritra"
+  ],
+  [
+   "Vmiddhai&ritra",
+   "Visuddhakâritra"
+  ],
+  [
+   "Bodhisattva Mah&sattva",
+   "Bodhisattva Mahâsattva"
+  ],
+  [
+   "Anantaritra",
+   "Anantakâritra"
+  ],
+  [
+   "Bodhisattvfe Mah&sattva",
+   "Bodhisattva Mahâsattva"
+  ],
+  [
+   "Vmsh/ai&ritra",
+   "Visishtakâritra"
+  ],
+  [
+   "Mah&sattvas",
+   "Mahâsattvas"
+  ],
+  [
+   "Bodhisattvas 8.",
+   "Bodhisattvas."
+  ],
+  [
+   "afternoon 1,",
+   "afternoon,"
+  ],
+  [
+   ".S&kyamuni",
+   "Sâkyamuni"
+  ]
+ ],
+ "2124": [
+  [
+   "task!,",
+   "task,"
+  ],
+  [
+   "The afternoon being … become visible. the",
+   "the"
+  ]
+ ],
+ "2127": [
+  [
+   "2 of",
+   "of"
+  ]
+ ],
+ "2128": [
+  [
+   "them 8;",
+   "them;"
+  ],
+  [
+   "Mah&sattvas",
+   "Mahâsattvas"
+  ]
+ ],
+ "2131": [
+  [
+   "Na kz. khedam ganayanti vixodhyamanSs. in",
+   "in"
+  ]
+ ],
+ "2136": [
+  [
+   "Mah&sattvas",
+   "Mahâsattvas"
+  ],
+  [
+   "shouts 8.",
+   "shouts."
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "2140": [
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Pratisammodante. Then",
+   "Then"
+  ]
+ ],
+ "2141": [
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "2145": [
+  [
+   "full 2.",
+   "full."
+  ]
+ ],
+ "2150": [
+  [
+   "Instead of varshavantana I would read vargavant&na, which 11.",
+   "11."
+  ]
+ ],
+ "2155": [
+  [
+   "Eons.",
+   "Æons."
+  ]
+ ],
+ "2160": [
+  [
+   "Burnouf seems to … leur assemble.' 22.",
+   "22."
+  ]
+ ],
+ "2171": [
+  [
+   "Agiita,",
+   "Agita,"
+  ],
+  [
+   ".Sâkyamuni,",
+   "Sâkyamuni,"
+  ],
+  [
+   "Tathdgata,",
+   "Tathâgata,"
+  ],
+  [
+   "Tathigata:",
+   "Tathâgata:"
+  ],
+  [
+   "2 at",
+   "at"
+  ],
+  [
+   "Lord kyamuni,",
+   "Lord Sâkyamuni,"
+  ],
+  [
+   "1 the",
+   "the"
+  ],
+  [
+   "Tatgatas,",
+   "Tathâgatas,"
+  ]
+ ],
+ "2174": [
+  [
+   "Tathdgata.",
+   "Tathâgata."
+  ],
+  [
+   "Tathdgata,",
+   "Tathâgata,"
+  ],
+  [
+   "1 of",
+   "of"
+  ],
+  [
+   "Tath&gata, the sport",
+   "Tathâgata, the sport"
+  ],
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ],
+  [
+   "Or, thrones of magnificent jewels. family;",
+   "family;"
+  ]
+ ],
+ "2176": [
+  [
+   "2 about",
+   "about"
+  ],
+  [
+   ".",
+   "33."
+  ]
+ ],
+ "2177": [
+  [
+   ".",
+   "34."
+  ]
+ ],
+ "2178": [
+  [
+   ".",
+   "35."
+  ]
+ ],
+ "2179": [
+  [
+   ".",
+   "36."
+  ]
+ ],
+ "2180": [
+  [
+   "Mah&sattvas,",
+   "Mahâsattvas,"
+  ]
+ ],
+ "2182": [
+  [
+   "seclusion 2,",
+   "seclusion,"
+  ],
+  [
+   "strenuous 1.",
+   "strenuous."
+  ],
+  [
+   "Vivdda, the original … U 2 the",
+   "the"
+  ]
+ ],
+ "2185": [
+  [
+   ".",
+   "37."
+  ]
+ ],
+ "2186": [
+  [
+   ".",
+   "38."
+  ]
+ ],
+ "2188": [
+  [
+   "Vivek&r&m&£; viveka at the same time means 'discrimination.' have",
+   "have"
+  ]
+ ],
+ "2189": [
+  [
+   "1 and",
+   "and"
+  ]
+ ],
+ "2190": [
+  [
+   "un- wearied,",
+   "unwearied,"
+  ]
+ ],
+ "2194": [
+  [
+   "Bodhi-",
+   "Bodhisattva"
+  ]
+ ],
+ "2195": [
+  [
+   "-/Eons",
+   "Æons"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Gay,",
+   "Gayâ,"
+  ],
+  [
+   "kyas,",
+   "Sâkyas,"
+  ],
+  [
+   "Ara?zyadhut&bhiyukta; drawyadhuta, essentially … Dhutdngas. sattva Mahfisattva",
+   "Mahâsattva"
+  ]
+ ],
+ "2196": [
+  [
+   "Tathdgata",
+   "Tathâgata"
+  ],
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ],
+  [
+   "havedisplayed",
+   "have displayed"
+  ],
+  [
+   "TathSgata",
+   "Tathâgata"
+  ],
+  [
+   "Tathcigata-knowledge;",
+   "Tathâgata-knowledge;"
+  ],
+  [
+   "Eons,",
+   "Æons,"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Mah sattvas,",
+   "Mahâsattvas,"
+  ],
+  [
+   "us/",
+   "us.'"
+  ],
+  [
+   "Here,",
+   "'Here,"
+  ],
+  [
+   "wouldrepresent",
+   "would represent"
+  ]
+ ],
+ "2199": [
+  [
+   "Panditk Buddhabhftmau sangitikujala, Tath&gatadharm&waw. men",
+   "men"
+  ]
+ ],
+ "2223": [
+  [
+   "Tathigata.",
+   "Tathâgata."
+  ],
+  [
+   "Mahdsattva",
+   "Mahâsattva"
+  ],
+  [
+   "Tathdgata",
+   "Tathâgata"
+  ],
+  [
+   "Tathigata speaking a veracious word. A third",
+   "Tathâgata speaking a veracious word. A third"
+  ],
+  [
+   "Tathigata",
+   "Tathâgata"
+  ]
+ ],
+ "2224": [
+  [
+   "6$kyas,",
+   "Sâkyas,"
+  ],
+  [
+   "kyamuni,",
+   "Sâkyamuni,"
+  ],
+  [
+   "1 is",
+   "is"
+  ]
+ ],
+ "2225": [
+  [
+   "Mahdsattva",
+   "Mahâsattva"
+  ],
+  [
+   "maiyier,",
+   "manner,"
+  ],
+  [
+   "Or, the power of supremacy which forms my attribute, mamadhishthnabaladh£nam. enlightenment",
+   "enlightenment"
+  ]
+ ],
+ "2227": [
+  [
+   "Tathdgata,",
+   "Tathâgata,"
+  ],
+  [
+   "law 2.",
+   "law."
+  ],
+  [
+   "Tathdgatas, &c.,",
+   "Tathâgatas, &c.,"
+  ],
+  [
+   "Dlpahkara",
+   "Dîpaṅkara"
+  ],
+  [
+   "Tathdgatas,",
+   "Tathâgatas,"
+  ],
+  [
+   "1. From",
+   "From"
+  ],
+  [
+   "This passage is … p. 153. be",
+   "be"
+  ]
+ ],
+ "2229": [
+  [
+   "the Tathi-",
+   "the"
+  ],
+  [
+   "5 of",
+   "of"
+  ],
+  [
+   "4 or",
+   "or"
+  ],
+  [
+   "Tath&gata delivers",
+   "Tathâgata delivers"
+  ],
+  [
+   "Dharmapary&yas.",
+   "Dharmaparyâyas."
+  ],
+  [
+   "Tathigata",
+   "Tathâgata"
+  ],
+  [
+   "Dharmapary&yas",
+   "Dharmaparyâyas"
+  ],
+  [
+   "enlightenment 8.",
+   "enlightenment."
+  ],
+  [
+   "father s home,",
+   "father's home,"
+  ],
+  [
+   "Tath&gata",
+   "Tathâgata"
+  ],
+  [
+   "Dharmaparyiyas 2.",
+   "Dharmaparyâyas."
+  ],
+  [
+   "reached 1,",
+   "reached,"
+  ],
+  [
+   "Nirv&#a",
+   "Nirvâna"
+  ],
+  [
+   "Teshim fa Tath&gat&ndm … apparent beings. reveals",
+   "reveals"
+  ]
+ ],
+ "2234": [
+  [
+   "Tath&gata makes",
+   "Tathâgata makes"
+  ],
+  [
+   "Tath&gata who",
+   "Tathâgata who"
+  ],
+  [
+   "Tath&gata then,",
+   "Tathâgata then,"
+  ],
+  [
+   "Dharmaparyiyas",
+   "Dharmaparyâyas"
+  ],
+  [
+   "Tathdgata speaks",
+   "Tathâgata speaks"
+  ],
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ],
+  [
+   "Tathdgata",
+   "Tathâgata"
+  ],
+  [
+   "otherwise 1,",
+   "otherwise,"
+  ],
+  [
+   "Tathigata",
+   "Tathâgata"
+  ],
+  [
+   "Tath4gata",
+   "Tathâgata"
+  ],
+  [
+   "Tath&gata",
+   "Tathâgata"
+  ],
+  [
+   "Dharmaparydyas",
+   "Dharmaparyâyas"
+  ],
+  [
+   "Apar£vara»ena. One may … of another.' gata",
+   "Tathâgata"
+  ]
+ ],
+ "2236": [
+  [
+   "say: The apparition of the Tath&gatas,",
+   "say: The apparition of the Tathâgatas,"
+  ],
+  [
+   "him 5.",
+   "him."
+  ],
+  [
+   "Tath&gata or",
+   "Tathâgata or"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Tath&gatas,",
+   "Tathâgatas,"
+  ],
+  [
+   "Tathdgata",
+   "Tathâgata"
+  ],
+  [
+   "4 the",
+   "the"
+  ],
+  [
+   "Tath&gata'",
+   "Tathâgata'"
+  ],
+  [
+   "play 8;",
+   "play;"
+  ],
+  [
+   "staying 2 /",
+   "staying,'"
+  ],
+  [
+   "Virtually he has … remains infinity. I",
+   "I"
+  ]
+ ],
+ "2241": [
+  [
+   "teaching 2;",
+   "teaching;"
+  ],
+  [
+   "Tathdgatas",
+   "Tathâgata's"
+  ],
+  [
+   "Tathdgata announces",
+   "Tathâgata announces"
+  ],
+  [
+   "Tath&gata 1",
+   "Tathâgata"
+  ],
+  [
+   "Tathdgata",
+   "Tathâgata"
+  ],
+  [
+   "Tath&gatas",
+   "Tathâgatas"
+  ],
+  [
+   "Nobody is certain … so precious. By",
+   "By"
+  ]
+ ],
+ "2242": [
+  [
+   "4 caused",
+   "caused"
+  ],
+  [
+   "hundred 3.",
+   "hundred."
+  ]
+ ],
+ "2246": [
+  [
+   "Duhkhdbhir vedan£bhi£. him",
+   "him"
+  ]
+ ],
+ "2249": [
+  [
+   "many ko/is",
+   "many kotis"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "2250": [
+  [
+   "1 to",
+   "to"
+  ]
+ ],
+ "2251": [
+  [
+   "there 8.",
+   "there."
+  ],
+  [
+   "I.",
+   "I"
+  ]
+ ],
+ "2252": [
+  [
+   "right 4.",
+   "right."
+  ]
+ ],
+ "2253": [
+  [
+   "GralhrakA/a.",
+   "Gridhrakûta."
+  ],
+  [
+   "6 on",
+   "on"
+  ]
+ ],
+ "2259": [
+  [
+   "This important word … their death. place:",
+   "place:"
+  ]
+ ],
+ "2260": [
+  [
+   "Nirvda.",
+   "Nirvâna."
+  ],
+  [
+   "Honoured",
+   "honoured"
+  ],
+  [
+   "honoured by",
+   "Honoured by"
+  ]
+ ],
+ "2262": [
+  [
+   "Gridhrakta",
+   "Gridhrakûta"
+  ]
+ ],
+ "2264": [
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "2265": [
+  [
+   "Manddras 2",
+   "Mandâras"
+  ]
+ ],
+ "2266": [
+  [
+   "woes 8.",
+   "woes."
+  ]
+ ],
+ "2269": [
+  [
+   "There are different beliefs about the realm of the dead; the 15.",
+   "15."
+  ]
+ ],
+ "2271": [
+  [
+   "6-inas",
+   "Ginas"
+  ],
+  [
+   "long 2,",
+   "long,"
+  ]
+ ],
+ "2275": [
+  [
+   "Self-",
+   "Self-born,"
+  ]
+ ],
+ "2278": [
+  [
+   "Ten&ha sushMu ha … born 1, the",
+   "the"
+  ]
+ ],
+ "2280": [
+  [
+   "Buddha-laws 4?",
+   "Buddha-laws?"
+  ],
+  [
+   "3, (and",
+   "(and"
+  ]
+ ],
+ "2298": [
+  [
+   "existence 2.",
+   "existence."
+  ],
+  [
+   "1 after",
+   "after"
+  ]
+ ],
+ "2299": [
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "2301": [
+  [
+   "of ko/is",
+   "of kotis"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "2302": [
+  [
+   "£inas",
+   "Ginas"
+  ]
+ ],
+ "2303": [
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "2304": [
+  [
+   "3 Lord",
+   "Lord"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "2305": [
+  [
+   "chaplets 4,",
+   "chaplets,"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "2310": [
+  [
+   "1 in",
+   "in"
+  ],
+  [
+   "Utansakin (sic). attached",
+   "attached"
+  ]
+ ],
+ "2311": [
+  [
+   "Tathigata).",
+   "Tathâgata)."
+  ],
+  [
+   "2 phenomenon,",
+   "phenomenon,"
+  ]
+ ],
+ "2312": [
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "2313": [
+  [
+   "excepted 3;",
+   "excepted;"
+  ],
+  [
+   "meditation — perfect",
+   "meditation—perfect"
+  ],
+  [
+   "(Piramitis),",
+   "(Pâramitâs),"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Tathigatas",
+   "Tathâgata's"
+  ],
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ],
+  [
+   "Mah&sattva",
+   "Mahâsattva"
+  ]
+ ],
+ "2316": [
+  [
+   "teaching 2.",
+   "teaching."
+  ],
+  [
+   "merit 1,",
+   "merit,"
+  ],
+  [
+   "Tathigata's",
+   "Tathâgata's"
+  ],
+  [
+   "Virahita praftap&ramitdya). The … answer to let",
+   "let"
+  ]
+ ],
+ "2319": [
+  [
+   "Upanisam api, upanishadam … p. 31. And",
+   "And"
+  ]
+ ],
+ "2328": [
+  [
+   "Eons;",
+   "Æons;"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "2329": [
+  [
+   "Æons;",
+   "Æons"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "torpor 2,",
+   "torpor,"
+  ],
+  [
+   "life 1,",
+   "life,"
+  ]
+ ],
+ "2330": [
+  [
+   "Eons;",
+   "Æons;"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "3 who",
+   "who"
+  ]
+ ],
+ "2332": [
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "2335": [
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "also,who",
+   "also, who"
+  ]
+ ],
+ "2336": [
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "' May",
+   "May"
+  ]
+ ],
+ "2339": [
+  [
+   "uncertainty 4.",
+   "uncertainty."
+  ],
+  [
+   "3 and",
+   "and"
+  ],
+  [
+   "2 and",
+   "and"
+  ],
+  [
+   "life 1 !' .",
+   "life!' 36."
+  ],
+  [
+   ". ' So",
+   "So"
+  ],
+  [
+   ".SSkya",
+   "Sâkya"
+  ],
+  [
+   ".S£kyamuni,the",
+   "Sâkyamuni, the"
+  ],
+  [
+   "I. e. a Yogin, a contemplative mystic. 34.",
+   "34."
+  ]
+ ],
+ "2340": [
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ],
+  [
+   "Tathigata s",
+   "Tathâgata"
+  ],
+  [
+   "Tathâgata life",
+   "Tathâgata's life"
+  ]
+ ],
+ "2346": [
+  [
+   "Tath&gata on",
+   "Tathâgata on"
+  ],
+  [
+   "4 carries",
+   "carries"
+  ],
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ],
+  [
+   "Dharmapary£ya",
+   "Dharmaparyâya"
+  ],
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ],
+  [
+   "abodes 3.",
+   "abodes."
+  ],
+  [
+   "Graihrakfl/a 2,",
+   "Gridhrakûta,"
+  ],
+  [
+   "Tathigata's",
+   "Tathâgata's"
+  ],
+  [
+   "The tenor of … 14, 4. of",
+   "of"
+  ]
+ ],
+ "2349": [
+  [
+   "ko/is,",
+   "kotis,"
+  ],
+  [
+   "ko/is or ten",
+   "kotis or ten"
+  ],
+  [
+   "thousand ko/is",
+   "thousand kotis"
+  ],
+  [
+   "ko/is or",
+   "kotis or"
+  ],
+  [
+   "ko/i",
+   "kotis"
+  ],
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Stdpas",
+   "Stûpas"
+  ],
+  [
+   "requisites 1.",
+   "requisites."
+  ],
+  [
+   "I. e. holds … with care. sick",
+   "sick"
+  ]
+ ],
+ "2350": [
+  [
+   "tolerajit,",
+   "tolerant,"
+  ],
+  [
+   "character 8,",
+   "character,"
+  ],
+  [
+   "Mah&sattvas,",
+   "Mahâsattvas,"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Tath&gata",
+   "Tathâgata"
+  ],
+  [
+   "infinite 2.",
+   "infinite."
+  ],
+  [
+   "Dharmapary&ya,",
+   "Dharmaparyâya,"
+  ],
+  [
+   "blessed 1.",
+   "blessed."
+  ],
+  [
+   "This agrees with … 4, 25. must",
+   "must"
+  ]
+ ],
+ "2353": [
+  [
+   "Tath&gata.",
+   "Tathâgata."
+  ],
+  [
+   "Stdpa",
+   "Stûpa"
+  ],
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ],
+  [
+   "Dharmapary&ya,",
+   "Dharmaparyâya,"
+  ],
+  [
+   "Tathigata's",
+   "Tathâgata's"
+  ],
+  [
+   "Mah&sattva,",
+   "Mahâsattva,"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Kalyatfadharman. abstract",
+   "abstract"
+  ]
+ ],
+ "2355": [
+  [
+   "Stitra.",
+   "Sûtra."
+  ]
+ ],
+ "2357": [
+  [
+   "circumference 2,",
+   "circumference,"
+  ]
+ ],
+ "2360": [
+  [
+   "£ina relics 1.",
+   "Gina relics."
+  ],
+  [
+   "Pari»dhavanta. There is … the text. the",
+   "the"
+  ]
+ ],
+ "2364": [
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "2366": [
+  [
+   "2 of",
+   "of"
+  ]
+ ],
+ "2368": [
+  [
+   "Siltra.",
+   "Sûtra."
+  ]
+ ],
+ "2371": [
+  [
+   "I am quite … by 'coussin.' have",
+   "have"
+  ]
+ ],
+ "2380": [
+  [
+   "Tath&gata.",
+   "Tathâgata."
+  ]
+ ],
+ "2382": [
+  [
+   "Sûtra;",
+   "Sûtra"
+  ],
+  [
+   "sueh",
+   "such"
+  ]
+ ],
+ "2402": [
+  [
+   "Mah&sattva",
+   "Mahâsattva"
+  ]
+ ],
+ "2404": [
+  [
+   "Dharmapary&ya,",
+   "Dharmaparyâya,"
+  ],
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ],
+  [
+   "Mah&sattva",
+   "Mahâsattva"
+  ]
+ ],
+ "2406": [
+  [
+   "100, 000",
+   "1/100,000"
+  ],
+  [
+   "joo.ooox 10,000,000) n °t",
+   "1/100,000 x 10,000,000, not"
+  ],
+  [
+   "x10,000,000) n °t",
+   "1/1000 x 10,000,000, not"
+  ],
+  [
+   "iooo.ooo.ooo>",
+   "1/1000,000,000,"
+  ],
+  [
+   "10 000,000",
+   "1/10,000,000,"
+  ],
+  [
+   "ij,",
+   "1/100,000,"
+  ],
+  [
+   "P ar,",
+   "1/100 part,"
+  ]
+ ],
+ "2407": [
+  [
+   "3 to",
+   "to"
+  ]
+ ],
+ "2413": [
+  [
+   "Tathigatan #tvavad&nubh4sakatf pratilabhate. … et renseignement.' alms",
+   "alms"
+  ]
+ ],
+ "2415": [
+  [
+   "existences '",
+   "existences'"
+  ]
+ ],
+ "2418": [
+  [
+   "one s merit",
+   "one's merit"
+  ]
+ ],
+ "2419": [
+  [
+   "Stitra",
+   "Sûtra"
+  ]
+ ],
+ "2436": [
+  [
+   "AvL£i",
+   "Avîki"
+  ]
+ ],
+ "2441": [
+  [
+   "Avlki",
+   "Avîki"
+  ]
+ ],
+ "2442": [
+  [
+   "1 in",
+   "in"
+  ]
+ ],
+ "2443": [
+  [
+   "hell AvUi",
+   "hell"
+  ],
+  [
+   "2 who",
+   "who"
+  ],
+  [
+   "Satatasamitdbhiyukta,",
+   "Satatasamitâbhiyukta,"
+  ]
+ ],
+ "2445": [
+  [
+   "Mahdsattva 4",
+   "Mahâsattva"
+  ],
+  [
+   "Satatasamitabhiyukta,",
+   "Satatasamitâbhiyukta,"
+  ],
+  [
+   "TatMgatas;",
+   "Tathâgatas;"
+  ],
+  [
+   "Garuaks,",
+   "Garudas,"
+  ],
+  [
+   "iryas;",
+   "Aryas;"
+  ],
+  [
+   "tigers 3;",
+   "tigers;"
+  ],
+  [
+   "peasants 2,",
+   "peasants,"
+  ],
+  [
+   "This time the word is also found in my MS.",
+   "Avîki"
+  ]
+ ],
+ "2449": [
+  [
+   "This term, as … deaf, &c. Thus",
+   "Thus"
+  ]
+ ],
+ "2458": [
+  [
+   "Abhasvaras",
+   "Âbhâsvaras"
+  ],
+  [
+   "Akanish/as",
+   "Akanishthas"
+  ]
+ ],
+ "2461": [
+  [
+   "men 3,",
+   "men,"
+  ],
+  [
+   "2 that",
+   "that"
+  ]
+ ],
+ "2462": [
+  [
+   "AvLfci",
+   "Avîki"
+  ]
+ ],
+ "2463": [
+  [
+   "senses 4,",
+   "senses,"
+  ]
+ ],
+ "2467": [
+  [
+   "I. e. not being out of his wits. 21.",
+   "21."
+  ]
+ ],
+ "2468": [
+  [
+   "Tath£gatas,",
+   "Tathâgatas,"
+  ],
+  [
+   "Tath&gatas and",
+   "Tathâgatas and"
+  ],
+  [
+   "Tath&gatas.",
+   "Tathâgatas."
+  ],
+  [
+   "Mahdbrahmas.",
+   "Mahâbrahmas."
+  ],
+  [
+   "Devanikdyas, Brahmakiyikas,",
+   "Devanikâyas, Brahmakâyikas,"
+  ],
+  [
+   "SudharmA,",
+   "Sudharmâ,"
+  ],
+  [
+   "Vaiayanta",
+   "Vaigayanta"
+  ],
+  [
+   "Ma%flsha.",
+   "Mañgûsha."
+  ],
+  [
+   "Mangilsha",
+   "Mañgûsha"
+  ]
+ ],
+ "2488": [
+  [
+   "1 (through",
+   "(through"
+  ]
+ ],
+ "2489": [
+  [
+   "Vaiayanta 2,",
+   "Vaigayanta,"
+  ],
+  [
+   "Sudharmd",
+   "Sudharmâ"
+  ]
+ ],
+ "2492": [
+  [
+   "8 or",
+   "or"
+  ],
+  [
+   "Brahmak&yas",
+   "Brahmakâyas"
+  ]
+ ],
+ "2495": [
+  [
+   "Abh&svara",
+   "Âbhâsvara"
+  ],
+  [
+   "The real meaning … mist, &c. 45.",
+   "45."
+  ]
+ ],
+ "2497": [
+  [
+   "6ina",
+   "Gina"
+  ]
+ ],
+ "2500": [
+  [
+   "£ina.",
+   "Gina."
+  ]
+ ],
+ "2502": [
+  [
+   "Brahmak&yikas",
+   "Brahmakâyikas"
+  ],
+  [
+   "him 2.",
+   "him."
+  ],
+  [
+   "1 a",
+   "a"
+  ],
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ],
+  [
+   "Satatasamit&bhiyukta,",
+   "Satatasamitâbhiyukta,"
+  ]
+ ],
+ "2504": [
+  [
+   "In the margin added sravanâya, 'to hear.' desirous",
+   "desirous"
+  ]
+ ],
+ "2511": [
+  [
+   "purpose\"",
+   "purpose"
+  ]
+ ],
+ "2558": [
+  [
+   "Dhafmaparydya",
+   "Dharmaparyâya"
+  ],
+  [
+   "CHAPTER XIX. SADÂPARIBHÛTA. The",
+   "The"
+  ]
+ ],
+ "2559": [
+  [
+   "Sadfiparibhftta 1.",
+   "Sadâparibhûta."
+  ],
+  [
+   "Bhlshmagaritasvararaa,",
+   "Bhîshmagargitasvararâga,"
+  ],
+  [
+   "Tathfigata amongst",
+   "Tathâgata amongst"
+  ],
+  [
+   "Mahisth&mapripta,",
+   "Mahâsthâmaprâpta,"
+  ],
+  [
+   "Bhishmagaritasvarar&a.",
+   "Bhîshmagargitasvararâga."
+  ],
+  [
+   "Tath&gatas,",
+   "Tathâgatas,"
+  ],
+  [
+   "ko/is of Tathâgatas,",
+   "kotis of Tathâgatas,"
+  ],
+  [
+   "Mahisthimapripta,",
+   "Mahâsthâmaprâpta,"
+  ],
+  [
+   "Bhlshmagaritasvararia,",
+   "Bhîshmagargitasvararâga,"
+  ],
+  [
+   "Mahâsthimaprdpta,",
+   "Mahâsthâmaprâpta,"
+  ],
+  [
+   "Tathfigata,",
+   "Tathâgata,"
+  ],
+  [
+   "Bhishmagaigitasvarardia,",
+   "Bhîshmagargitasvararâga,"
+  ],
+  [
+   "Eons",
+   "Æons"
+  ],
+  [
+   "ko/is of Æons equal to the dust-atoms",
+   "kotis of Æons equal to the dust-atoms"
+  ],
+  [
+   "of myriads of ko/is",
+   "of myriads of kotis"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "2560": [
+  [
+   "SadAparibhtita,",
+   "Sadâparibhûta,"
+  ],
+  [
+   "ko/is of years,",
+   "kotis of years,"
+  ],
+  [
+   "Mah&sattva Sad&paribhflta",
+   "Mahâsattva Sadâparibhûta"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Tathfigata,",
+   "Tathâgata,"
+  ],
+  [
+   "Bhtshmagaritasvararfiga,",
+   "Bhîshmagargitasvararâga,"
+  ],
+  [
+   "Mahdsattva Sad&paribhtita",
+   "Mahâsattva Sadâparibhûta"
+  ],
+  [
+   "Mahdsthimapr&pta,",
+   "Mahâsthâmaprâpta,"
+  ]
+ ],
+ "2561": [
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "I.e. both 'always … and aparibhuta). lowers",
+   "lowers"
+  ]
+ ],
+ "2562": [
+  [
+   "Meghasvarara,",
+   "Meghasvararâga,"
+  ],
+  [
+   "Tathigatas,",
+   "Tathâgatas,"
+  ],
+  [
+   "ko/is of Tathâgatas,",
+   "kotis of Tathâgatas,"
+  ],
+  [
+   "Dharmapary&ya of",
+   "Dharmaparyâya of"
+  ],
+  [
+   "Dundubhisvarara,",
+   "Dundubhisvararâga,"
+  ],
+  [
+   "Tath&gatas,",
+   "Tathâgatas,"
+  ],
+  [
+   "ko/is of",
+   "kotis of"
+  ],
+  [
+   "Dharmapary&ya.",
+   "Dharmaparyâya."
+  ],
+  [
+   "A'andraprabhisvarar&a,",
+   "Kandraprabhâsvararâga,"
+  ],
+  [
+   "Tathdgatas,",
+   "Tathâgatas,"
+  ],
+  [
+   "ko/is x",
+   "kotis"
+  ],
+  [
+   "Mahdsattva",
+   "Mahâsattva"
+  ],
+  [
+   "Mah&sth&mapr&pta,",
+   "Mahâsthâmaprâpta,"
+  ]
+ ],
+ "2563": [
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Saddparibhftta,",
+   "Sadâparibhûta,"
+  ],
+  [
+   "Mah£sth&mapr£pta,",
+   "Mahâsthâmaprâpta,"
+  ]
+ ],
+ "2564": [
+  [
+   "Tath&gata, nor",
+   "Tathâgata, nor"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "hundced",
+   "hundred"
+  ],
+  [
+   "become Tathdgatas,",
+   "become Tathâgatas,"
+  ],
+  [
+   "Mah&sattva Sad&paribhtita",
+   "Mahâsattva Sadâparibhûta"
+  ],
+  [
+   "Mahsth&mapr&pta,",
+   "Mahâsthâmaprâpta,"
+  ],
+  [
+   "Mah&sth£mapr&pta,",
+   "Mahâsthâmaprâpta,"
+  ],
+  [
+   "Tathdgatas,",
+   "Tathâgatas,"
+  ],
+  [
+   "Dharmapary&ya (derived)",
+   "Dharmaparyâya (derived)"
+  ],
+  [
+   "re£d,",
+   "read,"
+  ],
+  [
+   "Dharmapary&ya, Mahctsthcimapr£pta,",
+   "Dharmaparyâya, Mahâsthâmaprâpta,"
+  ],
+  [
+   "Mah&sattva Sad&paribhftta.",
+   "Mahâsattva Sadâparibhûta."
+  ],
+  [
+   "Tath£gatas",
+   "Tathâgatas"
+  ],
+  [
+   "Saddparibhtita",
+   "Sadâparibhûta"
+  ],
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ],
+  [
+   "Bhishmagarfi- tasvararia,",
+   "Bhîshmagargitasvararâga,"
+  ],
+  [
+   "Sad&parfbhflta",
+   "Sadâparibhûta"
+  ],
+  [
+   "Mahdsattva",
+   "Mahâsattva"
+  ],
+  [
+   "Mah&sth&mapr&pta,",
+   "Mahâsthâmaprâpta,"
+  ],
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ],
+  [
+   "From the sequel … of kotis.' many",
+   "many"
+  ]
+ ],
+ "2592": [
+  [
+   "Magusrî;",
+   "Mañgusrî;"
+  ]
+ ],
+ "2593": [
+  [
+   "VLrish/airitra,",
+   "Visishtakâritra,"
+  ],
+  [
+   "Vmsh/a£&ritra,",
+   "Visishtakâritra,"
+  ]
+ ],
+ "2594": [
+  [
+   "ko/is of other",
+   "kotis of other"
+  ],
+  [
+   "TathAgata,",
+   "Tathâgata,"
+  ],
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ],
+  [
+   ".Sâkyamuni, the Tathâgata,",
+   "Sâkyamuni, the Tathâgata,"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Tathdgata,",
+   "Tathâgata,"
+  ],
+  [
+   ".Sâkyamuni,",
+   "Sâkyamuni,"
+  ]
+ ],
+ "2595": [
+  [
+   "TathAgata,",
+   "Tathâgata,"
+  ],
+  [
+   "Tath&gata, &c, and the",
+   "Tathâgata, &c, and the"
+  ],
+  [
+   ".Sâkyamuni, the Tathâgata,",
+   "Sâkyamuni, the Tathâgata,"
+  ],
+  [
+   "Tath&gatas",
+   "Tathâgatas"
+  ],
+  [
+   "ko/is of Tathâgatas",
+   "kotis of Tathâgatas"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "2 and",
+   "and"
+  ],
+  [
+   "Tath£gatas,",
+   "Tathâgatas,"
+  ],
+  [
+   "Tathigatas,",
+   "Tathâgatas,"
+  ],
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ],
+  [
+   ".Sâkyamuni,",
+   "Sâkyamuni,"
+  ]
+ ],
+ "2596": [
+  [
+   "Burnouf has 'a hundred thousand.' Utk&jana, better °sana. Stûpa",
+   "Stûpa"
+  ]
+ ],
+ "2607": [
+  [
+   "3 propitiates",
+   "propitiates"
+  ]
+ ],
+ "2609": [
+  [
+   "Ten' ih£dya. The … been transposed. these",
+   "these"
+  ]
+ ],
+ "2627": [
+  [
+   "valcWa, amanyatAya 3.",
+   "valoda, amanyatâya."
+  ],
+  [
+   "akshavanatiya,",
+   "akshavanatâya,"
+  ],
+  [
+   "mantrdkshayate, rutakauralye,",
+   "mantrâkshayate, rutakausalye,"
+  ],
+  [
+   "dharmaparlkshite, sanghanirghoshawi, nirghoshawi bhayAbhayasodhanl,",
+   "dharmaparîkshite, saṅghanirghoshani, nirghoshanî bhayâbhayasodhanî,"
+  ],
+  [
+   "asaafe, parage, suk&nkshl,",
+   "asade, parade, sukâṅkshî,"
+  ],
+  [
+   "abhyantaravisish/e,",
+   "abhyantaravisishte,"
+  ],
+  [
+   "akshtoe, sinte sanl, dhararci dlokabh&she, pratyavekshawi,",
+   "akshîne, sânte sanî, dhârani âlokabhâshe, pratyavekshani,"
+  ],
+  [
+   "aye,",
+   "gaye,"
+  ],
+  [
+   "samitavi, s&nte,",
+   "samitâvi, sânte,"
+  ],
+  [
+   "itte arite",
+   "kitte karite"
+  ],
+  [
+   "2 manye",
+   "manye"
+  ],
+  [
+   "Mah&sattva Bhaishayarlfa",
+   "Mahâsattva Bhaishagyarâga"
+  ]
+ ],
+ "2630": [
+  [
+   "The list in … b 2 equal",
+   "equal"
+  ]
+ ],
+ "2631": [
+  [
+   "Mah&sattva Bhaishayar&a",
+   "Mahâsattva Bhaishagyarâga"
+  ]
+ ],
+ "2632": [
+  [
+   "Tath£gatas",
+   "Tathâgatas"
+  ],
+  [
+   "Tath&gatas,",
+   "Tathâgatas,"
+  ],
+  [
+   "aafe aa&vati, trzVye trzVy&vati, i/ini vi/ini £i/ini, ritA trzVydvati sv4h&",
+   "ade adâvati, tritye trityâvati, itini vitini kitini, tritti trityâvati svâhâ."
+  ],
+  [
+   "vale mahvale,",
+   "gvale mahâgvale,"
+  ],
+  [
+   "Mahdsattva Pradanaitira",
+   "Mahâsattva Pradânasûra"
+  ],
+  [
+   "Mahdsattva Pradina-Ara",
+   "Mahâsattva Pradânasûra"
+  ]
+ ],
+ "2634": [
+  [
+   "SfltrAnta,",
+   "Sûtrânta,"
+  ],
+  [
+   "a/7e na#e vana//e anaafe, n&afi kunaafi svdhfi 1.",
+   "atte natte vanatte anade, nâdi kunadi svâhâ."
+  ],
+  [
+   "Sanskrit ulkl Thereupon",
+   "Thereupon"
+  ]
+ ],
+ "2635": [
+  [
+   "ko/is of Buddhas.",
+   "kotis of Buddhas."
+  ],
+  [
+   "gandhiri £a#dali mdtangi pukkaii sankule vrtisali svihi 2.",
+   "gandhâri kandâli mâtaṅgi pukkasi saṅkule vrûsali svâhâ."
+  ],
+  [
+   "aga»e ga«e",
+   "agane gane"
+  ],
+  [
+   "Sfltrinta",
+   "Sûtrânta"
+  ],
+  [
+   "KumbhA;as.",
+   "Kumbhândas."
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Virdhaka,",
+   "Virûdhaka,"
+  ]
+ ],
+ "2636": [
+  [
+   "called Lambi, VilamVd 3,",
+   "called"
+  ]
+ ],
+ "2639": [
+  [
+   "sv£h£.",
+   "svâhâ."
+  ],
+  [
+   "SGtrinta;",
+   "Sûtrânta;"
+  ],
+  [
+   "Hirltl,",
+   "Hârîtî,"
+  ],
+  [
+   "With Burnouf, Pralamb Kti/adanti,Pushpadantt, Maku/adanti, Kerini, A>£al£, M4l4dhiri, Kunti, Sarvasattvqahirt,",
+   "Lambâ, Vilambâ, Kûtadantî, Pushpadantî, Makutadantî, Kesinî, Akalâ, Mâlâdhârî, Kuntî, Sarvasattvogahârî,"
+  ]
+ ],
+ "2645": [
+  [
+   "Burnouf better, Sarvasattvaugohdrf. 4.",
+   "4."
+  ]
+ ],
+ "2653": [
+  [
+   "Mahdsattva Sarva-",
+   "Mahâsattva Sarva-"
+  ],
+  [
+   "Mah&sattvas",
+   "Mahâsattvas"
+  ],
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ],
+  [
+   "Aandravimalasdryaprabhdsarl,",
+   "Kandravimalasûryaprabhâsasri,"
+  ],
+  [
+   "Mahdsattva Sarvasattvapriyadanana.",
+   "Mahâsattva Sarvasattvapriyadarsana."
+  ],
+  [
+   "3 to",
+   "to"
+  ],
+  [
+   "TathAgata,",
+   "Tathâgata,"
+  ],
+  [
+   "Aandravimalasilryaprabhisairt,",
+   "Kandravimalasûryaprabhâsasri,"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Aandravimalasfiryaprabhisairl",
+   "Kandravimalasûryaprabhâsasri"
+  ],
+  [
+   "Tathigata,",
+   "Tathâgata,"
+  ],
+  [
+   "Kandravimalasûryaprabhâsasrî,",
+   "Kandravimalasûryaprabhâsasri,"
+  ]
+ ],
+ "2654": [
+  [
+   "Sarvartipasandanrana.",
+   "Sarvarûpasandarsana."
+  ],
+  [
+   "Samidhi",
+   "Samâdhi"
+  ],
+  [
+   "Sarvarûpasandarcana",
+   "Sarvarûpasandarsana"
+  ],
+  [
+   "Sarvasatvapriyadarjanatfi—adhishM&naw krrtv; Burnouf has 'en commencant par le B. M. S.' sattvapriyadarrana",
+   "sattvapriyadarsana"
+  ]
+ ],
+ "2655": [
+  [
+   "one s",
+   "one's"
+  ],
+  [
+   "Boddhisattvas",
+   "Bodhisattvas"
+  ],
+  [
+   "Mahdâsattva",
+   "Mahâsattva"
+  ]
+ ],
+ "2656": [
+  [
+   "Aandravimalasfiryaprabh&sarf,",
+   "Kandravimalasûryaprabhâsasri,"
+  ],
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ]
+ ],
+ "2658": [
+  [
+   "tilas",
+   "tâlas"
+  ],
+  [
+   "£otis",
+   "kotis"
+  ],
+  [
+   "Tathdgata,",
+   "Tathâgata,"
+  ],
+  [
+   "Aandravimalastiryaprabh&sairi,",
+   "Kandravimalasûryaprabhâsasri,"
+  ],
+  [
+   "Mahdsattva",
+   "Mahâsattva"
+  ]
+ ],
+ "2660": [
+  [
+   "after the Lord Kandravimalasûryaprabhâsasrî,",
+   "after the Lord Kandravimalasûryaprabhâsasri,"
+  ],
+  [
+   "Nakshatrarâgasankusumitdbhia,",
+   "Nakshatrarâgasaṅkusumitâbhigña,"
+  ],
+  [
+   "Kandravimalasûryaprabhâsasrî said",
+   "Kandravimalasûryaprabhâsasri said"
+  ],
+  [
+   "Kandravimalasûryaprabhâsasrî, the Tathâgata, &c.,",
+   "Kandravimalasûryaprabhâsasri, the Tathâgata, &c.,"
+  ],
+  [
+   "Kandravimalasûryaprabhâsasrî,",
+   "Kandravimalasûryaprabhâsasri,"
+  ]
+ ],
+ "2661": [
+  [
+   "Kandravimalasûryaprabhâsasrî, but",
+   "Kandravimalasûryaprabhâsasri, but"
+  ],
+  [
+   "Tath&gata-relics",
+   "Tathâgata-relics"
+  ],
+  [
+   "Tathigata,",
+   "Tathâgata,"
+  ],
+  [
+   "eighty- four",
+   "eighty-four"
+  ],
+  [
+   "Kandravimalasûryaprabhâsasrî,",
+   "Kandravimalasûryaprabhâsasri,"
+  ]
+ ],
+ "2662": [
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ],
+  [
+   "dom,",
+   "kingdom,"
+  ],
+  [
+   "Tathfigata-shrines",
+   "Tathâgata-shrines"
+  ],
+  [
+   "Mah&sattva Sarvasattvapriyadanyana",
+   "Mahâsattva Sarvasattvapriyadarsana"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Mah&sattva",
+   "Mahâsattva"
+  ],
+  [
+   "Nakshatrarâgasaṅkusumitâbhigña,the",
+   "Nakshatrarâgasaṅkusumitâbhigña, the"
+  ],
+  [
+   "Bodhisattva- vehicle",
+   "Bodhisattva-vehicle"
+  ]
+ ],
+ "2663": [
+  [
+   "points 2,",
+   "points,"
+  ],
+  [
+   "Tathigata.",
+   "Tathâgata."
+  ]
+ ],
+ "2665": [
+  [
+   "Sakrzd4g£min, Anigimin,",
+   "Sakridâgâmin, Anâgâmin,"
+  ],
+  [
+   "Srota&panna,",
+   "Srotaâpanna,"
+  ],
+  [
+   "Brahmak&yika",
+   "Brahmakâyika"
+  ],
+  [
+   "Sah&mpati,",
+   "Sahâmpati,"
+  ],
+  [
+   "Tathdgata.",
+   "Tathâgata."
+  ],
+  [
+   "Stitr&ntas",
+   "Sûtrântas"
+  ],
+  [
+   "Dharmapay&ya",
+   "Dharmaparyâya"
+  ],
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ],
+  [
+   "Siltrdntas",
+   "Sûtrântas"
+  ],
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ],
+  [
+   "Tathagita.",
+   "Tathâgata."
+  ],
+  [
+   "Sfltrdntas",
+   "Sûtrântas"
+  ],
+  [
+   "Dharmapary«tya",
+   "Dharmaparyâya"
+  ],
+  [
+   "Kdlaparvata, literally, 'time … in Sanskrit. Nakshatrarâgasaṅkusumitâbhigña,",
+   "Nakshatrarâgasaṅkusumitâbhigña,"
+  ]
+ ],
+ "2666": [
+  [
+   "hear this Dharmapary&ya",
+   "hear this Dharmaparyâya"
+  ],
+  [
+   "whirl 2.",
+   "whirl."
+  ],
+  [
+   "So, Nakshatrarâgasaṅkusumitâbhigña, this Dharmapary&ya",
+   "So, Nakshatrarâgasaṅkusumitâbhigña, this Dharmaparyâya"
+  ],
+  [
+   "TathSgata in",
+   "Tathâgata in"
+  ],
+  [
+   "Dharmapary&ya is",
+   "Dharmaparyâya is"
+  ],
+  [
+   "l of",
+   "of"
+  ],
+  [
+   "TathSgata",
+   "Tathâgata"
+  ],
+  [
+   "Tath&gata.",
+   "Tathâgata."
+  ],
+  [
+   "Stitrintas",
+   "Sûtrântas"
+  ],
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ],
+  [
+   "Tathigata;",
+   "Tathâgata;"
+  ],
+  [
+   "Terms denoting the … 50, commentary. Nakshatrarâgasaṅkusumitâbhigña,",
+   "bhigña,"
+  ]
+ ],
+ "2668": [
+  [
+   "Vârshikâ",
+   "Vârshika"
+  ],
+  [
+   "In other words, this Dharmaparyfya is Death or Nirv&ia. Law,",
+   "Law,"
+  ]
+ ],
+ "2669": [
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ],
+  [
+   "Sukh&vatl,",
+   "Sukhâvatî,"
+  ],
+  [
+   "(re)born",
+   "(reborn"
+  ],
+  [
+   "Bhaishayarclf a,",
+   "Bhaishagyarâga,"
+  ]
+ ],
+ "2670": [
+  [
+   "Gambudvipa.",
+   "Gambudvîpa."
+  ],
+  [
+   "Mirak&yikas, N&gas,",
+   "Mârakâyikas, Nâgas,"
+  ],
+  [
+   "M&ra",
+   "Mâra"
+  ],
+  [
+   "Gambudvlpa",
+   "Gambudvîpa"
+  ]
+ ],
+ "2702": [
+  [
+   "Bhaishayarâga, PradânaAra, Nakshatrarâgasankusumitabhi»a, Visishtakâritra,Vy6harâga,",
+   "Bhaishagyarâga, Pradânasûra, Nakshatrarâgasaṅkusumitâbhigña, Visishtakâritra, Vyûharâga,"
+  ],
+  [
+   "Ma#£uni,",
+   "Mañgusrî,"
+  ],
+  [
+   "Sftryâvarta (i. e.",
+   "Sûryâvarta (i.e."
+  ],
+  [
+   "VyAhar&fa",
+   "Vyûharâga"
+  ],
+  [
+   "Gânolkâ",
+   "Gñânolkâ"
+  ],
+  [
+   "Sarvapimyasamuiaya",
+   "Sarvapunyasamukkaya"
+  ],
+  [
+   "Sarvarutakauralya (i. e.",
+   "Sarvarutakausalya (i.e."
+  ],
+  [
+   "(i. e. moon-light),",
+   "(i.e. moon-light),"
+  ],
+  [
+   "GVânamudrâ",
+   "Gñânamudrâ"
+  ],
+  [
+   "Sam&dhi",
+   "Samâdhi"
+  ],
+  [
+   "Samddhis,",
+   "Samâdhis,"
+  ],
+  [
+   "Tathdgatas,",
+   "Tathâgatas,"
+  ],
+  [
+   "Vairoianaramipratimatfdfita",
+   "Vairokanarasmipratimandita"
+  ],
+  [
+   "Vairoanarajmipratimatfdfita",
+   "Vairokanarasmipratimandita"
+  ],
+  [
+   "Vairoianaramipratimawita",
+   "Vairokanarasmipratimandita"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ]
+ ],
+ "2703": [
+  [
+   "Mah&sattva",
+   "Mahâsattva"
+  ],
+  [
+   "Kamaladalavimalanakshatrar&asahkusumitdbhigña,",
+   "Kamaladalavimalanakshatrarâgasaṅkusumitâbhigña,"
+  ]
+ ],
+ "2704": [
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Grzdhrakfi/a-mountains",
+   "Gridhrakûta-mountains"
+  ],
+  [
+   "Tathlgata",
+   "Tathâgata"
+  ]
+ ],
+ "2705": [
+  [
+   "a token",
+   "token"
+  ],
+  [
+   "Mawunl,",
+   "Mañgusrî,"
+  ],
+  [
+   "Tathdgata,",
+   "Tathâgata,"
+  ],
+  [
+   "Kamaladalavimalanakshatraraasankusumitdbhia,",
+   "Kamaladalavimalanakshatrarâgasaṅkusumitâbhigña,"
+  ],
+  [
+   "Vairoanarasmipratimatfdfita,",
+   "Vairokanarasmipratimandita,"
+  ],
+  [
+   "ko/is of Bodhisattvas",
+   "kotis of Bodhisattvas"
+  ],
+  [
+   "Mah&sattva Gadgadasvara,",
+   "Mahâsattva Gadgadasvara,"
+  ],
+  [
+   "M&ngVisrl,",
+   "Mañgusrî,"
+  ],
+  [
+   "Mauxrl,",
+   "Mañgusrî,"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ],
+  [
+   ".Sakyamunl,",
+   "Sâkyamuni,"
+  ],
+  [
+   "Mah&sattva Ma#fayii,",
+   "Mahâsattva Mañgusrî,"
+  ]
+ ],
+ "2706": [
+  [
+   "PrabhAtaratna,",
+   "Prabhûtaratna,"
+  ],
+  [
+   "Kamaladalavimalanakshatrarasankusumitbhi»a,",
+   "Kamaladalavimalanakshatrarâgasaṅkusumitâbhigña,"
+  ],
+  [
+   "Tath&gata, &c, the",
+   "Tathâgata, &c, the"
+  ],
+  [
+   "StApa",
+   "Stûpa"
+  ],
+  [
+   "Tathigata,",
+   "Tathâgata,"
+  ],
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ],
+  [
+   "Kamaladalavimalanakshatrarasankusumitdbhi£7a,",
+   "Kamaladalavimalanakshatrarâgasaṅkusumitâbhigña,"
+  ],
+  [
+   "Grs'dhrakti/a,",
+   "Gridhrakûta,"
+  ],
+  [
+   "Tdlas,",
+   "Tâlas,"
+  ],
+  [
+   "N&rdyana's.",
+   "Nârâyana's."
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Vairo£anarasmipratima«dfita,",
+   "Vairokanarasmipratimandita,"
+  ],
+  [
+   "Kamaladalavimalanakshatrardasankusumitbhia,",
+   "Kamaladalavimalanakshatrarâgasaṅkusumitâbhigña,"
+  ],
+  [
+   "Ma#£U?ri,",
+   "Mañgusrî,"
+  ],
+  [
+   "Saha- world.",
+   "Saha-world."
+  ]
+ ],
+ "2707": [
+  [
+   "Ma%uyrt,",
+   "Mañgusrî,"
+  ],
+  [
+   ".Sâkyamuni, the Tathâgata, &c.;",
+   "Sâkyamuni, the Tathâgata, &c.;"
+  ],
+  [
+   ".Sâkyamuni,",
+   "Sâkyamuni,"
+  ]
+ ],
+ "2708": [
+  [
+   "Padmari",
+   "Padmasrî"
+  ],
+  [
+   "Mah&sattva Gadgadasvara now",
+   "Mahâsattva Gadgadasvara now"
+  ],
+  [
+   "Padmarri,",
+   "Padmasrî,"
+  ],
+  [
+   "Dost",
+   "dost"
+  ],
+  [
+   "Mah&sattva Gadgadasvara had",
+   "Mahâsattva Gadgadasvara had"
+  ],
+  [
+   "Meghadundubhisvararda, the Tath&gata,",
+   "Meghadundubhisvararda, the Tathâgata,"
+  ],
+  [
+   "Meghadundubhisvararda,",
+   "Meghadundubhisvararâga,"
+  ],
+  [
+   "Mah£sattva",
+   "Mahâsattva"
+  ],
+  [
+   "vessels-",
+   "vessels."
+  ],
+  [
+   "Meghadundubhisvarara,the Tath&gata,",
+   "Meghadundubhisvararâga, the Tathâgata,"
+  ],
+  [
+   "Tathdgata Meghadundubhisvarara,",
+   "Tathâgata Meghadundubhisvararâga,"
+  ],
+  [
+   "Mah&sattva",
+   "Mahâsattva"
+  ],
+  [
+   "Meghadundubhisvarar&£a",
+   "Meghadundubhisvararâga"
+  ],
+  [
+   "(i. e. the",
+   "(i.e. the"
+  ],
+  [
+   "Tathigata called",
+   "Tathâgata called"
+  ],
+  [
+   "Tathigata,",
+   "Tathâgata,"
+  ],
+  [
+   ".Sâkyamuni,",
+   "Sâkyamuni,"
+  ],
+  [
+   "Tath&gata?",
+   "Tathâgata?"
+  ]
+ ],
+ "2709": [
+  [
+   "con-",
+   "converted"
+  ],
+  [
+   "man 2.",
+   "man."
+  ],
+  [
+   "Padmarrt,",
+   "Padmasrî,"
+  ],
+  [
+   "Yamas",
+   "Yama's"
+  ],
+  [
+   "nuns,",
+   "nun's,"
+  ]
+ ],
+ "2711": [
+  [
+   "Mahdsattva",
+   "Mahâsattva"
+  ],
+  [
+   "Padmarf,",
+   "Padmasrî,"
+  ],
+  [
+   "Tathigata",
+   "Tathâgata"
+  ],
+  [
+   "Tath£- gata.",
+   "Tathâgata."
+  ],
+  [
+   "Tathdgata",
+   "Tathâgata"
+  ],
+  [
+   "Satpurusha; the real … breath. verted by",
+   "by"
+  ]
+ ],
+ "2712": [
+  [
+   "Mahdsattva Padmairt:",
+   "Mahâsattva Padmasrî:"
+  ],
+  [
+   "Tathigata,",
+   "Tathâgata,"
+  ],
+  [
+   "kyamuni,",
+   "Sâkyamuni,"
+  ],
+  [
+   "Mah&sattva Gadgadasvara,",
+   "Mahâsattva Gadgadasvara,"
+  ],
+  [
+   "Mah&sattva",
+   "Mahâsattva"
+  ],
+  [
+   "Padmart",
+   "Padmasrî"
+  ]
+ ],
+ "2713": [
+  [
+   "Mahdsattva",
+   "Mahâsattva"
+  ],
+  [
+   "Mah&sattvas",
+   "Mahâsattvas"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "expounded 2,",
+   "expounded,"
+  ]
+ ],
+ "2714": [
+  [
+   "Sarvartipasandansana,",
+   "Sarvarûpasandarsana,"
+  ],
+  [
+   "Mah&sattvas",
+   "Mahâsattvas"
+  ],
+  [
+   "It need not … d 2 meditation",
+   "meditation"
+  ]
+ ],
+ "2715": [
+  [
+   "Mah&sattva Prad&n&rAra;",
+   "Mahâsattva Pradânasûra;"
+  ],
+  [
+   "impetuosity 2,",
+   "impetuosity,"
+  ],
+  [
+   "Bhaishayar&a,",
+   "Bhaishagyarâga,"
+  ],
+  [
+   "M&ngusrl,",
+   "Mañgusrî,"
+  ],
+  [
+   ".S&kyamuni, the Tath&gata, &c.;",
+   ".S&kyamuni, the Tathâgata, &c.;"
+  ],
+  [
+   ".S&kyamuni, the Tathâgata,",
+   "Sâkyamuni, the Tathâgata,"
+  ],
+  [
+   "Tath&gata, &c.;",
+   "Tathâgata, &c.;"
+  ],
+  [
+   "Tathdgata,",
+   "Tathâgata,"
+  ],
+  [
+   "Kamaladalavimalanakshatrarasankusumitbhia,",
+   "Kamaladalavimalanakshatrarâgasaṅkusumitâbhigña,"
+  ],
+  [
+   "ko/is of Bodhisattvas",
+   "kotis of Bodhisattvas"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "TathAgata,",
+   "Tathâgata,"
+  ],
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ],
+  [
+   ".S&kyamuni,",
+   "Sâkyamuni,"
+  ],
+  [
+   "Mah&sattva",
+   "Mahâsattva"
+  ]
+ ],
+ "2716": [
+  [
+   "This quality stamps … 4, note. Bodhisattvas",
+   "Bodhisattvas"
+  ]
+ ],
+ "2737": [
+  [
+   "ko/is of creatures, sailing",
+   "kotis of creatures, sailing"
+  ],
+  [
+   "Mah&sattva Avalokitervara,",
+   "Mahâsattva Avalokitesvara,"
+  ],
+  [
+   "Mah&sattva Avalokitesvara,",
+   "Mahâsattva Avalokitesvara,"
+  ],
+  [
+   "Mahdsattva Avalokitervara,",
+   "Mahâsattva Avalokitesvara,"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Mahdsattva",
+   "Mahâsattva"
+  ],
+  [
+   "Mah&sattva Avalokitervara",
+   "Mahâsattva Avalokitesvara"
+  ],
+  [
+   "Mah&sattva",
+   "Mahâsattva"
+  ]
+ ],
+ "2738": [
+  [
+   "asunder 4.",
+   "asunder."
+  ],
+  [
+   "3 implores",
+   "implores"
+  ]
+ ],
+ "2740": [
+  [
+   "MaMsattva",
+   "Mahâsattva"
+  ],
+  [
+   "girl 2,",
+   "girl,"
+  ],
+  [
+   "Mahdsattva Avalokitesvara. If a",
+   "Mahâsattva Avalokitesvara. If a"
+  ],
+  [
+   "Mah&sattva Avalokitervara,",
+   "Mahâsattva Avalokitesvara,"
+  ],
+  [
+   "Mah&sattva!",
+   "Mahâsattva!"
+  ],
+  [
+   "A valokitervara",
+   "Avalokitesvara"
+  ],
+  [
+   "Mahdsattva Avalokitesvara,",
+   "Mahâsattva Avalokitesvara,"
+  ],
+  [
+   "Mahdsattva Avalokitesvara.",
+   "Mahâsattva Avalokitesvara."
+  ],
+  [
+   "Mahdsattva",
+   "Mahâsattva"
+  ],
+  [
+   "Vadhyagh&takSna'JW tani sastrdni (sic) vijiryeyu. family,",
+   "family,"
+  ]
+ ],
+ "2741": [
+  [
+   "Avalokitervara",
+   "Avalokitesvara"
+  ],
+  [
+   "Mahlisattva",
+   "Mahâsattva"
+  ],
+  [
+   "sixty- two",
+   "sixty-two"
+  ]
+ ],
+ "2743": [
+  [
+   "Mah&sattva",
+   "Mahâsattva"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "adores the Bodhisattva Mahcisattva",
+   "adores the Bodhisattva Mahâsattva"
+  ],
+  [
+   "Mahcisattva Avalokitesvara",
+   "Mahâsattva Avalokitesvara"
+  ],
+  [
+   "Mahcisattva",
+   "Mahâsattva"
+  ],
+  [
+   "Dvashash/inaw Gang£°. the",
+   "the"
+  ]
+ ],
+ "2744": [
+  [
+   "Bodhi-",
+   "Bodhisattva"
+  ],
+  [
+   "Varap&rci.",
+   "Vagrapâni."
+  ],
+  [
+   "Varapiwi 4,",
+   "Vagrapâni,"
+  ],
+  [
+   "Br&hman,",
+   "Brâhman,"
+  ],
+  [
+   "1-rvara;",
+   "Îsvara;"
+  ],
+  [
+   "lvara,",
+   "Îsvara,"
+  ],
+  [
+   "Mahcisattva Avalokitervara",
+   "Mahâsattva Avalokitesvara"
+  ],
+  [
+   "Mahcisattva Akshayamati:",
+   "Mahâsattva Akshayamati:"
+  ],
+  [
+   "Avalokitervara?",
+   "Avalokitesvara?"
+  ],
+  [
+   "Mahcisattva A valokitevara",
+   "Mahâsattva Avalokitesvara"
+  ]
+ ],
+ "2745": [
+  [
+   "Avalokitervara,",
+   "Avalokitesvara,"
+  ],
+  [
+   "VaTapam is the … sattva Mah&sattva Avalokitervara",
+   "Mahâsattva Avalokitesvara"
+  ]
+ ],
+ "2746": [
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ],
+  [
+   ".S&kyamuni,",
+   "Sâkyamuni,"
+  ],
+  [
+   "GarWas,",
+   "Garudas,"
+  ],
+  [
+   "N&gas,",
+   "Nâgas,"
+  ],
+  [
+   "Mahdsattva Akshayamati and",
+   "Mahâsattva Akshayamati and"
+  ],
+  [
+   "Mahdsattva Akshayamati,",
+   "Mahâsattva Akshayamati,"
+  ],
+  [
+   "Mah&sattva Avalokitesvara",
+   "Mahâsattva Avalokitesvara"
+  ],
+  [
+   "Mahdsattva Avalokitesvara",
+   "Mahâsattva Avalokitesvara"
+  ],
+  [
+   "Mah&sattva Akshayamati",
+   "Mahâsattva Akshayamati"
+  ],
+  [
+   "Mah&sattva Avalokitexvara?",
+   "Mahâsattva Avalokitesvara?"
+  ],
+  [
+   "{o",
+   "to"
+  ],
+  [
+   "Mahdsattva",
+   "Mahâsattva"
+  ]
+ ],
+ "2747": [
+  [
+   "Mah&sattva Avalokitervara",
+   "Mahâsattva Avalokitesvara"
+  ]
+ ],
+ "2749": [
+  [
+   "Avalokitwvara",
+   "Avalokitesvara"
+  ],
+  [
+   "A!ltradhvaa",
+   "Kitradhvaga"
+  ]
+ ],
+ "2750": [
+  [
+   "Avalokitervara.",
+   "Avalokitesvara."
+  ],
+  [
+   "Altradhvaa:",
+   "Kitradhvaga;"
+  ],
+  [
+   "stood 2,",
+   "stood,"
+  ]
+ ],
+ "2751": [
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "-ons",
+   "-Æons"
+  ]
+ ],
+ "2752": [
+  [
+   "3 will",
+   "will"
+  ]
+ ],
+ "2753": [
+  [
+   "Avalokitervara,",
+   "Avalokitesvara,"
+  ]
+ ],
+ "2754": [
+  [
+   "waters 4.",
+   "waters."
+  ]
+ ],
+ "2758": [
+  [
+   "Smarato (for smaratu), Avalokitexvaraazalarae na kad&& sidati. 7.",
+   "7."
+  ]
+ ],
+ "2764": [
+  [
+   "N&gas,",
+   "Nâgas,"
+  ]
+ ],
+ "2766": [
+  [
+   "Avalokitcsvara,",
+   "Avalokitesvara,"
+  ]
+ ],
+ "2773": [
+  [
+   "The words in … later hand. kind,",
+   "kind,"
+  ]
+ ],
+ "2774": [
+  [
+   "world 1.",
+   "world."
+  ]
+ ],
+ "2775": [
+  [
+   "mind 2,",
+   "mind,"
+  ]
+ ],
+ "2776": [
+  [
+   "Avalokitervara,",
+   "Avalokitesvara,"
+  ]
+ ],
+ "2777": [
+  [
+   "Avalokitervara,",
+   "Avalokitesvara,"
+  ]
+ ],
+ "2778": [
+  [
+   "Avalokitervara,",
+   "Avalokitesvara,"
+  ]
+ ],
+ "2779": [
+  [
+   "Avalokitervara,",
+   "Avalokitesvara,"
+  ]
+ ],
+ "2781": [
+  [
+   "sorrows 1;",
+   "sorrows;"
+  ],
+  [
+   "Kr/pasa/rcbhtitamaitragaritS (voc.) jubhaguaa maitramanS mahdghand (voc.) 27.",
+   "27."
+  ]
+ ],
+ "2783": [
+  [
+   "<7ina.",
+   "Gina."
+  ],
+  [
+   "Amitdbha,",
+   "Amitâbha,"
+  ]
+ ],
+ "2784": [
+  [
+   "men 3,",
+   "men,"
+  ],
+  [
+   "AmitAbha,",
+   "Amitâbha,"
+  ],
+  [
+   "Sukhikara 2",
+   "Sukhâkara"
+  ]
+ ],
+ "2786": [
+  [
+   ".SSla-king 4.",
+   "Sâla-king."
+  ],
+  [
+   "Amitibha",
+   "Amitâbha"
+  ]
+ ],
+ "2790": [
+  [
+   "world O",
+   "world. O"
+  ],
+  [
+   "I do not understand the meaning of this compound. In the 33.",
+   "33."
+  ]
+ ],
+ "2791": [
+  [
+   "Mahctsattva",
+   "Mahâsattva"
+  ],
+  [
+   "Masattva Avalokitervara",
+   "Mahâsattva Avalokitesvara"
+  ],
+  [
+   "Dharmaparyclya",
+   "Dharmaparyâya"
+  ]
+ ],
+ "2792": [
+  [
+   "compared l.",
+   "compared."
+  ]
+ ],
+ "2814": [
+  [
+   "Nakshatrarâgâditya,the",
+   "Nakshatrarâgâditya, the"
+  ],
+  [
+   "Galadharagargitaghoshasusvaranakshatrarâgasankusumitâbhigña a",
+   "Galadharagargitaghoshasusvaranakshatrarâgasaṅkusumitâbhigña a"
+  ],
+  [
+   "Galadharagargitaghoshasusvaranakshatrarâgasankusumitâbhigña,",
+   "Galadharagargitaghoshasusvaranakshatrarâgasaṅkusumitâbhigña,"
+  ]
+ ],
+ "2821": [
+  [
+   "Galadharagagitaghoshasusvaranakshatrarâgasakusumitâbhigña,",
+   "Galadharagargitaghoshasusvaranakshatrarâgasaṅkusumitâbhigña,"
+  ],
+  [
+   "Galadharagargitaghoshasusvarana­kshatrarâsaṅkusumitâbhigña,the",
+   "Galadharagargitaghoshasusvaranakshatrarâgasaṅkusumitâbhigña, the"
+  ]
+ ],
+ "2823": [
+  [
+   "Sarvagu«alarik£ravyfiha 2.",
+   "Sarvagunâlankâravyûha."
+  ],
+  [
+   ".Subhavyûha acquired",
+   "Subhavyûha acquired"
+  ],
+  [
+   ".Subhavyûha, with",
+   "Subhavyûha, with"
+  ],
+  [
+   "Tathdgata, &c.",
+   "Tathâgata, &c."
+  ],
+  [
+   "(Saladharagaritaghoshasusvaranakshatrardasankusumitibhiwa,",
+   "Galadharagargitaghoshasusvaranakshatrarâgasaṅkusumitâbhigña,"
+  ],
+  [
+   ".Subhavyûha, young",
+   "Subhavyûha, young"
+  ],
+  [
+   ".Subhavyûha,",
+   "Subhavyûha,"
+  ],
+  [
+   "Tathdgata,",
+   "Tathâgata,"
+  ],
+  [
+   "<7aldharagaritaghoshasusvaranakshatrarasankusumitdbhia,",
+   "Galadharagargitaghoshasusvaranakshatrarâgasaṅkusumitâbhigña,"
+  ]
+ ],
+ "2825": [
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ],
+  [
+   "aladharagaritaghoshasusvaranakshatrarasankusumit£bhi£72a,",
+   "Galadharagargitaghoshasusvaranakshatrarâgasaṅkusumitâbhigña,"
+  ],
+  [
+   ".Subhavyûha",
+   "Subhavyûha"
+  ],
+  [
+   "Tils",
+   "Tâls"
+  ],
+  [
+   "I. e. collocation … good qualities. quired",
+   "quired"
+  ]
+ ],
+ "2826": [
+  [
+   "Tath&gata.",
+   "Tathâgata."
+  ],
+  [
+   "master 2,",
+   "master,"
+  ],
+  [
+   "Tathdgata,",
+   "Tathâgata,"
+  ],
+  [
+   "GaladharagaritaghoshasusvaranakshatrarasahkusumitAbhif»a,",
+   "Galadharagargitaghoshasusvaranakshatrarâgasaṅkusumitâbhigña,"
+  ]
+ ],
+ "2828": [
+  [
+   "Tath£gatas,",
+   "Tathâgatas,"
+  ],
+  [
+   "I.e. of a teacher, xdstr/kr/'tyena. proceeded:",
+   "proceeded:"
+  ]
+ ],
+ "2829": [
+  [
+   "Cr«4",
+   "Ûrnâ"
+  ],
+  [
+   "Tath£gata",
+   "Tathâgata"
+  ],
+  [
+   "Galadharagaritaghoshasusvaranakshatrarasankusumitdbhia,",
+   "Galadharagargitaghoshasusvaranakshatrarâgasaṅkusumitâbhigña,"
+  ]
+ ],
+ "2830": [
+  [
+   "Tathfigata",
+   "Tathâgata"
+  ],
+  [
+   "Tathigata",
+   "Tathâgata"
+  ],
+  [
+   "TathSgatas",
+   "Tathâgata's"
+  ],
+  [
+   "Tathdgata,",
+   "Tathâgata,"
+  ],
+  [
+   "Galadharagaritaghoshasusvaranakshatrarasankusumitftbhigna. y",
+   "Galadharagargitaghoshasusvaranakshatrarâgasaṅkusumitâbhigña,"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Tath£gata,&c,",
+   "Tathâgata,"
+  ],
+  [
+   "Galadharagarghoshasusvaranakshatrarfiasankusumitbhiwa,",
+   "Galadharagargitaghoshasusvaranakshatrarâgasaṅkusumitâbhigña,"
+  ],
+  [
+   ".Subhavyûha,",
+   "Subhavyûha,"
+  ]
+ ],
+ "2831": [
+  [
+   "Tathdgata,",
+   "Tathâgata,"
+  ],
+  [
+   "Caladharagarfitaghoshasusvaranakshatrarsankusumitbhigfidi,",
+   "Galadharagargitaghoshasusvaranakshatrarâgasaṅkusumitâbhigña,"
+  ],
+  [
+   "Tathfigata",
+   "Tathâgata"
+  ],
+  [
+   "king.5ubhavytiha:",
+   "king Subhavyûha:"
+  ],
+  [
+   "Tathigata sittings",
+   "Tathâgata sitting"
+  ],
+  [
+   "Vimaladatti",
+   "Vimaladattâ"
+  ],
+  [
+   ".5ubhavyfiha",
+   "Subhavyûha"
+  ],
+  [
+   "Tathigata,",
+   "Tathâgata,"
+  ],
+  [
+   "aldharagaritaghoshasusvaranakshatrarlasankusumibhia,",
+   "Galadharagargitaghoshasusvaranakshatrarâgasaṅkusumitâbhigña,"
+  ]
+ ],
+ "2832": [
+  [
+   ".Subhavyûha and",
+   "Subhavyûha and"
+  ],
+  [
+   "VimaladattS,",
+   "Vimaladattâ,"
+  ],
+  [
+   "Vairoanaramipratimawitardfa 2,",
+   "Vairokanarasmipratimanditarâga,"
+  ],
+  [
+   "Mahdsattva",
+   "Mahâsattva"
+  ],
+  [
+   "VimaladattA",
+   "Vimaladattâ"
+  ],
+  [
+   ".Subhavyilha.",
+   "Subhavyûha."
+  ],
+  [
+   "Mah£sattva",
+   "Mahâsattva"
+  ],
+  [
+   ".Subhavyûha at",
+   "Subhavyûha at"
+  ],
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ],
+  [
+   "Vistir«avati",
+   "Vistîrnavatî"
+  ],
+  [
+   "Tath£gata .SSlendrar&a,",
+   "Tathâgata Sâlendrarâga,"
+  ],
+  [
+   "Abhyudgatar&a.",
+   "Abhyudgatarâga."
+  ],
+  [
+   "Vistir/zavati;",
+   "Vistîrnavatî;"
+  ],
+  [
+   "S&lendrar&a 1,",
+   "Sâlendrarâga,"
+  ],
+  [
+   "Tath&gata",
+   "Tathâgata"
+  ],
+  [
+   ".Subhavyûha,",
+   "Subhavyûha,"
+  ],
+  [
+   "Here I have … approach the Lord.",
+   ":"
+  ]
+ ],
+ "2834": [
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Bhaishaar&asamudgata",
+   "Bhaishagyarâgasamudgata"
+  ],
+  [
+   ".Subhavyûha. With",
+   "Subhavyûha. With"
+  ],
+  [
+   "Bhaishayarasamudgata,",
+   "Bhaishagyarâgasamudgata,"
+  ],
+  [
+   ".Subhavyûha.",
+   "Subhavyûha."
+  ],
+  [
+   "Burnoufs reading has dhvaa for r&a. the",
+   "the"
+  ]
+ ],
+ "2852": [
+  [
+   "roots 3;",
+   "roots;"
+  ],
+  [
+   "This Dharmapary&ya",
+   "This Dharmaparyâya"
+  ],
+  [
+   "Mah&sattva",
+   "Mahâsattva"
+  ],
+  [
+   "2 among",
+   "among"
+  ],
+  [
+   "L,aw,",
+   "Law,"
+  ],
+  [
+   "the Dharmapary&ya",
+   "the Dharmaparyâya"
+  ],
+  [
+   "Mah£sattvas.",
+   "Mahâsattvas."
+  ],
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ],
+  [
+   ".Sâkyamuni",
+   "Sâkyamuni"
+  ]
+ ],
+ "2855": [
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ],
+  [
+   "We would say: she must have a good antecedent behaviour. plinary",
+   "plinary"
+  ]
+ ],
+ "2856": [
+  [
+   "Dharmapary&ya 2.",
+   "Dharmaparyâya."
+  ],
+  [
+   "Dharmapary&ya.",
+   "Dharmaparyâya."
+  ],
+  [
+   "M&ra;",
+   "Mâra;"
+  ],
+  [
+   "Mirak&yikas,",
+   "Mârakâyikas,"
+  ],
+  [
+   "M&ra,",
+   "Mâra,"
+  ],
+  [
+   "M&ra",
+   "Mâra"
+  ],
+  [
+   "blows 1,",
+   "blows,"
+  ],
+  [
+   "Sfltr&nta;",
+   "Sûtrânta;"
+  ]
+ ],
+ "2858": [
+  [
+   "ko/is,",
+   "kotis,"
+  ],
+  [
+   "Dharmapary&ya,",
+   "Dharmaparyâya,"
+  ],
+  [
+   "Dharmapary£ya,",
+   "Dharmaparyâya,"
+  ],
+  [
+   "Samantabhadra renders the … one knows seen",
+   "seen"
+  ]
+ ],
+ "2859": [
+  [
+   "dh&ram, ivartani sawvartani sanghaparlkshite sanghanirghitani dharmaparikshite sarva-",
+   "dhârani, âvartani samvartani saṅghaparîkshite saṅghanirghâtani dharmaparîkshite sarvasattvarutakausalyânugate"
+  ],
+  [
+   "Adadfe daiapati, da#d&vartani da«dakujale da»dasudh&ri dh&ri sudh&rapati,",
+   "Adande dandapati, dandâvartani dandakusale dandasudhâri dhâri sudhârapati,"
+  ],
+  [
+   "blows 2,",
+   "blows,"
+  ]
+ ],
+ "2862": [
+  [
+   "Or punishment. sattvarutakausalyânugate simhavikrîdite.",
+   "simhavikrîdite."
+  ]
+ ],
+ "2863": [
+  [
+   "Dharmapary&ya,",
+   "Dharmaparyâya,"
+  ],
+  [
+   "write this Dharmapary&ya",
+   "write this Dharmaparyâya"
+  ],
+  [
+   "ko/is",
+   "kotis"
+  ],
+  [
+   "Mah&sattva",
+   "Mahâsattva"
+  ],
+  [
+   "Dharmapary&ya of",
+   "Dharmaparyâya of"
+  ],
+  [
+   "family 1,",
+   "family,"
+  ],
+  [
+   "Dharmapary&ya;",
+   "Dharmaparyâya;"
+  ],
+  [
+   "eightyfour",
+   "eighty-four"
+  ],
+  [
+   "ones mind",
+   "one's mind"
+  ]
+ ],
+ "2864": [
+  [
+   "Gambudvtpa.",
+   "Gambudvîpa."
+  ],
+  [
+   "Dharmapary&ya,",
+   "Dharmaparyâya,"
+  ],
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ],
+  [
+   "Burnoufs reading has, … the sequel. family",
+   "family"
+  ]
+ ],
+ "2865": [
+  [
+   "Tath&gata 1.",
+   "Tathâgata."
+  ],
+  [
+   ".Sâkyamuni",
+   "Sâkyamuni"
+  ],
+  [
+   "Tath&gata vS&kyamuni",
+   "Tathâgata Sâkyamuni"
+  ],
+  [
+   "Dharmapary&ya;",
+   "Dharmaparyâya;"
+  ],
+  [
+   "Tath&gata .S&kyamuni.",
+   "Tathâgata Sâkyamuni."
+  ],
+  [
+   "Tath&gata S&- kyamuni;",
+   "Tathâgata Sâkyamuni;"
+  ],
+  [
+   ".S&kyamuni;",
+   "Sâkyamuni;"
+  ],
+  [
+   "Tathigata,",
+   "Tathâgata,"
+  ],
+  [
+   ".S&kyamuni,",
+   "Sâkyamuni,"
+  ],
+  [
+   "Mahcisattva",
+   "Mahâsattva"
+  ],
+  [
+   "Tath&gata, &c M",
+   "Tathâgata, &c.,"
+  ],
+  [
+   ".Sfikyamuni,",
+   "Sâkyamuni,"
+  ]
+ ],
+ "2866": [
+  [
+   "Dharmapary&ya",
+   "Dharmaparyâya"
+  ],
+  [
+   "Sfttr£nta.",
+   "Sûtrânta."
+  ],
+  [
+   "righteousness 2;",
+   "righteousness;"
+  ],
+  [
+   "Sfttr&ntas",
+   "Sûtrântas"
+  ],
+  [
+   "If I rightly … life, have will",
+   "will"
+  ]
+ ],
+ "2869": [
+  [
+   "Svabh£vadharmasamanv&gata, which may … vulgar materialists. wicked",
+   "wicked"
+  ]
+ ],
+ "2879": [
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ],
+  [
+   ".Sâkyamuni,",
+   "Sâkyamuni,"
+  ]
+ ],
+ "2880": [
+  [
+   "Tath&gata,",
+   "Tathâgata,"
+  ]
+ ],
+ "2883": [
+  [
+   "Mahsâttvas",
+   "Mahâsattvas"
+  ],
+  [
+   "Vtsishtakâritra,",
+   "Visishtakâritra,"
+  ]
+ ]
+}

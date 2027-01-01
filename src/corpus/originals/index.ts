@@ -1,4 +1,5 @@
 import type { Work } from '../works.js';
+import { loadCbeta } from './cbeta.js';
 import { loadEbible } from './ebible.js';
 import { loadEdition } from './editions.js';
 import { loadGanjoor } from './ganjoor.js';
@@ -12,6 +13,7 @@ import { sirachVerses } from './sirach.js';
 import { loadScans } from './scans.js';
 import type { SourceText } from './source.js';
 import { loadSuttaCentral } from './suttacentral.js';
+import { loadTibetan } from './tibetan.js';
 import { loadWikisource } from './wikisource.js';
 
 export interface Original {
@@ -42,6 +44,10 @@ export function loadSource(work: Work, cacheDir: string): Promise<SourceText> {
       return loadScans(id, cacheDir);
     case 'sanskrit':
       return loadSanskrit(id, cacheDir);
+    case 'cbeta':
+      return loadCbeta(id, cacheDir);
+    case 'tibetan':
+      return loadTibetan(id, cacheDir);
     case 'gita':
       return loadGita(cacheDir);
     case 'edition':

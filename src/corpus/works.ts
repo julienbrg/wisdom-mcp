@@ -9,6 +9,8 @@ type OriginalSource =
   | 'ganjoor'
   | 'scans'
   | 'sanskrit'
+  | 'cbeta'
+  | 'tibetan'
   | 'english';
 
 export interface Work {
@@ -1480,5 +1482,77 @@ export const PILOT_WORKS: Work[] = [
     year: 1896,
     source: 'https://en.wikisource.org/wiki/The_Rig_Veda',
     original: 'sanskrit',
+  },
+  {
+    id: 'diamond-sutra',
+    author: 'Attributed to the Buddha',
+    title: 'The Diamond Sutra',
+    originalTitle: '金剛般若波羅蜜經',
+    originalLanguage: 'lzh',
+    tradition: 'indian',
+    translator: 'William Gemmell',
+    year: 1912,
+    source: 'https://www.gutenberg.org/ebooks/64623',
+    original: 'cbeta',
+  },
+  {
+    id: 'heart-sutra',
+    author: 'Anonymous',
+    title: 'The Heart Sutra (Larger and Smaller)',
+    originalTitle: 'Prajñāpāramitāhṛdayasūtra',
+    originalLanguage: 'san',
+    tradition: 'indian',
+    translator: 'F. Max Müller',
+    year: 1894,
+    source: 'https://archive.org/details/buddhistmahy02cowe',
+    original: 'sanskrit',
+  },
+  {
+    id: 'lotus-sutra',
+    author: 'Anonymous',
+    title: 'The Lotus Sutra (Saddharma-Pundarika)',
+    originalTitle: 'Saddharmapuṇḍarīkasūtra',
+    originalLanguage: 'san',
+    tradition: 'indian',
+    translator: 'H. Kern',
+    year: 1884,
+    source: 'https://archive.org/details/saddharmapundar00cambuoft',
+    original: 'sanskrit',
+  },
+  {
+    id: 'bodhicaryavatara',
+    author: 'Shantideva',
+    title: 'The Path of Light (Bodhicaryavatara)',
+    originalTitle: 'Bodhicaryāvatāra',
+    originalLanguage: 'san',
+    tradition: 'indian',
+    translator: 'L. D. Barnett',
+    year: 1909,
+    source: 'https://archive.org/details/pathoflight00santiala',
+    original: 'sanskrit',
+  },
+  {
+    id: 'bardo-thodol',
+    author: 'Attributed to Padmasambhava',
+    title: 'The Tibetan Book of the Dead',
+    originalTitle: 'བར་དོ་ཐོས་གྲོལ་ཆེན་མོ',
+    originalLanguage: 'bod',
+    tradition: 'indian',
+    translator: 'Kazi Dawa-Samdup and W. Y. Evans-Wentz',
+    year: 1927,
+    source: 'https://archive.org/details/the-tibetan-book-of-the-dead_202401',
+    original: 'tibetan',
+  },
+  {
+    id: 'milarepa',
+    author: 'Tsangnyön Heruka',
+    title: 'Tibet’s Great Yogi Milarepa',
+    originalTitle: 'རྗེ་བཙུན་མི་ལ་རས་པའི་རྣམ་ཐར',
+    originalLanguage: 'bod',
+    tradition: 'indian',
+    translator: 'Kazi Dawa-Samdup and W. Y. Evans-Wentz',
+    year: 1928,
+    source: 'https://archive.org/details/dli.ministry.06735',
+    original: 'tibetan',
   },
 ];

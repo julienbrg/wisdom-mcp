@@ -767,6 +767,22 @@ test('rig veda: a verse per number, in the order of the selection, notes left ou
   );
 });
 
+test('diamond sutra: chapters by number, two run together, notes left out', () => {
+  const segs = segment('diamond-sutra', [
+    'PREFACE',
+    '[Chapter 1]',
+    'Thus have I heard',
+    '[1] A note',
+    'that goes on.',
+    '[Chapter 3 and 4]',
+    'The Lord Buddha',
+  ]);
+  assert.deepEqual(
+    segs.map((s) => s.ref),
+    [null, null, '1', null, null, null, '3-4'],
+  );
+});
+
 test('anchored: marks of the scan and printed verse numbers are dropped from the verses', () => {
   const read = (work: string, blocks: string[], anchors: [string | null, string][]) =>
     anchored(work, blocks, anchors).map((s) => [s.refUnit, s.text]);
@@ -811,6 +827,79 @@ test('anchored: a scan is read in the spelling its correct words are kept in', (
   assert.equal(
     segment.text,
     "1. Then therefore the enquiry into Brahman--'that', as Chandogya says",
+  );
+});
+
+test('anchored: the path of light without its note marks', () => {
+  const blocks = Array.from({ length: 138 }, () => '');
+  blocks[136] =
+    '~T)EVERENTLY  bowing  before  the  Blessed \n•*-»  Ones (1),  I  will  tell  the  way ;';
+  assert.deepEqual(
+    anchored('bodhicaryavatara', blocks.slice(0, 137), [['1.1-3', 'Reverently bowing']])
+      .filter((s) => s.ref)
+      .map((s) => [s.ref, s.text.replace(/\s+/g, ' ')]),
+    [['1.1-3', 'Reverently bowing before the Blessed Ones, I will tell the way;']],
+  );
+});
+
+test('anchored: the Lotus Sutra by the numbers of its Sanskrit, without its footnotes', () => {
+  const blocks = [
+    'Thus have I heard. Once upon a time the Lord',
+    'Perhaps, a spurious passage.',
+    '28. The  Lord of men ;',
+  ];
+  assert.deepEqual(
+    anchored('lotus-sutra', blocks, [
+      ['1 §1-2', 'Thus have I heard.'],
+      ['2.28-29', '28. The Lord'],
+    ]).map((s) => [s.ref, s.text]),
+    [
+      ['1 §1-2', 'Thus have I heard. Once upon a time the Lord'],
+      [null, 'Perhaps, a spurious passage.'],
+      ['2.28-29', '28. The  Lord of men;'],
+    ],
+  );
+});
+
+test('anchored: the Tibetan Book of the Dead without its note marks', () => {
+  const blocks = Array.from({ length: 854 }, () => '');
+  blocks[852] = 'To the Divine Body of Truth,! the Incomprehensible, Bound-\nless Light ;';
+  blocks[853] =
+    'To the Divine Body of Perfect Endowment,? Who are the Lotus and the \nPeaceful and the Wrathful Deities ; 3';
+  assert.deepEqual(
+    anchored('bardo-thodol', blocks, [
+      ['1.1', 'To the Divine Body of Truth'],
+      ['1.1', 'To the Divine Body of Perfect'],
+    ])
+      .filter((s) => s.ref)
+      .map((s) => [s.ref, s.text.replace(/\s+/g, ' ')]),
+    [
+      ['1.1', 'To the Divine Body of Truth, the Incomprehensible, Boundless Light;'],
+      [
+        '1.1',
+        'To the Divine Body of Perfect Endowment, Who are the Lotus and the Peaceful and the Wrathful Deities;',
+      ],
+    ],
+  );
+});
+
+test('anchored: the quote marks that open the verses of Milarepa', () => {
+  const blocks = [
+    '[HEREIN] I wish to narrate the history of a Great Yogi',
+    '‘«“ The price mine aunt brought for my field is things wrung \nout of avarice ;',
+    '* Tender-hearted folk spoke to Jetsiin of “ the \nland ”.? ',
+  ];
+  assert.deepEqual(
+    anchored('milarepa', blocks, [
+      ['Introduction 1', '[HEREIN] I'],
+      ['10.31', '‘“The price'],
+      ['2.5', '‘Tender-hearted folk'],
+    ]).map((s) => s.text.replace(/\s+/g, ' ').trim()),
+    [
+      '[HEREIN] I wish to narrate the history of a Great Yogi',
+      '‘“The price mine aunt brought for my field is things wrung out of avarice;',
+      '‘Tender-hearted folk spoke to Jetsün of “the land ”.',
+    ],
   );
 });
 

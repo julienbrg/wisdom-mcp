@@ -63,11 +63,34 @@ export function numbered(text: string, number: RegExp, unit = (n: string) => n):
 const lines = (markup: string) =>
   markupText(markup, (tag) => /^(?:note|head|orig|teiheader)$/.test(tag));
 
+/** The text without the page numbers of the edition, in brackets or not. */
+const unpaged = (body: string) => lines(body.replace(/\(<hi[^>]*>[^<]*<\/hi>\)/g, ''));
+
 /** The stanzas of a TEI text, by their id: "RV_1.001.01" is 1.1.1. */
 export function stanzas(markup: string): Units {
   return [...markup.matchAll(/<lg xml:id="\w+?_([\d.]+)">([\s\S]*?)<\/lg>/g)].map(
     ([, id, lg]) => [id.split('.').map(Number).join('.'), verse(lines(lg))] as const,
   );
+}
+
+/** Verses by their number, and the prose of each chapter by the place of its paragraph: "1 §3". */
+export function paragraphs(markup: string): Units {
+  let chapter = '';
+  let n = 0;
+  const units: [unit: string, body: string][] = [];
+  for (const [, tag, body] of markup.matchAll(/<(p|lg)>([\s\S]*?)<\/\1>/g)) {
+    const text = unpaged(body);
+    const title = text.match(/^Saddhp_(\d+): [^|]*[|\s]*/);
+    const number = text.match(/\/\/ Saddhp_([\d.]+) \/\/$/);
+    if (title) {
+      [chapter, n] = [title[1], 0];
+      // The opening prose of chapter 21 stands in the same paragraph as its title.
+      const rest = text.slice(title[0].length);
+      if (rest) units.push([`${chapter} §${++n}`, verse(rest)]);
+    } else if (number) units.push([number[1], verse(text.slice(0, number.index))]);
+    else if (tag === 'p') units.push([`${chapter} §${++n}`, verse(text)]);
+  }
+  return units;
 }
 
 /** The digits that mark an accent are dropped, but not the one of a lengthened "ī3m̐". */
@@ -189,6 +212,30 @@ const WORKS: Record<string, Page[]> = {
     },
   ],
   'rig-veda-hymns': [gretil('Rgveda-edAufrecht', unaccented)],
+  bodhicaryavatara: [
+    gretil('zAntideva-bodhicaryAvatAra', stanzas),
+    gretil('zikSAsamuccayakArikA', (body) =>
+      numbered(
+        lines(body).replace(/^Śikṣāsamuccaya.*$/m, ''),
+        /\/\/ Śsk_(\d+) \/\//,
+        (n) => `Karika ${n}`,
+      ),
+    ),
+  ],
+  'lotus-sutra': [gretil('saddharmapuNDarIkasUtra', paragraphs)],
+  'heart-sutra': (
+    [
+      ['vistara', /^Larger/],
+      ['saMkSipta', /^Smaller/],
+    ] as const
+  ).map(([version, units]) =>
+    gretil(`prajJApAramitAhRdayasUtra${version}mAtRkA`, (body) =>
+      divided(
+        unpaged(body),
+        loadOpenings('heart-sutra').filter(([unit]) => units.test(unit)),
+      ).map(([unit, text]) => [unit, verse(text)] as const),
+    ),
+  ),
 };
 
 function digits(devanagari: string): number {

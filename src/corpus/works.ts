@@ -1434,6 +1434,18 @@ export const PILOT_WORKS: Work[] = [
     original: 'sanskrit',
   },
   {
+    id: 'serpent-power',
+    author: 'Purnananda',
+    title: 'The Serpent Power',
+    originalTitle: 'षट्चक्रनिरूपणम्, पादुकापञ्चकम्',
+    originalLanguage: 'san',
+    tradition: 'indian',
+    translator: 'Arthur Avalon',
+    year: 1924,
+    source: 'https://archive.org/details/dli.ministry.06283',
+    original: 'sanskrit',
+  },
+  {
     id: 'brahma-sutra-bhashya-thibaut',
     author: 'Badarayana and Shankara',
     title: "The Vedanta-Sutras, with Shankara's Commentary",

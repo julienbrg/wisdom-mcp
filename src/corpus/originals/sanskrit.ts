@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { cached } from '../cache.js';
 import { divided, loadOpenings, shankarabhashya, sribhashyaText } from './bhashya.js';
 import { correct, loadCorrections } from './corrections.js';
@@ -11,6 +12,8 @@ interface Page {
   url: string;
   /** Where to read the page, when the file itself is not the place. */
   link?: string;
+  /** Kept in `data/originals`, as no text of the scan at `url` can be downloaded clean. */
+  kept?: true;
   license: string;
   units(raw: string): Units;
 }
@@ -107,6 +110,15 @@ function tantra(raw: string): Units {
   return units;
 }
 
+const headed = (raw: string): Units =>
+  raw
+    .split(/^# /m)
+    .slice(1)
+    .map((part) => {
+      const end = part.indexOf('\n');
+      return [part.slice(0, end), verse(part.slice(end))] as const;
+    });
+
 const WORKS: Record<string, Page[]> = {
   upanishads: [
     gretil('IzopaniSad-or-IzAvAsyopaniSadkANva-recension-comm', (body) =>
@@ -160,6 +172,16 @@ const WORKS: Record<string, Page[]> = {
       ),
     ),
   ),
+  // Read from the page images: "# 12", then the verse, with a hyphen where a line ends within a word.
+  'serpent-power': [
+    {
+      file: 'serpent-power.txt',
+      url: 'https://archive.org/details/dli.ministry.06283',
+      kept: true,
+      license: 'Public domain (archive.org)',
+      units: headed,
+    },
+  ],
   // The digits mark an accent, as the signs left out do.
   'rig-veda-hymns': [
     gretil('Rgveda-edAufrecht', (body) => stanzas(body.replace(/(?<=\p{L})[13](?!m̐)/gu, ''))),
@@ -175,8 +197,11 @@ const CORRECTED = new Set(['upanishads']);
 export async function loadSanskrit(workId: string, cacheDir: string): Promise<SourceText> {
   const corrections = CORRECTED.has(workId) ? loadCorrections(workId) : {};
   const units: SourceText['units'] = new Map();
-  for (const { file, url, link = url, license, units: read } of WORKS[workId]) {
-    const raw = (await cached(cacheDir, file, url)).toString('utf-8');
+  for (const { file, url, link = url, kept, license, units: read } of WORKS[workId]) {
+    const page = kept
+      ? readFileSync(new URL(`../../../data/originals/${file}`, import.meta.url))
+      : await cached(cacheDir, file, url);
+    const raw = page.toString('utf-8');
     for (const [unit, body] of read(raw)) {
       if (units.has(unit)) throw new Error(`${workId}: ${unit} is there twice`);
       units.set(unit, { body: correct(unit, body, corrections), url: link, license });

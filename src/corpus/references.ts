@@ -620,6 +620,8 @@ interface Layout {
   hyphenated?: boolean;
   /** Misreadings in `data/corrections/<work>.json`, by block. */
   corrected?: boolean;
+  /** An anchor gives its unit to its own block only, and the blocks without one are left out. */
+  alone?: boolean;
 }
 
 const LOWER = /\p{Ll}/u;
@@ -1096,6 +1098,16 @@ const ANCHORED: Record<string, Layout> = {
       (text.match(/\p{L}/gu)?.length ?? 0) < 3,
   },
   // A scan, with its page heads and the pieces of its footnotes left out by the anchors.
+  // Only the verses have a Sanskrit text to set beside them, so Avalon's introduction, the commentary
+  // and the notes are left out. The file lacks verses 3, 5, 12, 31 and 55.
+  'serpent-power': {
+    start: /^Now I speak of the first sprouting shoot/,
+    clean: (raw) => raw.replace(/[*^■®]/g, '').replace(/ +(?=[;:!?,.](?:\s|$))/g, ''),
+    apparatus: () => false,
+    hyphenated: true,
+    corrected: true,
+    alone: true,
+  },
   'brahma-sutra-bhashya-thibaut': {
     start: /^1\. Then therefore the enquiry/,
     clean: (raw) =>
@@ -1240,6 +1252,7 @@ export function anchored(workId: string, blocks: string[], anchors: Anchor[]): S
     if (layout.skip?.[0].test(text)) skipping = true;
     else if (layout.skip?.[1].test(text)) skipping = false;
     let ref: string | null = null;
+    if (layout.alone) unit = null;
     if (n >= start && !ended && !skipping && !notes[n] && !layout.apparatus(text, raw)) {
       let from = unit;
       let pos = -1;

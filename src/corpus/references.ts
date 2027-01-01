@@ -530,7 +530,30 @@ function diamondSutra(): Scheme {
   };
 }
 
+// Senzaki's cases run in the Chinese order, but for the 37th and the 38th, which he exchanges. His
+// note on Mu closes the first.
+function mumonkan(): Scheme {
+  let unit = 0;
+  return {
+    start: /^## Joshu's Dog$/,
+    read(piece) {
+      if (piece.startsWith('## ')) {
+        unit++;
+        return { heading: true };
+      }
+      return /^(?:"Mu" is the negative symbol|See also:)/.test(piece)
+        ? { heading: true }
+        : { text: piece.replace(/ †/g, '') };
+    },
+    ref() {
+      const ref = `${{ 37: 38, 38: 37 }[unit] ?? unit}`;
+      return { ref, refUnit: ref };
+    },
+  };
+}
+
 const SCHEMES: Record<string, () => Scheme> = {
+  mumonkan,
   'diamond-sutra': diamondSutra,
   upanishads,
   'yoga-sutras': yogaSutras,

@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { cbetaText } from '../dist/corpus/originals/cbeta.js';
+import { cbetaText, koans } from '../dist/corpus/originals/cbeta.js';
 import { parseChapter } from '../dist/corpus/originals/ebible.js';
 import { poemText } from '../dist/corpus/originals/ganjoor.js';
 import { verseUnits } from '../dist/corpus/originals/gita.js';
@@ -435,4 +435,20 @@ test('cbeta: the sutra without its title, translator, notes or added spell', () 
   const xml = `<text><body><cb:juan><cb:jhead>金剛經</cb:jhead></cb:juan><byline>鳩摩羅什譯</byline>
 <p>如是我聞：<note>案</note>「一時，\n佛在</p><p>舍衛國。」</p><cb:div type="w"><p>真言</p></cb:div></body></text>`;
   assert.equal(cbetaText(xml).replace(/\s/g, ''), '如是我聞：「一時，佛在舍衛國。」');
+});
+
+test('cbeta: the cases of the Gateless Gate by number, then the one Amban adds', () => {
+  const division = (title: string, text: string) =>
+    `<cb:div type="other"><cb:mulu level="1">${title}</cb:mulu><head>${title}</head>${text}</cb:div>`;
+  const cases = Array.from({ length: 48 }, (_, i) => division(`題${i + 1}`, `<p>則${i + 1}</p>`));
+  const xml = `<body><cb:div type="xu"><cb:mulu>序</cb:mulu><p>佛語心</p></cb:div>
+${division('目錄', '<p>趙州狗子</p>')}${cases.join('\n')}
+<cb:div type="w">${division('禪箴', '<p>循規</p>')}</cb:div>
+<cb:div type="w"><cb:mulu>安晚居士書</cb:mulu><p>無門老禪</p>
+${division('第四十九則語', '<p>經云</p><lg><l>語火是燈，</l><l>一問即承。</l></lg>')}<p>舊板</p></cb:div></body>`;
+  const units = koans(xml);
+  assert.equal(units.length, 49);
+  assert.deepEqual(units[0], ['1', '則1']);
+  assert.deepEqual(units[47], ['48', '則48']);
+  assert.deepEqual(units[48], ['49', '無門老禪\n經云\n語火是燈，\n一問即承。']);
 });

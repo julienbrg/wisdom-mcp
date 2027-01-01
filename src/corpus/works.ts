@@ -1555,4 +1555,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://archive.org/details/dli.ministry.06735',
     original: 'tibetan',
   },
+  {
+    id: 'mumonkan',
+    author: 'Wumen Huikai',
+    title: 'The Gateless Gate (Mumonkan)',
+    originalTitle: '無門關',
+    originalLanguage: 'lzh',
+    tradition: 'japanese',
+    translator: 'Nyogen Senzaki and Paul Reps',
+    year: 1934,
+    source: 'https://en.wikisource.org/wiki/The_Gateless_Gate',
+    original: 'cbeta',
+  },
 ];

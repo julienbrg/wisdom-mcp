@@ -783,6 +783,24 @@ test('diamond sutra: chapters by number, two run together, notes left out', () =
   );
 });
 
+test('mumonkan: cases by the Chinese number, the 37th and 38th exchanged, notes left out', () => {
+  const titles = Array.from({ length: 49 }, (_, i) => [
+    i ? `## Case ${i + 1}` : "## Joshu's Dog",
+    `Text ${i + 1} †`,
+  ]);
+  titles[0].push('"Mu" is the negative symbol in Chinese', 'See also: article on Mu');
+  const segs = segment('mumonkan', ['## The Gateless Gate', ...titles.flat()]);
+  assert.deepEqual(
+    segs.slice(0, 5).map((s) => s.ref),
+    [null, null, '1', null, null],
+  );
+  assert.equal(segs[2].text, 'Text 1');
+  const refs = segs.flatMap((s) => s.ref ?? []);
+  assert.deepEqual(refs.slice(35), [
+    ...['36', '38', '37', '39', '40', '41', '42', '43', '44', '45', '46', '47', '48', '49'],
+  ]);
+});
+
 test('anchored: marks of the scan and printed verse numbers are dropped from the verses', () => {
   const read = (work: string, blocks: string[], anchors: [string | null, string][]) =>
     anchored(work, blocks, anchors).map((s) => [s.refUnit, s.text]);

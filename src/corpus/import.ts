@@ -113,7 +113,7 @@ export async function importWorks(
         insertOriginal.run(
           work.id,
           o.refUnit,
-          work.originalLanguage,
+          o.language ?? work.originalLanguage,
           o.body,
           transcriptions[w][i],
           o.sourceUrl,

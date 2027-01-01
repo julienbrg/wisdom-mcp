@@ -801,6 +801,63 @@ test('mumonkan: cases by the Chinese number, the 37th and 38th exchanged, notes 
   ]);
 });
 
+test('gospel of thomas: the prologue and the sayings, without their titles', () => {
+  const blocks = [
+    'Symbols\n[ ] Gap in the text',
+    'Prologue',
+    'These are the hidden sayings',
+    'Saying 1: True Meaning',
+    'And he said',
+    'Saying 47: The Parables of Divided Loyalties,\nNew Wine in Old Wineskins',
+    'Jesus said',
+    '"No one drinks old wine',
+    'The Gospel\nAccording to Thomas',
+  ];
+  assert.deepEqual(
+    refs('gospel-of-thomas', blocks).map(([ref]) => ref),
+    [null, null, 'Prologue', null, '1', null, '47', '47', null],
+  );
+});
+
+test('anchored: the Corpus Hermeticum, without the notes and numbers of its page', () => {
+  const blocks = [
+    'CORPUS HERMETICUM I.',
+    '1. It chanced once on a time my mind was medi-\ntating on the things that are,1',
+    '1 A note of the translator.',
+    '5. [VII. M.] For thus the Demiurge—I mean',
+  ];
+  assert.deepEqual(
+    anchored('corpus-hermeticum', blocks, [
+      ['1.1', 'It chanced'],
+      ['16.5', 'For thus'],
+    ]).map((s) => [s.ref, s.text]),
+    [
+      [null, 'CORPUS HERMETICUM I.'],
+      ['1.1', 'It chanced once on a time my mind was meditating on the things that are,'],
+      [null, 'A note of the translator.'],
+      ['16.5', 'For thus the Demiurge—I mean'],
+    ],
+  );
+});
+
+test('anchored: the Emerald Tablet and its commentary, without their titles', () => {
+  const blocks = [
+    'The Smaragdine Table',
+    'The wordes of the secrets of _Hermes_',
+    '        CHAP. V.',
+    '_That the coniunction is called Conception._',
+    '_And as all things_ haue proceeded',
+    ' _That the Stone hath Father and Mother._',
+  ];
+  assert.deepEqual(
+    anchored('emerald-tablet', blocks, [
+      ['Tablet', 'The wordes'],
+      ['Commentary 3', 'And as'],
+    ]).map((s) => s.ref),
+    [null, 'Tablet', null, null, 'Commentary 3', null],
+  );
+});
+
 test('anchored: the sections of Hojoki, without its titles and notes', () => {
   const blocks = [
     'An introduction.',

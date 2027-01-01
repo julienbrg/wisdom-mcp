@@ -1,9 +1,11 @@
+import { romanizeCoptic } from './coptic.js';
 import { romanizeGreek } from './greek.js';
 import { romanizeHebrew } from './hebrew.js';
 import { loadReadings, toPinyin } from './pinyin.js';
 import { romanizeSanskrit } from './sanskrit.js';
 
 const SCHEMES: Record<string, (text: string) => string> = {
+  cop: romanizeCoptic,
   grc: romanizeGreek,
   hbo: romanizeHebrew,
   san: romanizeSanskrit,
@@ -24,9 +26,14 @@ export function transcribe(language: string, text: string): string | null {
 export function transcribeOriginals(
   workId: string,
   language: string,
-  originals: { refUnit: string; body: string; parts?: { unit: string; body: string }[] }[],
+  originals: {
+    refUnit: string;
+    body: string;
+    language?: string;
+    parts?: { unit: string; body: string }[];
+  }[],
 ): (string | null)[] {
-  if (language !== 'lzh') return originals.map((o) => transcribe(language, o.body));
+  if (language !== 'lzh') return originals.map((o) => transcribe(o.language ?? language, o.body));
   const readings = loadReadings(workId);
   const missing: string[] = [];
   const pinyin = (unit: string, body: string) => {

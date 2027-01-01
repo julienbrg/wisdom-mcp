@@ -12,6 +12,13 @@ test('Greek keeps accents and breathings, and writes the iota subscript', () => 
   assert.equal(transcribe('grc', 'ῥῆμα ἄγγελος'), 'rhêma ángelos');
 });
 
+test('Coptic keeps the diaeresis only, and parts letters that would read as one', () => {
+  assert.equal(
+    transcribe('cop', 'ⲡⲉϫⲉⲓ︤ⲥ︥ ϫⲉϯⲙⲛ̄ⲧϩⲏⲕⲉ ⲡ[ⲥⲛⲁⲩ] ⲛ̄ϭⲓⲓ̈ⲁⲕⲱⲃⲟⲥ ⲡⲉⲧ⳿ϣⲓⲛⲉ ⲁ̣ⲩ̣ⲱ̣ ⲥⲟⲩⲱ⳯ⲧⲏⲛⲉ'),
+    'pečeis četimntʹhēke p[ʹsnau] nkyiïakōbos petšine auō souōntēne',
+  );
+});
+
 test('Hebrew is read from the points, without cantillation', () => {
   assert.equal(
     transcribe('hbo', 'דִּבְרֵי֙ קֹהֶ֣לֶת בֶּן־דָּוִ֔ד מֶ֖לֶךְ בִּירוּשָׁלָֽ͏ִם׃'),
@@ -73,6 +80,14 @@ test('pinyin lists polyphones that have no reading', () => {
     { pos: 2, char: '樂' },
   ]);
   assert.throws(() => toPinyin('知者樂水', [ref(1, '樂', 'yào')]), /reading at 1 is for 樂/);
+});
+
+test('an original in another language than its work gets no transcription of the work', () => {
+  const originals = [
+    { refUnit: '2.1', body: 'Πᾶν' },
+    { refUnit: 'Asclepius 1', body: 'Deus', language: 'lat' },
+  ];
+  assert.deepEqual(transcribeOriginals('corpus-hermeticum', 'grc', originals), ['Pân', null]);
 });
 
 test('the Analects take their readings from data/pinyin/analects.json', () => {

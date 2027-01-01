@@ -1,5 +1,6 @@
 import type { Work } from '../works.js';
 import { loadCbeta } from './cbeta.js';
+import { loadCoptic } from './coptic.js';
 import { loadEbible } from './ebible.js';
 import { loadEdition } from './editions.js';
 import { loadGanjoor } from './ganjoor.js';
@@ -24,6 +25,8 @@ export interface Original {
   body: string;
   sourceUrl: string;
   license: string;
+  /** Where it is not the work's. */
+  language?: string;
 }
 
 export function loadSource(work: Work, cacheDir: string): Promise<SourceText> {
@@ -51,6 +54,8 @@ export function loadSource(work: Work, cacheDir: string): Promise<SourceText> {
       return loadTibetan(id, cacheDir);
     case 'japanese':
       return loadJapanese(id, cacheDir);
+    case 'coptic':
+      return loadCoptic(cacheDir);
     case 'gita':
       return loadGita(cacheDir);
     case 'edition':
@@ -192,6 +197,7 @@ export function loadOriginals(work: Work, refUnits: string[], source: SourceText
       body: parts.map((p) => p.body).join(refUnit.includes(', ') && !source.cards ? '\n\n' : '\n'),
       sourceUrl: parts[0].url,
       license: parts[0].license ?? source.license,
+      language: parts[0].language,
     };
   });
 }

@@ -12,6 +12,7 @@ type OriginalSource =
   | 'cbeta'
   | 'tibetan'
   | 'japanese'
+  | 'coptic'
   | 'english';
 
 export interface Work {
@@ -1591,5 +1592,41 @@ export const PILOT_WORKS: Work[] = [
     year: 1955,
     source: 'https://en.wikisource.org/wiki/Anthology_of_Japanese_Literature/An_Account_of_My_Hut',
     original: 'japanese',
+  },
+  {
+    id: 'gospel-of-thomas',
+    author: 'Anonymous',
+    title: 'The Gospel of Thomas',
+    originalTitle: 'ⲡⲉⲩⲁⲅⲅⲉⲗⲓⲟⲛ ⲡⲕⲁⲧⲁ ⲑⲱⲙⲁⲥ',
+    originalLanguage: 'cop',
+    tradition: 'hermetic-esoteric',
+    translator: 'Mark M. Mattison',
+    year: 2015,
+    source: 'https://gospels.net/thomas',
+    original: 'coptic',
+  },
+  {
+    id: 'corpus-hermeticum',
+    author: 'Hermes Trismegistus (attributed)',
+    title: 'The Corpus Hermeticum and the Asclepius',
+    originalTitle: 'Ἑρμοῦ τοῦ Τρισμεγίστου Ποιμάνδρης',
+    originalLanguage: 'grc',
+    tradition: 'hermetic-esoteric',
+    translator: 'G. R. S. Mead',
+    year: 1906,
+    source: 'https://archive.org/details/thricegreatesthe02hermuoft',
+    original: 'edition',
+  },
+  {
+    id: 'emerald-tablet',
+    author: 'Hermes Trismegistus (attributed)',
+    title: 'The Emerald Tablet, with the Commentary of Hortulanus',
+    originalTitle: 'Tabula Smaragdina',
+    originalLanguage: 'lat',
+    tradition: 'hermetic-esoteric',
+    translator: 'Anonymous',
+    year: 1597,
+    source: 'https://archive.org/details/mirrorofalchimy00baco',
+    original: 'edition',
   },
 ];

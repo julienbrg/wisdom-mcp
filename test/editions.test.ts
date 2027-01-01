@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { cutText, gutenbergText } from '../dist/corpus/originals/editions.js';
+import { cutText, gutenbergText, loadEdition } from '../dist/corpus/originals/editions.js';
 
 test('gutenberg: lines become paragraphs, but for verse, without the preamble or licence', () => {
   const raw = [
@@ -44,4 +44,18 @@ test('editions: opening words that are not found in order fail', () => {
     ['2', 'début'],
   ];
   assert.throws(() => cutText('w', 'début, fin', cuts), /w: 2 not found: début/);
+});
+
+test('corpus hermeticum: the Greek of each editor, and the Latin of the Asclepius', async () => {
+  const { units } = await loadEdition('corpus-hermeticum', '');
+  const scan = (unit: string) => {
+    const { body, url, language } = units.get(unit)!;
+    return [body.split(' ').slice(0, 3).join(' '), url.split('/').at(-1), language];
+  };
+  assert.deepEqual(['1.1', '2.1', '16.5', 'Asclepius 24'].map(scan), [
+    ['Ἐννοίας μοί ποτε', 'poimandresstudie00reituoft', undefined],
+    ['Πᾶν τὸ κινούμενον,', 'MN40039ucmf_5', undefined],
+    ['οὕτω γὰρ οὐρανὸν', 'poimandresstudie00reituoft', undefined],
+    ['Asclep. Statuas, dicis,', 'lapuleiimadaure00hildgoog', 'lat'],
+  ]);
 });

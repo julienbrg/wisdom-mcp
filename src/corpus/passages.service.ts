@@ -11,6 +11,7 @@ const LANGUAGES: Record<string, string> = {
   pli: 'Pali',
   san: 'Sanskrit',
   bod: 'Tibetan',
+  cop: 'Coptic',
   ja: 'Classical Japanese',
   grc: 'Ancient Greek',
   hbo: 'Ancient Hebrew',
@@ -29,6 +30,7 @@ const LANGUAGES: Record<string, string> = {
 
 const SCHEMES: Record<string, string> = {
   lzh: 'Hanyu Pinyin, classical readings',
+  cop: 'Library of Congress romanization',
   grc: 'romanization',
   hbo: 'romanization',
   san: 'IAST',
@@ -74,9 +76,15 @@ export class PassagesService {
     );
     this.original = db.prepare<
       [string, string],
-      { body: string; transcription: string | null; source_url: string; license: string }
+      {
+        language: string;
+        body: string;
+        transcription: string | null;
+        source_url: string;
+        license: string;
+      }
     >(
-      `select body, transcription, source_url, license from originals
+      `select language, body, transcription, source_url, license from originals
        where work_id = ? and ref_unit = ?`,
     );
     this.aid = db.prepare<[string, string], { id: string; body: string }>(
@@ -152,7 +160,7 @@ export class PassagesService {
       return { text: lines.join('\n'), truncated: cut.cut };
     }
 
-    const language = LANGUAGES[w.original_language] ?? w.original_language;
+    const language = LANGUAGES[original.language] ?? original.language;
     const orig = cutWords(original.body, share, true);
     // The transcription follows the original word for word, so it is cut to the same length.
     const transcription = original.transcription
@@ -177,7 +185,7 @@ export class PassagesService {
           : ''),
     );
     if (transcription) {
-      const scheme = SCHEMES[w.original_language] ?? 'transcription';
+      const scheme = SCHEMES[original.language] ?? 'transcription';
       lines.push(
         '',
         `TRANSCRIPTION (pronunciation aid, ${scheme}; not the source, do not quote it as the original)`,

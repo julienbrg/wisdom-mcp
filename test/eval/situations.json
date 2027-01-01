@@ -1194,5 +1194,20 @@
     "id": "a-tiny-place-of-my-own",
     "situation": "I left my career and a big house for one small room in the country. People pity me, but I have never felt so at peace.",
     "relevant": ["hojoki:54", "hojoki:58", "hojoki:59"]
+  },
+  {
+    "id": "hidden-within-me",
+    "situation": "There is something in me that I have never dared to let out, and I feel that keeping it inside is slowly destroying me.",
+    "relevant": ["gospel-of-thomas:192", "gospel-of-thomas:9", "gospel-of-thomas:68"]
+  },
+  {
+    "id": "too-small-to-know-god",
+    "situation": "I keep telling myself that I know nothing, can do nothing and am too small ever to come near to God.",
+    "relevant": ["corpus-hermeticum:1719", "corpus-hermeticum:1717", "corpus-hermeticum:1715"]
+  },
+  {
+    "id": "as-above-so-below",
+    "situation": "Looking at the stars I feel that the sky above and my small life down here mirror each other, as if all things came from one source.",
+    "relevant": ["emerald-tablet:1", "emerald-tablet:14", "emerald-tablet:17"]
   }
 ]

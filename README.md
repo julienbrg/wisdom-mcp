@@ -1,4 +1,4 @@
-[![Corpus](https://img.shields.io/badge/corpus-116%20texts%20%C2%B7%20172%2C718%20passages-45a2f8?labelColor=8c1c84)](#corpus)
+[![Corpus](https://img.shields.io/badge/corpus-126%20texts%20%C2%B7%20194%2C201%20passages-45a2f8?labelColor=8c1c84)](#corpus)
 [![CI](https://github.com/julienbrg/wisdom-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/julienbrg/wisdom-mcp/actions/workflows/ci.yml)
 [![NestJS](https://img.shields.io/badge/NestJS-v12-E0234E?logo=nestjs)](https://nestjs.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript)](https://www.typescriptlang.org/)
@@ -52,7 +52,7 @@ Over either rate limit, `/mcp` answers 429 with a JSON-RPC error and a `Retry-Af
 pnpm corpus:import
 ```
 
-This imports the 116 pilot works from the Wisdom Context Window, with their original-language texts, and its concept graph: 208 concepts, each with a summary, key passages and links to parallel, opposing, related and broader concepts. Downloads are cached in `CORPUS_CACHE`, so later runs work offline, and each run replaces the works and concepts it imports.
+This imports the 126 pilot works from the Wisdom Context Window, with their original-language texts, and its concept graph: 208 concepts, each with a summary, key passages and links to parallel, opposing, related and broader concepts. Downloads are cached in `CORPUS_CACHE`, so later runs work offline, and each run replaces the works and concepts it imports.
 
 The cached Wisdom Context Window dump is never downloaded again on its own. To see what changed on the site first:
 
@@ -90,6 +90,16 @@ The corpus badge at the top of this README is static: after an import changes th
 | Udāna                                | Bhikkhu Sujato             | segment range             | SuttaCentral (bilara)       |
 | Itivuttaka                           | Bhikkhu Sujato             | segment range             | SuttaCentral (bilara)       |
 | Bhagavad Gita                        | Edwin Arnold               | chapter.verses            | gita/gita dataset, by verse |
+| Upanishads (Isa, Katha, Kena)        | Swami Paramananda          | Upanishad chapter.verse   | GRETIL, Kena: Wikisource    |
+| Rig Veda (selected hymns)            | Ralph T. H. Griffith       | book.hymn.verse           | GRETIL                      |
+| Yoga Sutras of Patanjali             | Charles Johnston           | book.sutra                | GRETIL                      |
+| Vedanta-Sutras, with Shankara        | George Thibaut             | chapter.pada.sutra        | GRETIL                      |
+| Vedanta-Sutras, with Ramanuja        | George Thibaut             | chapter.pada.sutra        | Sanskrit Wikisource         |
+| Vivekachudamani                      | Swami Madhavananda         | verse                     | GRETIL                      |
+| Crest Jewel of Wisdom                | Charles Johnston           | verse                     | GRETIL                      |
+| Ashtavakra Gita                      | Lala Baijnath              | chapter.verse             | GRETIL                      |
+| Mahanirvana Tantra                   | Arthur Avalon              | chapter.verses            | Muktabodha, via Wikisource  |
+| The Serpent Power                    | Arthur Avalon              | verse                     | Scan (Internet Archive)     |
 | Enchiridion                          | Thomas Wentworth Higginson | section                   | Perseus                     |
 | Meditations                          | Meric Casaubon             | book.section              | Perseus, by section         |
 | Euthyphro                            | Benjamin Jowett            | Stephanus                 | Perseus (Burnet)            |
@@ -220,6 +230,12 @@ Sirach and the Wisdom of Solomon go by KJV chapter and verse. Sirach's Greek is 
 The Guide for the Perplexed is read beside Maimonides' own Judeo-Arabic, in Munk's edition, and goes by part, chapter and Sefaria paragraph (`1.10.2-3`, `1 Introduction 9`). The Christian contemplatives go by the numbers their editions print, or else by paragraph: the Confessions by book and section (`10.59`), the Imitation of Christ by book, chapter and paragraph (`1.10.1`), and the Pensées by Brunschvicg's numbers, with the paragraph of a long one (`72.3`), so that Trotter's 514 and those after it take the number after his. The Interior Castle goes by mansion, chapter and paragraph (`3.1.8`, `Prologue 1`, `Epilogue 1`), the Dark Night by book, chapter and paragraph (`1.9.3`), with its `Argument` and its poem (`Stanza 1` to `Stanza 8`), and the Revelations by chapter and paragraph (`64.1`). Their divisions, alignments and corrections are in `data/`, like those of the modern European works.
 
 The Spanish of the Interior Castle (Navarro Tomás's edition) and of the Dark Night (Gerardo's critical edition of 1912) is a comparison of several scans of the same edition, kept in `data/originals/` without the editors' notes; some misreadings may remain. The Revelations are read beside Cressy's printing of 1670, from the Paris manuscript, labelled Middle English though its spelling is of its own century; its long s is printed as s and its marginal glosses are left out. Three fragments of the Pensées (16, 603 and 854) have no text on French Wikisource and are flagged `is_apparatus`.
+
+The Vedic, Vedanta, Yoga and Tantra works go by the numbers of their Sanskrit: `Katha 2.1`, `10.129.6`, `1.33`, `2.2.29`. Most originals are [GRETIL](https://gretil.sub.uni-goettingen.de)'s texts, in transliteration (CC BY-NC-SA 4.0). GRETIL lacks three of them: the Kena Upanishad and Ramanuja's Śrībhāṣya come from Sanskrit Wikisource (CC BY-SA 4.0), and the Mahanirvana Tantra from there too, where it is the Muktabodha library's text (CC BY-NC 4.0). So a public server that serves these works must stay non-commercial. Where a translation numbers the verses differently, the reference is the Sanskrit's.
+
+A passage of the Vedanta-Sutras takes the sutra it comments on, with its whole Sanskrit commentary. Ramanuja's long first sutra is divided into 42 sections (`1.1.1 §3`), numbered here after the headings of Thibaut's translation, and what is missing from the source is his text of sutras 1.4.29 and 2.2.3-9, whose commentary is there. Shankara's introduction has no Sanskrit in GRETIL and is flagged `is_apparatus`. Of The Serpent Power, only the verses of the Ṣaṭcakranirūpaṇa (`1` to `55`, with `0` for the opening verse and `31a` for a verse the edition prints apart, from another commentator) and of the Pādukāpañcaka (`P1` to `P7`) are quotable; verses 3, 5, 12, 31 and 55 are missing from the Wisdom Context Window's text, and Avalon's introduction, the commentary and the notes are flagged `is_apparatus`. Their Sanskrit was read from page images of the 1924 edition and is kept in `data/originals/serpent-power.txt`. Rig Veda 10.34 is left out because its translation was rewritten by Wikisource's editors.
+
+Five of these translations are scans (the Ashtavakra Gita, Vivekachudamani, Crest Jewel, The Serpent Power and Shankara's Vedanta-Sutras), corrected in `data/corrections/<work>.json` against a second reading of the same book. Few corrections were checked against page images, so some misreadings remain.
 
 The Persian works are read beside [Ganjoor](https://ganjoor.net)'s text, from a pinned commit of [ganjoor-data](https://github.com/ganjoor/ganjoor-data), without the vowel marks its readers add. Ganjoor's licence is CC BY-NC-SA 4.0, stored with each original, so a public server that serves these works must stay non-commercial. `data/divisions/<work>.json` gives each unit's path on Ganjoor, and `data/alignments/<work>.json` where it starts in the translation. Hafez goes by Ganjoor's numbers (`ghazal 134`, `attributed 86`), the Gulistan by chapter and story (`3.18`), the Alchemy of Happiness by part and section (`3.5`, `Rukn 4.71`, `Preface 2`), and the Masnavi by book and couplets (`1.1-34`). The Rubaiyat, in the first and fifth editions, goes by the quatrains Heron-Allen's study of 1899 names as FitzGerald's sources (`121`, `Hedayat 1.13`), a list when there are several (`19, 18`).
 

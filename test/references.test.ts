@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
+  gilgamesh,
   anchored,
   artOfWarUnit,
   avotUnit,
@@ -836,6 +837,156 @@ test('anchored: the Corpus Hermeticum, without the notes and numbers of its page
       ['1.1', 'It chanced once on a time my mind was meditating on the things that are,'],
       [null, 'A note of the translator.'],
       ['16.5', 'For thus the Demiurge—I mean'],
+    ],
+  );
+});
+
+test('anchored: the Instructions of Ptahhotep and Amenemhat, without notes or page numbers', () => {
+  const blocks = [
+    'THE INSTRUCTION OF PTAH-HOTEP',
+    'The Instruction of the Governor of his City, the Vizier',
+    '2.  If thou find an arguer, let thine arms {43} fall, bend thy back,[3] be not angry',
+    '{54}',
+    '32.  [Concerning continence].',
+    '[1] The King.',
+    "The Instruction of Amenemhe'et I. is here given as a contrast",
+    'This King was the founder',
+    'Beginneth here the Instruction made by the Majesty',
+    'AN EXPLANATION OF NAMES OCCURRING IN THIS BOOK.',
+    'HEUNI . . . _I have smitten_.',
+  ];
+  assert.deepEqual(
+    anchored('instruction-of-ptah-hotep', blocks, [
+      ['Ptahhotep Title', 'The Instruction'],
+      ['Ptahhotep 2', 'If thou'],
+      ['Amenemhat Title', 'Beginneth'],
+    ]).map((s) => [s.ref, s.text.slice(0, 80)]),
+    [
+      [null, blocks[0]],
+      ['Ptahhotep Title', blocks[1]],
+      ['Ptahhotep 2', 'If thou find an arguer, let thine arms fall, bend thy back, be not angry'],
+      [null, ''],
+      [null, '[Concerning continence].'],
+      [null, ' The King.'],
+      [null, blocks[6]],
+      [null, blocks[7]],
+      ['Amenemhat Title', blocks[8]],
+      [null, blocks[9]],
+      [null, 'HEUNI . . . I have smitten.'],
+    ],
+  );
+});
+
+test("anchored: the Hovamol by the manuscript's stanzas, without the bars of its lines", () => {
+  const blocks = [
+    'HOVAMOL',
+    '1.  Within the gates   |   ere a man shall go,\n      (Full warily',
+    '39. None so free with gifts   |   or food',
+    '*    *    *',
+    'NOTES',
+    '1. This stanza is quoted by Snorri',
+  ];
+  assert.deepEqual(
+    anchored('havamal', blocks, [
+      ['1', 'Within the gates ere'],
+      ['39', 'None so free with gifts or'],
+    ]).map((s) => [s.ref, s.text.slice(0, 40)]),
+    [
+      [null, 'HOVAMOL'],
+      ['1', 'Within the gates ere a man shall go,\n   '],
+      ['39', 'None so free with gifts or food'],
+      [null, '*    *    *'],
+      [null, 'NOTES'],
+      [null, 'This stanza is quoted by Snorri'],
+    ],
+  );
+});
+
+test("anchored: the Instruction of Amenemope, without Budge's numbers, headings or notes", () => {
+  const blocks = [
+    '1. (Cot. I). THE BEGINNING OF THE TEACHING \nCONCERNING LIFE (t.e., of how to live), ',
+    'THE TEACHING OF AMEN-EM-APT 159',
+    '250. Make not thy mind to be divided \nXLVIL. \n252. Be weighty (7.e., dignified) \n253. (Cor. XIV). Put',
+    '202. Shall say, ‘‘ Great is Ra.”’ ',
+  ];
+  assert.deepEqual(
+    anchored('instruction-of-amenemope', blocks, [
+      ['1.1', 'THE BEGINNING'],
+      ['13.17-19, 14.1', 'Make not'],
+      ['7.8', 'Shall'],
+    ]).map((s) => [s.ref, s.text]),
+    [
+      ['1.1', 'THE BEGINNING OF THE TEACHING \nCONCERNING LIFE (i.e., of how to live), '],
+      [null, 'THE TEACHING OF AMEN-EM-APT 159'],
+      ['13.17-19, 14.1', 'Make not thy mind to be divided \nBe weighty (i.e., dignified) \nPut'],
+      ['7.8', 'Shall say, “Great is Ra.” '],
+    ],
+  );
+});
+
+test('gilgamesh: whole sentences of the translation, by the lines of the two tablets', () => {
+  const lines = (n: number, last = 'the end') =>
+    Array.from({ length: n }, (_, i) => `\t${i === n - 1 ? last : 'word'}`).join('\n');
+  const blocks = [
+    'TRANSLITERATION.',
+    lines(40),
+    'TRANSLATION.',
+    `${lines(6, 'its feet." [142]')}\n${lines(34)}`,
+    ...[39, 37, 31, 30, 36].map((n) => lines(n)),
+    'COMMENTARY ON THE PENNSYLVANIA TABLET.',
+    '\t"Huwawa heard"',
+    'TRANSLATION.',
+    ...[13, 6, 11, 20, 40, 45, 24, 17, 49, 12].map((n) => lines(n)),
+  ];
+  const segments = gilgamesh(blocks);
+  assert.deepEqual(
+    segments.slice(0, 6).map((s) => [s.n, s.part, s.ref]),
+    [
+      [0, 0, null],
+      [1, 0, null],
+      [2, 0, null],
+      [3, 0, 'Pennsylvania 1-6'],
+      [3, 1, 'Pennsylvania 7-40'],
+      [4, 0, 'Pennsylvania 41-79'],
+    ],
+  );
+  assert.equal(segments[3].text, 'word\nword\nword\nword\nword\nits feet."');
+  assert.deepEqual(
+    segments.slice(-12).map((s) => s.ref),
+    [
+      null,
+      null,
+      ...['11-24', '40-45', '57-67', '72-91', '96-135', '136-180', '181-204', '210-226'].map(
+        (l) => `Yale ${l}`,
+      ),
+      'Yale 229-277',
+      'Yale 281-292',
+    ],
+  );
+});
+
+test('anchored: the Gathas, without the marks of the notes or the numbers of the stanzas', () => {
+  const blocks = [
+    'THE GATHA(A) AHUNAVAITI(I).',
+    '1. Accustomed to instruct the masses',
+    'i. Unto you the Soul of \nthe Kine cried aloud: \nby 1 whom did ye \nfashion me ? (my \nhope of welfare 5 )!',
+    '2 The Pahlavi',
+    'herds) asked of Right¬ \neousness 1 : Zarathurtra 3 * !',
+  ];
+  assert.deepEqual(
+    anchored('gathas', blocks, [
+      ['Yasna 29.1', 'Unto you'],
+      ['Yasna 29.2', 'herds) asked'],
+    ]).map((s) => [s.ref, s.text]),
+    [
+      [null, 'THE GATHA(A) AHUNAVAITI(I).'],
+      [null, 'Accustomed to instruct the masses'],
+      [
+        'Yasna 29.1',
+        'Unto you the Soul of \nthe Kine cried aloud: \nby whom did ye \nfashion me? (my \nhope of welfare)!',
+      ],
+      [null, '2 The Pahlavi'],
+      ['Yasna 29.2', 'herds) asked of Righteousness: Zarathustra!'],
     ],
   );
 });

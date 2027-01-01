@@ -7,6 +7,7 @@ import { cbetaText, koans } from '../dist/corpus/originals/cbeta.js';
 import { copticSayings } from '../dist/corpus/originals/coptic.js';
 import { parseChapter } from '../dist/corpus/originals/ebible.js';
 import { poemText } from '../dist/corpus/originals/ganjoor.js';
+import { tabletLines } from '../dist/corpus/originals/gilgamesh.js';
 import { verseUnits } from '../dist/corpus/originals/gita.js';
 import { gitaRange, gitaVerses } from '../dist/corpus/originals/gita-verses.js';
 import { aozoraText, tsurezuregusa } from '../dist/corpus/originals/japanese.js';
@@ -25,6 +26,7 @@ import { scanText } from '../dist/corpus/originals/scans.js';
 import { cleanVerse } from '../dist/corpus/originals/sefaria.js';
 import { sirachVerses } from '../dist/corpus/originals/sirach.js';
 import { paragraphsOf, versesOf } from '../dist/corpus/originals/suttacentral.js';
+import { tlaLines, tlaSentences } from '../dist/corpus/originals/tla.js';
 
 const TEI = `<TEI><teiHeader><title>skip me</title></teiHeader><text><body>
 <div type="edition"><head>ΚΑΤΑ ΜΑΘΘΑΙΟΝ</head>
@@ -516,6 +518,53 @@ test('Coptic Scriptorium sayings: bound groups joined, and the closing title lef
     [
       ['76', 'ⲛ̄ⲥⲁⲡⲉ{ϥ}ⲃⲉϩⲟ ⲥⲛⲟ'],
       ['114', 'ⲁ ⲃ'],
+    ],
+  );
+});
+
+test('Thesaurus Linguae Aegyptiae: sentences with their editorial marks, suffixes joined', () => {
+  const tei = `<teiHeader><s>x</s></teiHeader><body><ab><s xml:id="a">
+<lb n="[4,1]"/><w>jr</w> <w>gmi̯</w> <w>=k</w>
+<w><supplied reason="defective">j</supplied>m</w> <note>a note</note>
+<w><supplied reason="lost">mꜣj</supplied></w> <w><supplied reason="lost">.w</supplied></w>
+</s><s xml:id="b"><w><surplus>r</surplus><unclear>nb</unclear></w> <gap reason="lost"/>
+<w><supplied reason="omitted">jb</supplied></w> <w><supplied reason="omitted">=f</supplied></w>
+</s><s xml:id="c"><w>wn</w> <w>-<supplied reason="omitted"><supplied reason="defective">Verb</supplied></supplied>-</w>
+<w>ḥꜣ,t</w> <gap reason="lost" /></s></ab></body>`;
+  assert.deepEqual(tlaSentences(tei), [
+    'jr gmi̯=k (j)m [mꜣj .w]',
+    '{r}⸮nb? / 〈jb=f〉',
+    'wn 〈...〉 ḥꜣ,t [...]',
+  ]);
+});
+
+test('Thesaurus Linguae Aegyptiae: the lines of a papyrus, over its sentences', () => {
+  const tei = `<body><s xml:id="a"><lb n="[3.9]"/><w>jmm</w> <w>ꜥnḫ</w><w>=k</w></s>
+<s xml:id="b"><w>sḏm</w> <lb n="[3.10]"/><w>jmm</w></s></body>`;
+  assert.deepEqual(
+    [...tlaLines(tei)],
+    [
+      ['3.9', 'jmm ꜥnḫ=k sḏm'],
+      ['3.10', 'jmm'],
+    ],
+  );
+});
+
+test('gilgamesh: the transliteration by tablet and line, without page numbers', () => {
+  const line = (n: number, words: string) =>
+    `<p class="line"><span class="linenum">${n}</span><span class="poetryline">${words}</span></p>`;
+  const html = ['Pennsylvania', 'Yale']
+    .map(
+      (tablet) => `<h2>${tablet} Tablet.</h2><h3>Transliteration.</h3>
+${line(24, '<sup>d</sup>Giš i-ta-mar<span class="pagenum">[<a href="#x">63</a>]</span>')}
+<h3>Translation.</h3>${line(24, 'He slept')}`,
+    )
+    .join('');
+  assert.deepEqual(
+    [...tabletLines(html)],
+    [
+      ['Pennsylvania 24', '{d}Giš i-ta-mar'],
+      ['Yale 24', '{d}Giš i-ta-mar'],
     ],
   );
 });

@@ -1,4 +1,4 @@
-[![Corpus](https://img.shields.io/badge/corpus-138%20texts%20%C2%B7%20209%2C745%20passages-45a2f8?labelColor=8c1c84)](#corpus)
+[![Corpus](https://img.shields.io/badge/corpus-143%20texts%20%C2%B7%20213%2C810%20passages-45a2f8?labelColor=8c1c84)](#corpus)
 [![CI](https://github.com/julienbrg/wisdom-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/julienbrg/wisdom-mcp/actions/workflows/ci.yml)
 [![NestJS](https://img.shields.io/badge/NestJS-v12-E0234E?logo=nestjs)](https://nestjs.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript)](https://www.typescriptlang.org/)
@@ -52,7 +52,7 @@ Over either rate limit, `/mcp` answers 429 with a JSON-RPC error and a `Retry-Af
 pnpm corpus:import
 ```
 
-This imports the 138 pilot works from the Wisdom Context Window, with their original-language texts, and its concept graph: 208 concepts, each with a summary, key passages and links to parallel, opposing, related and broader concepts. Downloads are cached in `CORPUS_CACHE`, so later runs work offline, and each run replaces the works and concepts it imports.
+This imports the 143 pilot works from the Wisdom Context Window, with their original-language texts, and its concept graph: 208 concepts, each with a summary, key passages and links to parallel, opposing, related and broader concepts. Downloads are cached in `CORPUS_CACHE`, so later runs work offline, and each run replaces the works and concepts it imports.
 
 The cached Wisdom Context Window dump is never downloaded again on its own. To see what changed on the site first:
 
@@ -203,6 +203,11 @@ The corpus badge at the top of this README is static: after an import changes th
 | Gospel of Thomas                     | Mark M. Mattison           | saying                    | Coptic Scriptorium          |
 | Corpus Hermeticum and Asclepius      | G. R. S. Mead              | treatise.section          | Internet Archive scans      |
 | The Emerald Tablet                   | Anonymous (1597)           | text and section          | Internet Archive (1541)     |
+| Ptahhotep, Kagemni, Amenemhat        | Battiscombe Gunn           | section                   | TLA (AED-TEI)               |
+| Instruction of Amenemope             | E. A. Wallis Budge         | column.line               | TLA (AED-TEI)               |
+| Gilgamesh (Old Babylonian)           | Jastrow and Clay           | tablet and lines          | Project Gutenberg           |
+| The Gathas                           | L. H. Mills                | Yasna chapter.stanza      | Internet Archive (1929)     |
+| Hávamál                              | Henry Adams Bellows        | stanza                    | Bugge (1867)                |
 | Hafez, Divan                         | Gertrude Bell              | poem (Ganjoor)            | Ganjoor                     |
 | Saadi, Gulistan                      | James Ross                 | chapter.story             | Ganjoor                     |
 | Khayyam, Rubaiyat                    | Edward FitzGerald          | quatrain (Ganjoor)        | Ganjoor                     |
@@ -264,6 +269,14 @@ The Gospel of Thomas goes by saying (`22`, `Prologue`). Its Coptic is [Coptic Sc
 The Corpus Hermeticum goes by treatise and section (`1.6`, `13.4`; `17` has none), and the Asclepius by its 41 chapters (`Asclepius 24`). Each part has the text Mead says he translates: Parthey's Greek (1854) for treatises 2 to 12 and 14, Reitzenstein's (1904) for 1, 13 and 16 to 18, and Hildebrand's Latin for the Asclepius, here in his edition of 1843, where Mead cites the one of 1842. So an original can have its own language in `originals.language`. Sections begin where Mead begins them, and he sometimes translates words his editor doesn't print, as in 13.21. All four books are scans. Mead's English was compared word for word with another transcription of it. The originals are kept in `data/originals/`: Reitzenstein's 32 pages were read in full against their images, but only part of Parthey's and Hildebrand's, so some misreadings may remain. Mead's commentary and notes are flagged `is_apparatus`.
 
 The Emerald Tablet (`Tablet`) comes with the commentary of Hortulanus (`Commentary 1` to `13`, `Prayer`, `Preface`), in the English of _The Mirror of Alchimy_ (1597). Its Latin was read from the page images of _De alchemia_ (Nuremberg, 1541), with the abbreviations written out.
+
+The Egyptian instructions are read in transliteration, from the [Thesaurus Linguae Aegyptiae](https://thesaurus-linguae-aegyptiae.de)'s texts as published in [AED-TEI](https://github.com/simondschweitzer/aed-tei) (CC BY-SA 4.0), at a pinned commit. Its marks are kept: `[ ]` restored, `( )` left out by custom, `〈 〉` left out by mistake, `{ }` superfluous, `⸢ ⸣` damaged, `/` between two readings. Gunn's book holds three texts, by his sections (`Ptahhotep 1`, `Kagemni 3`, `Amenemhat 7`); he leaves out section 32 of Ptahhotep. Amenemope goes by column and line of the papyrus (`9.7-8`), which Budge numbers one by one. His reading of 1924 often differs from modern ones.
+
+The Old Babylonian Gilgamesh goes by tablet and lines (`Yale 142-147`), beside the Akkadian that Jastrow and Clay print in the same book. The brackets and question marks are theirs, and determinatives are in braces. Their introduction, notes and commentary are flagged `is_apparatus`.
+
+The Gathas go by chapter and stanza of the Yasna (`Yasna 29.1`). The Avestan is Maria Wilkins Smith's edition of 1929, transcribed from its page images and checked against another edition. Mills translated an older text in 1887, so the two differ in places, and much of what he puts in parentheses is his own. His summaries and notes are flagged `is_apparatus`.
+
+The Hávamál goes by Bellows's stanzas, beside Sophus Bugge's Old Norse of 1867.
 
 The Persian works are read beside [Ganjoor](https://ganjoor.net)'s text, from a pinned commit of [ganjoor-data](https://github.com/ganjoor/ganjoor-data), without the vowel marks its readers add. Ganjoor's licence is CC BY-NC-SA 4.0, stored with each original, so a public server that serves these works must stay non-commercial. `data/divisions/<work>.json` gives each unit's path on Ganjoor, and `data/alignments/<work>.json` where it starts in the translation. Hafez goes by Ganjoor's numbers (`ghazal 134`, `attributed 86`), the Gulistan by chapter and story (`3.18`), the Alchemy of Happiness by part and section (`3.5`, `Rukn 4.71`, `Preface 2`), and the Masnavi by book and couplets (`1.1-34`). The Rubaiyat, in the first and fifth editions, goes by the quatrains Heron-Allen's study of 1899 names as FitzGerald's sources (`121`, `Hedayat 1.13`), a list when there are several (`19, 18`).
 
@@ -347,7 +360,7 @@ pnpm eval
 
 This runs `search_passages` on each situation in `test/eval/situations.json` and reports Recall@10: the share of the passages judged relevant that appear in the first 10 hits, per situation and on average. It needs a built corpus and `MISTRAL_API_KEY`, so it is not part of CI. Run it before each launch; the target is 0.7.
 
-The set has 178 situations written as a person would ask them, each with 3 to 6 passages judged relevant by hand, at most 3 per work since search returns at most 3 hits per work. A hit counts only if it is the same passage, not another passage of the same reference.
+The set has 183 situations written as a person would ask them, each with 3 to 6 passages judged relevant by hand, at most 3 per work since search returns at most 3 hits per work. A hit counts only if it is the same passage, not another passage of the same reference.
 
 | Date       | Recall@10 | Situations |
 | ---------- | --------- | ---------- |
@@ -388,7 +401,7 @@ No IP address, client name or session id is stored. After 30 days, a job that ru
 ## Credits
 
 - [Kevin Owocki](https://github.com/owocki), for the [Wisdom Context Window](https://wisdom.owocki.com/): the corpus of texts, summaries and concept graph this server searches.
-- [Chinese](https://zh.wikisource.org/), [Latin](https://la.wikisource.org/), [Italian](https://it.wikisource.org/), [French](https://fr.wikisource.org/) and [Spanish Wikisource](https://es.wikisource.org/), [Project Gutenberg](https://www.gutenberg.org/), the [Internet Archive](https://archive.org/), [Søren Kierkegaards Skrifter](https://github.com/kb-dk/SKS_tei), [Perseus Digital Library](https://www.perseus.tufts.edu/), [SuttaCentral](https://suttacentral.net/), [Sefaria](https://www.sefaria.org/), [eBible.org](https://ebible.org/), [EEBO-TCP](https://textcreationpartnership.org/), the [gita/gita](https://github.com/gita/gita) dataset, [GRETIL](https://gretil.sub.uni-goettingen.de), [CBETA](https://www.cbeta.org), [Tibetan Wikipedia](https://bo.wikipedia.org), [Coptic Scriptorium](https://copticscriptorium.org) (the Gospel of Thomas, edited by Paul Dilley), [Japanese Wikisource](https://ja.wikisource.org/) and [Aozora Bunko](https://www.aozora.gr.jp/) (Hōjōki, entered by 岡島昭浩 and proofread by 小林繁雄), for the original-language texts.
+- [Chinese](https://zh.wikisource.org/), [Latin](https://la.wikisource.org/), [Italian](https://it.wikisource.org/), [French](https://fr.wikisource.org/) and [Spanish Wikisource](https://es.wikisource.org/), [Project Gutenberg](https://www.gutenberg.org/), the [Internet Archive](https://archive.org/), [Søren Kierkegaards Skrifter](https://github.com/kb-dk/SKS_tei), [Perseus Digital Library](https://www.perseus.tufts.edu/), [SuttaCentral](https://suttacentral.net/), [Sefaria](https://www.sefaria.org/), [eBible.org](https://ebible.org/), [EEBO-TCP](https://textcreationpartnership.org/), the [gita/gita](https://github.com/gita/gita) dataset, [GRETIL](https://gretil.sub.uni-goettingen.de), [CBETA](https://www.cbeta.org), [Tibetan Wikipedia](https://bo.wikipedia.org), [Coptic Scriptorium](https://copticscriptorium.org) (the Gospel of Thomas, edited by Paul Dilley), the [Thesaurus Linguae Aegyptiae](https://thesaurus-linguae-aegyptiae.de) and [AED-TEI](https://github.com/simondschweitzer/aed-tei) by Simon D. Schweitzer, [etext.old.no](http://etext.old.no/Bugge/) (Bugge's Hávamál), [Japanese Wikisource](https://ja.wikisource.org/) and [Aozora Bunko](https://www.aozora.gr.jp/) (Hōjōki, entered by 岡島昭浩 and proofread by 小林繁雄), for the original-language texts.
 - 陸德明《經典釋文》, 朱熹《四書章句集注》 and 殷敬順's 列子釋文 (四庫全書本), as transcribed on Chinese Wikisource, and [ytenx](https://github.com/BYVoid/ytenx) by BYVoid, for the 廣韻 sound classes behind the pinyin readings.
 - [pinyin-pro](https://github.com/zh-lx/pinyin-pro), for the base pinyin.
 - [sqlite-vec](https://github.com/asg017/sqlite-vec) by Alex Garcia, for vector search inside SQLite.

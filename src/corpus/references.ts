@@ -1188,6 +1188,57 @@ const ANCHORED: Record<string, Layout> = {
     clean: (raw) => raw.replace(/_/g, ''),
     apparatus: (_, raw) => /^ |^_[^_]*_$/.test(raw),
   },
+  // Gunn prints no translation of section 32, and his own introduction stands before the
+  // Instruction of Amenemhat.
+  'instruction-of-ptah-hotep': {
+    start: /^The Instruction of the Governor of his City/,
+    end: /^AN EXPLANATION OF NAMES/,
+    skip: [/^The Instruction of Amenemhe'et I\. is/, /^Beginneth here the Instruction made/],
+    clean: (raw) => raw.replace(/\{\d+\}\s?|\[\d+\]|_/g, '').replace(/^(?:\d+|[A-D])\.\s+/, ''),
+    apparatus: (text, raw) => !LOWER.test(text) || /^(?:\[\d|32\.)/.test(raw),
+  },
+  // A scan. Budge numbers the 551 lines of the papyrus, and the anchors give their columns and lines.
+  // Chapter headings, his section numbers, notes and page heads are left out.
+  'instruction-of-amenemope': {
+    start: /^THE BEGINNING OF THE TEACHING/,
+    clean: (raw) =>
+      raw
+        .replace(/\((?:Co[^ )]{1,2}|CoL\.|Cov\.\w*) ?[^)]{0,6}\)[,.]?\s*/g, '')
+        .replace(/^[^\S\n]*(?:\d{1,3}|[1Izto]\w{1,2}|g[ot]|6s)[.,]+(?: |$)/gm, '')
+        .replace(/^(?:[^\p{Ll}\s]+ *){1,3}(?:\n|$)/gmu, '')
+        .replace(/(?<![\w.])[a-zA-Z0-9¢]\.\s?[e¢c]\.?(?=,)/g, 'i.e.')
+        .replace(/‘‘ ?|(?<=“) /g, (quote) => (quote === ' ' ? '' : '“'))
+        .replace(/ ?’’|”’/g, '”')
+        .replace(/ +(?=[;:?!,.”](?:\s|$))/g, ''),
+    apparatus: () => false,
+    hyphenated: true,
+    corrected: true,
+    alone: true,
+  },
+  // Bellows orders some stanzas his own way, and the anchors give the numbers of the manuscript. He
+  // parts each long line with a bar.
+  havamal: {
+    start: /^Within the gates/,
+    end: /^NOTES$/,
+    clean: (raw) => raw.replace(/^\d+\.\s+/, '').replace(/ +\| +/g, ' '),
+    apparatus: (text) => !LOWER.test(text),
+  },
+  // A scan. Mills's arguments and notes have no anchor, and the marks of the notes are left out of
+  // the stanzas.
+  gathas: {
+    start: /^THE GATHA\(A\) AHUNAVAITI/,
+    clean: (raw) => {
+      const text = raw.replace(/^(?:Y\. XLIX, 12 1|Y\. L, 1|\d{1,2}(?: \d)?|io?)\s?\.\s+/, '');
+      if (/^[\d*] |\bY\. [XVIL]+,|\bPahl|\bNer\.|\bverse \d+[;,.)]/.test(text)) return raw;
+      return text
+        .replace(/\s*(?:[®°*\\]|\d+)(?=[\s;:!?,.)*]|$)/g, '')
+        .replace(/ +(?=[;:!?,.)])/g, '');
+    },
+    apparatus: () => false,
+    hyphenated: true,
+    corrected: true,
+    alone: true,
+  },
   // The titles between its sections are Keene's.
   hojoki: {
     start: /^The flow of the river/,
@@ -1500,11 +1551,63 @@ export function bilara(workId: string, blocks: string[], all: BilaraSegment[]): 
   return out;
 }
 
+// The printed number of the line each block of the translation starts at: the tablets are broken.
+const TABLETS = {
+  Pennsylvania: [1, 41, 81, 131, 171, 208],
+  Yale: [11, 40, 57, 72, 96, 136, 181, 210, 229, 281],
+};
+
+/**
+ * Jastrow and Clay's translation of the two tablets, line for line beside their transliteration,
+ * in passages of whole sentences of at least six lines. In Yale 16-24 it runs one line behind.
+ */
+export function gilgamesh(blocks: string[]): Segment[] {
+  const starts = Object.entries(TABLETS).flatMap(([tablet, lines]) =>
+    lines.map((line) => ({ tablet, line })),
+  );
+  let translation = false;
+  const segments = blocks.flatMap((raw, n): Segment[] => {
+    if (/^[A-Z ]+\.$/.test(raw.trim())) translation = raw.trim() === 'TRANSLATION.';
+    const none = { n, part: 0, raw, text: raw, ref: null, refUnit: null, apparatus: true };
+    if (!translation || !starts.length || !/^\t/.test(raw)) return [none];
+    const { tablet, line } = starts.shift()!;
+    const shifted = (k: number) => (tablet === 'Yale' && k > 15 && k < 24 ? k + 1 : k);
+    const lines = raw.split('\n');
+    const pieces: string[][] = [[]];
+    lines.forEach((l, i) => {
+      const piece = pieces[pieces.length - 1];
+      piece.push(l);
+      if (piece.length > 5 && /[^.][.!?]["')\]]*(?: \[\d+\])?$/.test(l) && lines.length - i > 6)
+        pieces.push([]);
+    });
+    let at = line;
+    return pieces.map((piece, part) => {
+      const from = shifted(at);
+      at += piece.length;
+      const ref = `${tablet} ${from}-${shifted(at - 1)}`;
+      const text = piece.map((l) => l.replace(/ \[\d+\]/g, '').trim()).join('\n');
+      return {
+        n,
+        part,
+        raw: piece.join('\n'),
+        text,
+        ref,
+        refUnit: ref,
+        apparatus: false,
+        verse: true,
+      };
+    });
+  });
+  if (starts.length) throw new Error(`no translation of ${starts[0].tablet} ${starts[0].line}`);
+  return segments;
+}
+
 export function segment(
   workId: string,
   blocks: string[],
   source?: Pick<SourceText, 'units' | 'segments'>,
 ): Segment[] {
+  if (workId === 'gilgamesh-old-babylonian') return gilgamesh(blocks);
   if (ENGLISH[workId]) return english(workId, blocks, ENGLISH[workId]());
   if (ANCHORED[workId]) return anchored(workId, blocks, loadAnchors(workId));
   if (source?.segments) return bilara(workId, blocks, source.segments);

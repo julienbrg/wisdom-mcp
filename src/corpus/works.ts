@@ -13,6 +13,8 @@ type OriginalSource =
   | 'tibetan'
   | 'japanese'
   | 'coptic'
+  | 'tla'
+  | 'gilgamesh'
   | 'english';
 
 export interface Work {
@@ -1627,6 +1629,66 @@ export const PILOT_WORKS: Work[] = [
     translator: 'Anonymous',
     year: 1597,
     source: 'https://archive.org/details/mirrorofalchimy00baco',
+    original: 'edition',
+  },
+  {
+    id: 'instruction-of-ptah-hotep',
+    author: 'Ptahhotep (attributed)',
+    title: 'The Instruction of Ptah-hotep, with those of Kagemni and Amenemhat',
+    originalTitle: 'sbꜣy,t n.t (j)m(,j)-rʾ-nʾ,t ṯꜣ,tj Ptḥ-ḥtp',
+    originalLanguage: 'egy',
+    tradition: 'ancient-near-east',
+    translator: 'Battiscombe G. Gunn',
+    year: 1906,
+    source: 'https://www.gutenberg.org/ebooks/30508',
+    original: 'tla',
+  },
+  {
+    id: 'instruction-of-amenemope',
+    author: 'Amenemope',
+    title: 'The Instruction of Amenemope',
+    originalTitle: 'ḥꜣ,t-ꜥ-m sbꜣ,yt m ꜥnḫ',
+    originalLanguage: 'egy',
+    tradition: 'ancient-near-east',
+    translator: 'E. A. Wallis Budge',
+    year: 1924,
+    source: 'https://archive.org/details/teachingofamenem0000vari_i4b8',
+    original: 'tla',
+  },
+  {
+    id: 'gilgamesh-old-babylonian',
+    author: 'Anonymous',
+    title: 'The Old Babylonian Gilgamesh (Pennsylvania and Yale Tablets)',
+    originalTitle: 'Šūtur eli šarrī',
+    originalLanguage: 'akk',
+    tradition: 'ancient-near-east',
+    translator: 'Morris Jastrow and Albert T. Clay',
+    year: 1920,
+    source: 'https://www.gutenberg.org/ebooks/11000',
+    original: 'gilgamesh',
+  },
+  {
+    id: 'gathas',
+    author: 'Zarathustra (attributed)',
+    title: 'The Gathas',
+    originalTitle: 'Gāθā',
+    originalLanguage: 'ae',
+    tradition: 'ancient-near-east',
+    translator: 'L. H. Mills',
+    year: 1887,
+    source: 'https://archive.org/details/zendavesta03darm',
+    original: 'edition',
+  },
+  {
+    id: 'havamal',
+    author: 'Anonymous',
+    title: 'Hávamál (Sayings of the High One)',
+    originalTitle: 'Hávamál',
+    originalLanguage: 'non',
+    tradition: 'indigenous-oral',
+    translator: 'Henry Adams Bellows',
+    year: 1923,
+    source: 'https://archive.org/details/poeticedda00belluoft',
     original: 'edition',
   },
 ];

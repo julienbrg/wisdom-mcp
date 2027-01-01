@@ -1209,5 +1209,42 @@
     "id": "as-above-so-below",
     "situation": "Looking at the stars I feel that the sky above and my small life down here mirror each other, as if all things came from one source.",
     "relevant": ["emerald-tablet:1", "emerald-tablet:14", "emerald-tablet:17"]
+  },
+  {
+    "id": "people-fear-me-at-work",
+    "situation": "I was made a manager, and I can tell that people are afraid to bring me their problems.",
+    "relevant": [
+      "instruction-of-ptah-hotep:126",
+      "instruction-of-ptah-hotep:113",
+      "instruction-of-ptah-hotep:112"
+    ]
+  },
+  {
+    "id": "a-poor-table-in-peace",
+    "situation": "My brother's family eats well and fights at every meal. We have very little, but we love each other. Should I want what he has?",
+    "relevant": [
+      "instruction-of-amenemope:264",
+      "instruction-of-amenemope:263",
+      "instruction-of-amenemope:449"
+    ]
+  },
+  {
+    "id": "a-name-that-outlives-me",
+    "situation": "I want to attempt something dangerous that nobody has done, so that my name is remembered, and everyone older tells me I am being reckless.",
+    "relevant": [
+      "gilgamesh-old-babylonian:363d",
+      "gilgamesh-old-babylonian:365b",
+      "gilgamesh-old-babylonian:363b"
+    ]
+  },
+  {
+    "id": "who-set-the-stars-moving",
+    "situation": "Watching the moon and the dawn, I keep asking who set all of it in motion and holds it up.",
+    "relevant": ["gathas:1170", "gathas:1171", "gathas:1182"]
+  },
+  {
+    "id": "no-one-would-miss-me",
+    "situation": "I have lived far from everyone for years and have no one who cares about me. I am starting to dry up inside.",
+    "relevant": ["havamal:58", "havamal:55", "havamal:52"]
   }
 ]

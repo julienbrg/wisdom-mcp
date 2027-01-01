@@ -49,6 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Five ancient Near Eastern and Norse works can now be searched and quoted, each with its original: the Instruction of Ptahhotep with Kagemni and Amenemhat (Battiscombe Gunn) and the Instruction of Amenemope (E. A. Wallis Budge) in Egyptian transliteration from the Thesaurus Linguae Aegyptiae, the Old Babylonian Gilgamesh (Morris Jastrow and Albert T. Clay) in their own Akkadian transliteration, the Gathas (L. H. Mills) in Avestan from Maria Wilkins Smith's edition, and the Hávamál (Henry Adams Bellows) in Old Norse from Sophus Bugge's. The licence of each is stored with it. The corpus grows to 143 texts and 213,810 passages.
+- One retrieval situation per work added with them in `test/eval/situations.json`, five in all.
 - The Hermetic texts and the Gospel of Thomas can now be searched and quoted, each with its original: the Corpus Hermeticum and the Asclepius (G. R. S. Mead) in Greek from the editions of Parthey and Reitzenstein and in Latin from Hildebrand's, the Emerald Tablet with the commentary of Hortulanus (the English of 1597) in the Latin of 1541, and the Gospel of Thomas (Mark M. Mattison) in Coptic from Coptic Scriptorium, with a romanization. The licence of each is stored with it. The corpus grows to 138 texts and 209,745 passages.
 - An original can have another language than its work, as the Latin Asclepius has among Greek treatises, and `read_passages` names it.
 - One retrieval situation per work added with them in `test/eval/situations.json`, three in all.

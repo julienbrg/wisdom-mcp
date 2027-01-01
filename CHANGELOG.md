@@ -30,7 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `get_concept` links a key passage that the import cuts in parts to the part that holds the quote.
 - The server instructions and tool descriptions no longer call every text an old translation: works written in English are quoted as they stand, and a few texts are recent.
 - `check_quote` reads v as u and j as i, in the quote and in the corpus, so a Latin quote is found whichever its edition prints (`brevem`, `breuem`).
-- Dependencies bumped: `@nestjs/common`, `@nestjs/core` and `@nestjs/platform-express` 12.7.6, `@nestjs/config` 12.1.2, `@nestjs/swagger` 12.2.0, `@nestjs/throttler` 6.8.0, `@modelcontextprotocol/server` 2.6.0, `eslint` 10.17.0, `typescript-eslint` 8.78.0 and `globals` 17.15.1.
+- `better-sqlite3` bumped to 13.2.0, which brings SQLite 3.54.1, and `typescript-eslint` to 8.79.0.
+- Dependencies bumped: `@nestjs/common`, `@nestjs/core` and `@nestjs/platform-express` 12.7.6, `@nestjs/config` 12.1.2, `@nestjs/swagger` 12.2.0, `@nestjs/throttler` 6.8.0, `@modelcontextprotocol/server` 2.6.0, `eslint` 10.17.0 and `globals` 17.15.1.
 - `read_passages` labels `hbo` originals Ancient Hebrew instead of Biblical Hebrew, since Pirkei Avot is Mishnaic Hebrew.
 - `typescript-eslint` bumped to 8.72.0 and `knip` to 6.43.0.
 - `@nestjs/common`, `@nestjs/core` and `@nestjs/platform-express` bumped to 12.2.0 together, since none of them works with the others on 12.1.3; Dependabot now groups `@nestjs/*` updates into one pull request.

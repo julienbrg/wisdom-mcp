@@ -33,7 +33,7 @@
     "@nestjs/platform-express": "^12.7.6",
     "@nestjs/swagger": "^12.2.0",
     "@nestjs/throttler": "^6.8.0",
-    "better-sqlite3": "^13.0.3",
+    "better-sqlite3": "^13.2.0",
     "express": "^5.3.0",
     "pinyin-pro": "^3.29.5",
     "reflect-metadata": "^0.2.2",
@@ -52,7 +52,7 @@
     "knip": "^6.43.0",
     "prettier": "^3.9.10",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.78.0"
+    "typescript-eslint": "^8.79.0"
   },
   "pnpm": {
     "overrides": {

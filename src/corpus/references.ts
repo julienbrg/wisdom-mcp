@@ -26,6 +26,8 @@ interface Scheme {
   split?: RegExp;
   read(piece: string): Step;
   ref(): Ref | null;
+  /** Misprints in `data/corrections/<work>.json`, by block. */
+  corrected?: boolean;
 }
 
 export function roman(s: string): number {
@@ -430,7 +432,91 @@ function sirach(): Scheme {
   };
 }
 
+// A verse follows its number, then Paramananda's comments. The peace chants have no number.
+function upanishads(): Scheme {
+  let book = '';
+  let part = '';
+  let verse = 0;
+  let pending = false;
+  return {
+    start: /^Isa-Upanishad$/,
+    read(piece) {
+      const head = piece.match(/^(\w+)-Upanishad$/i);
+      const inPart = piece.match(/^Part (\w+)$/i);
+      if (head)
+        [book, part, pending] = [`${head[1][0]}${head[1].slice(1).toLowerCase()} `, '', false];
+      else if (inPart) part = `${ORDINALS.indexOf(inPart[1].toUpperCase()) + 1}.`;
+      else if (/^[IVXL]+$/.test(piece)) [verse, pending] = [roman(piece), true];
+      else if (pending) {
+        pending = false;
+        return { text: piece };
+      }
+      return { heading: true };
+    },
+    ref: () => ({ ref: `${book}${part}${verse}`, refUnit: `${book}${part}${verse}` }),
+  };
+}
+
+// Johnston's comments follow each sutra, which opens with its number.
+function yogaSutras(): Scheme {
+  let book = 0;
+  let sutra = 0;
+  return {
+    start: /^BOOK I$/,
+    read(piece) {
+      const head = piece.match(/^BOOK ([IV]+)$/);
+      if (head) [book, sutra] = [roman(head[1]), 0];
+      const m = piece.match(/^(\d+)\.? /);
+      if (!m || +m[1] !== sutra + 1) return { heading: true };
+      sutra++;
+      return { text: piece.slice(m[0].length) };
+    },
+    ref: () => ({ ref: `${book}.${sutra}`, refUnit: `${book}.${sutra}` }),
+    corrected: true,
+  };
+}
+
+// The hymns in the order of the selection, whose headings give no book.
+const RIG_VEDA_HYMNS =
+  '1.1 1.32 1.89 1.113 1.154 1.164 2.12 3.62 5.85 7.86 7.89 10.10 10.14 10.18 10.34 10.71 10.72 10.81 10.82 10.90 10.117 10.121 10.125 10.129 10.130 10.146 10.151 10.168 10.190 10.191'.split(
+    ' ',
+  );
+
+// Wikisource gives 10.34 in a version its editors revised, not in Griffith's words, and his notes
+// after the first two hymns.
+function rigVeda(): Scheme {
+  let hymn = -1;
+  let verse = 0;
+  let notes = false;
+  return {
+    start: /^## Hymn 1$/,
+    split: /\n(?=\s*\d+\.? )/,
+    read(piece) {
+      const head = piece.match(/^## Hymn (\d+)$/);
+      if (head) {
+        [verse, notes] = [0, false];
+        if (RIG_VEDA_HYMNS[++hymn]?.split('.')[1] !== head[1])
+          throw new Error(`rig-veda-hymns: hymn ${head[1]} is not where it is expected`);
+      }
+      if (head || !LOWER.test(piece)) return { heading: true };
+      const m = piece.match(/^(\d+)\.? /);
+      const next = !!m && +m[1] === verse + 1;
+      notes ||= hymn < 2 && verse > 0 && !next;
+      if (notes || RIG_VEDA_HYMNS[hymn] === '10.34') return { heading: true };
+      if (next || !verse) verse++;
+      return { text: next ? piece.slice(m[0].length) : piece };
+    },
+    ref() {
+      const unit = `${RIG_VEDA_HYMNS[hymn]}.${verse}`;
+      return { ref: unit, refUnit: unit };
+    },
+  };
+}
+
 const SCHEMES: Record<string, () => Scheme> = {
+  upanishads,
+  'yoga-sutras': yogaSutras,
+  'rig-veda-hymns': rigVeda,
   'tao-te-ching': taoTeChing,
   analects,
   dhammapada,
@@ -534,6 +620,8 @@ interface Layout {
   hyphenated?: boolean;
   /** Misreadings in `data/corrections/<work>.json`, by block. */
   corrected?: boolean;
+  /** An anchor gives its unit to its own block only, and the blocks without one are left out. */
+  alone?: boolean;
 }
 
 const LOWER = /\p{Ll}/u;
@@ -598,6 +686,13 @@ const scan = (start: RegExp, skip?: [RegExp, RegExp]): Layout => ({
   skip,
   apparatus: scanApparatus,
 });
+
+// Page heads, and Devanagari a scan reads as Latin letters: most of the block is not words.
+function garbled(text: string): boolean {
+  if (/^.{0,8}V\S{2,5}[AK]\S*(?:DA|CHU|D'A|DAA|M)\S*.{0,12}$/i.test(text)) return true;
+  const words = text.match(/(?<![^\s('"“])[A-Za-z][a-z]{2,}(?=[\s,.;:?!)'"”-]|$)/g) ?? [];
+  return (text.match(/\p{L}/gu)?.length ?? 0) < 4 || words.join(' ').length < text.length * 0.35;
+}
 
 const SAUNDERS: Omit<Layout, 'start'> = {
   apparatus: (text) =>
@@ -977,6 +1072,120 @@ const ANCHORED: Record<string, Layout> = {
         .replace(/[šŸŠŽ†•Ñ]/g, (letter) => MAC_ROMAN[letter]),
     apparatus: (text) => /^\d+(?:-[ivx]+)?$/.test(text),
   },
+  // A scan whose verse numbers are misread or lost, and whose footnotes and noise the anchors leave
+  // out. The last chapter only lists the others.
+  'ashtavakra-gita': {
+    start: /^\(1\) Said Janaka/,
+    end: /^Chapter 21\.$/,
+    apparatus: (text) => (text.match(/\p{L}/gu)?.length ?? 0) < 4,
+    hyphenated: true,
+    corrected: true,
+  },
+  // The printed verse numbers end what they number, and run one or two off the Sanskrit's in chapters
+  // 1, 3, 6 and 8, so they are dropped and the anchors give the Sanskrit's.
+  'mahanirvana-tantra': {
+    start: /^THE enchanting summit/,
+    end: /^website where this ebook/,
+    clean: (raw) =>
+      raw.replace(/[*^\\]/g, '').replace(/\s*\((?:4o|\d{1,3})(?:\s*[-–,]\s*\d{1,3})?\)/g, ''),
+    apparatus: (text) =>
+      /^(?:#|-{5}|End of (?:the )?\w+ Joyful|(?:The |THE )?(?:SHRI |Shri |Adorable )?\S+ said ?[:,.;]$)/.test(
+        text,
+      ) ||
+      /^\(?(?:(?:The )?Mantras?|Dhyanam?|Stotra|Salutation|Supplication to the Guru|Reply of the Guru|Hymn Entitled Adya-Kali-Svarupa|The Protective Mantra|Known As Trailokya-Vijaya|Prayer to (?:the )?Guru|The Guru should then reply:)[:.]?\)?$/i.test(
+        text,
+      ) ||
+      (text.match(/\p{L}/gu)?.length ?? 0) < 3,
+    corrected: true,
+  },
+  // A scan, with its page heads and the pieces of its footnotes left out by the anchors.
+  // Only the verses have a Sanskrit text to set beside them, so Avalon's introduction, the commentary
+  // and the notes are left out. The file lacks verses 3, 5, 12, 31 and 55.
+  'serpent-power': {
+    start: /^Now I speak of the first sprouting shoot/,
+    clean: (raw) => raw.replace(/[*^■®]/g, '').replace(/ +(?=[;:!?,.](?:\s|$))/g, ''),
+    apparatus: () => false,
+    hyphenated: true,
+    corrected: true,
+    alone: true,
+  },
+  'brahma-sutra-bhashya-thibaut': {
+    start: /^1\. Then therefore the enquiry/,
+    clean: (raw) =>
+      raw
+        .normalize('NFD')
+        .replace(/\p{M}/gu, '')
+        .replace(/[‘’ʻ]/g, "'")
+        .replace(/[“”„]/g, '"')
+        .replace(/\s*—\s*/g, '--')
+        .replace(/ +(?=[,;:?!](?:['\s)-]|$))/g, '')
+        .replace(/\b(i|e)\. (?=[eg]\.)/g, '$1.')
+        .replace(/(^|[\s(-])' (?=\p{L})/gmu, "$1'"),
+    apparatus: (text) => (text.match(/\p{L}/gu)?.length ?? 0) < 4,
+    hyphenated: true,
+    corrected: true,
+  },
+  'vedanta-sutras-ramanuja': {
+    start: /^MAY my mind be filled/,
+    end: /^# INDEX OF SANSKRIT WORDS/,
+    skip: [/^### Footnotes/, /^-{5}/],
+    clean: (raw) => raw.replace(/\s*\u00a0\d(?=\W|$)/g, '').replace('[paragraph continues] ', ''),
+    apparatus: (text) => /^(?:#|-{5}|Next: )/.test(text) || !LOWER.test(text),
+    corrected: true,
+  },
+  // A scan. The verse numbers printed every fifth verse run up to two ahead of the Sanskrit's, so they
+  // are dropped, and each block is placed by what it says.
+  'crest-jewel-johnston': {
+    start: /^To Him I make obeisance/,
+    end: /^«О Шу»/,
+    clean: (raw) => raw.replace(/\s*\(\d{1,3}\)(?=\W*(?:\s|$))/g, ''),
+    apparatus: (text) => (text.match(/\p{L}/gu)?.length ?? 0) < 4,
+    hyphenated: true,
+    corrected: true,
+  },
+  // A scan. Each verse stands under its Devanagari, which the OCR garbles, and over its notes.
+  vivekachudamani: {
+    start: /^1\. I bow to Govinda/,
+    apparatus: garbled,
+    footnotes: {
+      note: (text) => /^\W{0,4}[[{\\]|^[a-z] \[/.test(text),
+      head: (text) => /^\d{1,3}(?: ?[-—] ?\d+)?\. /.test(text),
+      notes: [
+        'S^All works —',
+        'highest beinjr in',
+        'Caste — Brahmana',
+        "j Nescience &'c.",
+        'l^Five sheaths &c.',
+        'undergo any change,',
+        'L Acts —',
+        "' Body and",
+        "man's relative existence",
+        'f Gross or',
+        'r A U',
+        'l^ Fictitious name',
+        'S^ No cessation......',
+        'y Jf ihtts',
+        'learned or ignorant,',
+        'What a terrible',
+        '] Yajurveda «jV.',
+        'Hearing — ihe',
+        'The Veiling and',
+        "r Truth — I'he",
+        '; Gifts —',
+        'I Suzerainty etc,',
+        'Merged- — through',
+        'concerned about t^e',
+        'I" Different from',
+        'and Bliss which',
+        'Neither attached &c',
+        '" This is',
+        'this Alman immorul,',
+        'JBody,. is a',
+      ],
+    },
+    hyphenated: true,
+    corrected: true,
+  },
 };
 
 /** Where each unit starts, in order: a block's opening words, or after "…", words within one. */
@@ -1043,6 +1252,7 @@ export function anchored(workId: string, blocks: string[], anchors: Anchor[]): S
     if (layout.skip?.[0].test(text)) skipping = true;
     else if (layout.skip?.[1].test(text)) skipping = false;
     let ref: string | null = null;
+    if (layout.alone) unit = null;
     if (n >= start && !ended && !skipping && !notes[n] && !layout.apparatus(text, raw)) {
       let from = unit;
       let pos = -1;
@@ -1146,6 +1356,7 @@ export function segment(
     : -1;
   const end = after < 0 ? blocks.length : after;
 
+  const corrections = scheme.corrected ? loadCorrections(workId) : {};
   return blocks.flatMap((block, n) => {
     if (n < start || n >= end) {
       return [{ n, part: 0, raw: block, text: block, ref: null, refUnit: null, apparatus: true }];
@@ -1158,7 +1369,7 @@ export function segment(
         n,
         part,
         raw,
-        text: step.heading ? raw : step.text,
+        text: step.heading ? raw : correct(String(n), step.text, corrections),
         ref: at?.ref ?? null,
         refUnit: at?.refUnit ?? null,
         apparatus: !at,

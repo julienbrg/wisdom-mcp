@@ -11,6 +11,8 @@ const SCHEMES: Record<string, (text: string) => string> = {
 
 /** A pronunciation aid for an original in a non-Latin script, or null when it needs none. */
 export function transcribe(language: string, text: string): string | null {
+  // GRETIL's Sanskrit is in IAST already.
+  if (language === 'san' && !/\p{Script=Devanagari}/u.test(text)) return null;
   return SCHEMES[language]?.(text) ?? null;
 }
 

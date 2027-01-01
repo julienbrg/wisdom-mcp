@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `check_quote` finds a Sanskrit quote in Devanagari or in transliteration, whichever the original is stored in.
+- `read_passages` starts a long translation at the hit when it would otherwise be cut before it, and cuts transliterated Sanskrit at a danda (`|`).
+- Corrections in `data/corrections/` can apply to every block of a work (`*`) and name a garbled passage by its ends (`…`).
 - `check_quote` ignores joiners and direction marks, and in Persian the vowel marks and the Arabic forms of ی and ک, so a quote is found from any keyboard.
 - `read_passages` cuts a long original at a Persian question mark or semicolon too, or at a line when verse has little punctuation, and says the cut keeps it within the size limit.
 - `check_quote` reads æ as ae, œ as oe and ß as ss, and looks for an exact match in 500 candidate passages, so common words no longer hide a quote in the larger corpus.
@@ -46,6 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Ten Vedic, Vedanta, Yoga and Tantra works can now be searched and quoted, each with its Sanskrit original: the Isa, Katha and Kena Upanishads (Swami Paramananda), selected Rig Veda hymns (Ralph T. H. Griffith), the Yoga Sutras and the Crest Jewel of Wisdom (Charles Johnston), the Vivekachudamani (Swami Madhavananda), the Ashtavakra Gita (Lala Baijnath), the Vedanta-Sutras with Shankara's and with Ramanuja's commentary (George Thibaut), and the Mahanirvana Tantra and The Serpent Power (Arthur Avalon; of the latter, only the verses). The originals come from GRETIL, Sanskrit Wikisource, Muktabodha and a scan of 1924, with the licence of each stored. The corpus grows to 126 texts and 194,201 passages.
+- One retrieval situation per work added with them in `test/eval/situations.json`, ten in all.
 - Seven works of Persian, Sufi and Indian devotional poetry can now be searched and quoted, each with its original: Hafez (Gertrude Bell), Saadi's Gulistan (James Ross), Khayyam's Rubaiyat and Attar's Conference of the Birds (Edward FitzGerald), Ghazali's Alchemy of Happiness (Claud Field, abridged) and Rumi's Masnavi (E. H. Whinfield, abridged) in Persian from Ganjoor (CC BY-NC-SA 4.0), and Tagore's Gitanjali, in his own translation, in Bengali from Bengali Wikisource. The corpus grows to 116 texts and 172,718 passages.
 - One retrieval situation per work added with them in `test/eval/situations.json`, seven in all.
 - Nine works can now be searched and quoted, each with its original: Sirach and the Wisdom of Solomon (King James Version) in Greek, Maimonides' Guide for the Perplexed (M. Friedländer) in Judeo-Arabic, Augustine's Confessions (E. B. Pusey) and The Imitation of Christ (William Benham) in Latin, Pascal's Pensées (W. F. Trotter) in French, The Interior Castle (the Benedictines of Stanbrook) and The Dark Night of the Soul (David Lewis) in Spanish, and Julian of Norwich's Revelations of Divine Love (Grace Warrack) in Middle English. The corpus grows to 109 texts and 161,332 passages.

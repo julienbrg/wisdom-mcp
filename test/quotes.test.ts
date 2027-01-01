@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { openDatabase } from '../dist/database/database.module.js';
+import { romanizeSanskrit, toDevanagari } from '../dist/corpus/transcription/sanskrit.js';
 import { QuoteError, QuotesService, canonical } from '../dist/corpus/quotes.service.js';
 
 function seed() {
@@ -10,12 +11,16 @@ function seed() {
       ('tao', 'Laozi', 'Tao Te Ching', '道德經', 'lzh', 'chinese'),
       ('med', 'Marcus Aurelius', 'Meditations', 'Τὰ εἰς ἑαυτόν', 'grc', 'stoic'),
       ('ecc', 'Qoheleth', 'Ecclesiastes', 'קֹהֶלֶת', 'hbo', 'abrahamic'),
+      ('ys', 'Patanjali', 'Yoga Sutras', 'योगसूत्र', 'san', 'indian'),
+      ('gita', 'Vyasa', 'Bhagavad Gita', 'भगवद्गीता', 'san', 'indian'),
       ('ira', 'Seneca', 'On Anger', 'De ira', 'lat', 'stoic'),
       ('song', 'Whitman', 'Song of Myself', null, 'en', 'poetry');
     insert into texts (id, work_id, translator, year, language) values
       ('tao:legge', 'tao', 'James Legge', 1891, 'en'),
       ('med:casaubon', 'med', 'Meric Casaubon', 1634, 'en'),
       ('ecc:kjv', 'ecc', 'King James Version', 1611, 'en'),
+      ('ys:johnston', 'ys', 'Charles Johnston', 1912, 'en'),
+      ('gita:arnold', 'gita', 'Edwin Arnold', 1885, 'en'),
       ('ira:stewart', 'ira', 'Aubrey Stewart', 1889, 'en'),
       ('song:original', 'song', null, 1892, 'en');
     insert into passages (id, text_id, work_id, position, ref, ref_unit, raw, body) values
@@ -23,6 +28,8 @@ function seed() {
       ('tao:229', 'tao:legge', 'tao', 2, '63.2', '63', 'x', 'He recompenses injury with kindness.'),
       ('med:54', 'med:casaubon', 'med', 0, '1.1', '1', 'x', 'Of my grandfather Verus I have learned to be gentle and meek.'),
       ('ecc:1', 'ecc:kjv', 'ecc', 0, '7:1', '7.1', 'x', 'A good name is better than precious ointment; and the day of death than the day of one''s birth.'),
+      ('ys:1', 'ys:johnston', 'ys', 0, '1.3', '1.3', 'x', 'Then the Seer comes to consciousness in his proper nature.'),
+      ('gita:1', 'gita:arnold', 'gita', 0, '1.1', '1.1', 'x', 'Ranged thus for battle on the sacred plain.'),
       ('ira:1', 'ira:stewart', 'ira', 0, '1.1', '1.1', 'x', 'A short madness.'),
       ('song:1', 'song:original', 'song', 0, '1', '1', 'x', 'I celebrate myself, and sing myself,'),
       ('song:2', 'song:original', 'song', 1, '1', '1', 'x', 'And what I assume you shall assume,'),
@@ -31,6 +38,8 @@ function seed() {
     insert into originals (work_id, ref_unit, language, body, source_url, license) values
       ('tao', '63', 'lzh', '為無為，事無事，味無味。大小多少，報怨以德。', 'https://zh.wikisource.org/', 'CC BY-SA 4.0'),
       ('med', '1', 'grc', '(1.1) Παρὰ τοῦ πάππου Οὐήρου τὸ καλόηθες καὶ ἀόργητον. (2.1) Παρὰ τῆς δόξης καὶ μνήμης.', 'https://www.perseus.tufts.edu/', 'CC BY-SA 3.0'),
+      ('ys', '1.3', 'san', 'tadā draṣṭuḥ svarūpe ''vasthānam | vṛttiṃ yojayet', 'https://gretil.sub.uni-goettingen.de/', 'CC BY-NC-SA 4.0'),
+      ('gita', '1.1', 'san', 'धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः ।', 'https://sa.wikisource.org/', 'CC BY-SA 4.0'),
       ('ira', '1.1', 'lat', '(1) breuem insaniam, iam uix ⟨iuvat⟩', 'https://la.wikisource.org/', 'CC BY-SA 4.0'),
       ('song', '1', 'en', 'I celebrate myself, and sing myself,
 
@@ -65,6 +74,24 @@ test('a Latin quote is found whether it writes u or v, i or j', () => {
     assert.deepEqual(
       service.check(quote).exact.map((m) => m.id),
       ['ira:1'],
+      quote,
+    );
+  }
+});
+
+test('a Sanskrit quote is found in transcription or in Devanagari', () => {
+  const service = seed();
+  for (const quote of ['draṣṭuḥ svarūpe', 'तदा द्रष्टुः स्वरूपेऽवस्थानम्', 'vṛttiṁ yojayet']) {
+    assert.deepEqual(
+      service.check(quote).exact.map((m) => m.id),
+      ['ys:1'],
+      quote,
+    );
+  }
+  for (const quote of ['dharmakṣetre kurukṣetre samavetā yuyutsavaḥ', 'कुरुक्षेत्रे समवेता']) {
+    assert.deepEqual(
+      service.check(quote).exact.map((m) => m.id),
+      ['gita:1'],
       quote,
     );
   }
@@ -158,4 +185,10 @@ test('work narrows the search and rejects unknown or ambiguous works', () => {
   assert.throws(() => service.check('to act without acting', 'Plato'), /No work matches "Plato"/);
   assert.throws(() => service.check('to act without acting', 'e'), /matches several works/);
   assert.throws(() => service.check('德。'), QuoteError);
+});
+
+test('a transcription goes back to the Devanagari it was made from', () => {
+  for (const word of ['कुङ्कुमासवपरीमरन्दयोः', 'ऋषिभिः', 'एतस्मिंस्तत्', 'इदम्', 'औपनिषदः']) {
+    assert.equal(toDevanagari(romanizeSanskrit(word)), word);
+  }
 });

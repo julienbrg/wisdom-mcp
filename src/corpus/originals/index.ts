@@ -7,6 +7,7 @@ import { gitaVerses } from './gita-verses.js';
 import { meditationsChapters } from './meditations.js';
 import { loadPerseus } from './perseus.js';
 import { loadSefaria } from './sefaria.js';
+import { loadSanskrit } from './sanskrit.js';
 import { sirachVerses } from './sirach.js';
 import { loadScans } from './scans.js';
 import type { SourceText } from './source.js';
@@ -39,6 +40,8 @@ export function loadSource(work: Work, cacheDir: string): Promise<SourceText> {
       return loadGanjoor(id, cacheDir);
     case 'scans':
       return loadScans(id, cacheDir);
+    case 'sanskrit':
+      return loadSanskrit(id, cacheDir);
     case 'gita':
       return loadGita(cacheDir);
     case 'edition':
@@ -74,6 +77,12 @@ const UNIT_MAPS: Record<string, (unit: string) => string[] | undefined> = {
       '18:16': ['18:15', '18:16'],
     })[unit],
   'bhagavad-gita': gitaVerses,
+  // Paramananda's III of the first part covers two verses, so the rest are numbered one lower.
+  upanishads(unit) {
+    const verse = +(unit.match(/^Kena 1\.(\d+)$/)?.[1] ?? 0);
+    if (verse === 3) return ['Kena 1.3', 'Kena 1.4'];
+    if (verse > 3) return [`Kena 1.${verse + 1}`];
+  },
   // The KJV's 5:1 is the Hebrew 4:17, so Hebrew chapter 5 runs one verse behind.
   ecclesiastes(unit) {
     const [c, v] = unit.split(':').map(Number);
@@ -173,7 +182,7 @@ export function loadOriginals(work: Work, refUnits: string[], source: SourceText
       // The separate poems of a list keep a blank line between them.
       body: parts.map((p) => p.body).join(refUnit.includes(', ') && !source.cards ? '\n\n' : '\n'),
       sourceUrl: parts[0].url,
-      license: source.license,
+      license: parts[0].license ?? source.license,
     };
   });
 }

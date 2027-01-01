@@ -87,3 +87,41 @@ export function romanizeSanskrit(text: string): string {
   });
   return out;
 }
+
+const inverse = (...tables: Record<string, string>[]) =>
+  Object.fromEntries(
+    tables.flatMap((table) => Object.entries(table).map(([deva, latin]) => [latin, deva])),
+  );
+const FROM_VOWELS = inverse(VOWELS);
+const FROM_SIGNS = inverse(SIGNS);
+// The vowel ḷ is far more common in these texts than the consonant.
+const FROM_CONSONANTS = { ...inverse(CONSONANTS), ḷ: undefined };
+const FROM_MARKS = { ṃ: 'ं', ḥ: 'ः', m̐: 'ँ' };
+const LETTERS = new RegExp(
+  Object.keys({ ...FROM_MARKS, ...FROM_CONSONANTS, ...FROM_VOWELS })
+    .sort((a, b) => b.length - a.length)
+    .join('|'),
+  'g',
+);
+
+/** Devanagari from a word in lowercase IAST; what is not a letter of it stays as it is. */
+export function toDevanagari(word: string): string {
+  let out = '';
+  let open = false;
+  let at = 0;
+  for (const m of word.matchAll(LETTERS)) {
+    const [letter] = m;
+    if (m.index > at) {
+      out += (open ? '्' : '') + word.slice(at, m.index);
+      open = false;
+    }
+    at = m.index + letter.length;
+    const consonant = (FROM_CONSONANTS as Record<string, string | undefined>)[letter];
+    const mark = (FROM_MARKS as Record<string, string>)[letter];
+    if (consonant) out += (open ? '्' : '') + consonant;
+    else if (mark) out += mark;
+    else out += open ? (letter === 'a' ? '' : FROM_SIGNS[letter]) : FROM_VOWELS[letter];
+    open = !!consonant;
+  }
+  return out + (open ? '्' : '') + word.slice(at);
+}

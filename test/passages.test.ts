@@ -81,6 +81,10 @@ test('cutWords cuts at a sentence boundary when asked', () => {
     text: 'One. Two three four\nfive six',
     cut: true,
   });
+  assert.deepEqual(cutWords('vande gurum | śivaṃ param', 3, true), {
+    text: 'vande gurum |',
+    cut: true,
+  });
   assert.deepEqual(cutWords('short', 4, true), { text: 'short', cut: false });
 });
 
@@ -99,6 +103,24 @@ test('read cuts the aid translation first, then the original, within about 6,000
     /Preacher\.\n\[Cut to stay within the size limit; reference 7\.1 continues\.\]/,
   );
   assert.match(text, /\[Aid translation left out to stay within the size limit\.\]/);
+});
+
+test('read starts a long aid translation at the hit when it would be cut before it', () => {
+  const db = seed();
+  const add = db.prepare(
+    `insert into passages (id, text_id, work_id, position, ref, ref_unit, raw, body)
+     values (?, 'ecc:kjv', 'ecc', ?, '9:9', '9.9', 'x', ?)`,
+  );
+  for (let i = 0; i < 5; i++) add.run(`ecc:9${i}`, 90 + i, `Part ${i}. ${'word '.repeat(1998)}`);
+  db.prepare(
+    `insert into originals (work_id, ref_unit, language, body, source_url, license)
+     values ('ecc', '9.9', 'hbo', 'x', 'https://www.sefaria.org/', 'CC-BY-SA')`,
+  ).run();
+  const passages = new PassagesService(db);
+  const late = passages.read(['ecc:93']).text;
+  assert.match(late, /\[Earlier passages left out\.\]\nPart 3\./);
+  assert.match(late, /Part 4\./);
+  assert.match(passages.read(['ecc:91']).text, /\)\nPart 0\./);
 });
 
 test('read gives a work written in English once, as the original', () => {

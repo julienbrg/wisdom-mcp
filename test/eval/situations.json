@@ -1062,5 +1062,92 @@
     "id": "no-words-for-prayer",
     "situation": "I never learned how to pray. I don't know the right words, and I feel ridiculous next to people who do.",
     "relevant": ["masnavi:2268", "masnavi:2269", "masnavi:2276"]
+  },
+  {
+    "id": "easy-thing-or-right-thing",
+    "situation": "I keep picking what feels nice over what I know is good for me.",
+    "relevant": ["upanishads:172", "upanishads:174", "upanishads:176", "upanishads:178"]
+  },
+  {
+    "id": "cruel-thoughts-keep-coming",
+    "situation": "Spiteful thoughts about people keep coming to me, and I want a way to answer them.",
+    "relevant": ["yoga-sutras:207", "yoga-sutras:210", "yoga-sutras:85"]
+  },
+  {
+    "id": "someone-asked-me-for-food",
+    "situation": "Someone asked me for food money, and I walked past though I had plenty.",
+    "relevant": [
+      "rig-veda-hymns:118",
+      "rig-veda-hymns:118b",
+      "rig-veda-hymns:118c",
+      "rig-veda-hymns:118d",
+      "rig-veda-hymns:118e",
+      "rig-veda-hymns:118f"
+    ]
+  },
+  {
+    "id": "everything-depends-on-me",
+    "situation": "I go around feeling that everything depends on what I do, and it is wearing me out.",
+    "relevant": [
+      "ashtavakra-gita:96",
+      "ashtavakra-gita:99",
+      "ashtavakra-gita:100",
+      "ashtavakra-gita:248"
+    ]
+  },
+  {
+    "id": "mood-follows-what-happens",
+    "situation": "My mood goes up and down with whatever happens to me.",
+    "relevant": ["vivekachudamani:314", "vivekachudamani:316", "crest-jewel-johnston:249"]
+  },
+  {
+    "id": "reading-instead-of-doing",
+    "situation": "I read book after book on changing my life and never do any of it.",
+    "relevant": [
+      "crest-jewel-johnston:186",
+      "crest-jewel-johnston:176",
+      "crest-jewel-johnston:174",
+      "crest-jewel-johnston:192"
+    ]
+  },
+  {
+    "id": "caring-for-aging-parents",
+    "situation": "How much do I owe my aging parents and the rest of my family?",
+    "relevant": [
+      "mahanirvana-tantra:829",
+      "mahanirvana-tantra:831",
+      "mahanirvana-tantra:832",
+      "mahanirvana-tantra:841"
+    ]
+  },
+  {
+    "id": "is-this-all-a-dream",
+    "situation": "Sometimes I wonder whether my waking life is any more real than a dream.",
+    "relevant": [
+      "brahma-sutra-bhashya-thibaut:2355",
+      "brahma-sutra-bhashya-thibaut:2358",
+      "brahma-sutra-bhashya-thibaut:1851",
+      "brahma-sutra-bhashya-thibaut:3114"
+    ]
+  },
+  {
+    "id": "god-in-mind-all-day",
+    "situation": "How can I keep God in mind all day, and not only when I pray?",
+    "relevant": [
+      "vedanta-sutras-ramanuja:677",
+      "vedanta-sutras-ramanuja:679",
+      "vedanta-sutras-ramanuja:680",
+      "vedanta-sutras-ramanuja:682"
+    ]
+  },
+  {
+    "id": "picture-in-the-heart",
+    "situation": "I would like something quiet to picture in my heart when I sit to meditate.",
+    "relevant": [
+      "serpent-power:3429",
+      "serpent-power:3338",
+      "serpent-power:3339",
+      "serpent-power:3363"
+    ]
   }
 ]

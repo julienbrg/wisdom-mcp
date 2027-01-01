@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { DB, type Db } from '../database/database.module.js';
 import { STOP_WORDS } from './search.service.js';
+import { romanizeSanskrit } from './transcription/sanskrit.js';
 
 const FTS_CANDIDATES = 500;
 /** Scoring is slower than looking for an exact match, so only the best ranked are scored. */
@@ -39,11 +40,12 @@ export class QuoteError extends Error {}
 /**
  * Lowercased, without section markers, whitespace or punctuation; diacritics are kept. Latin
  * editions write "brevem" or "breuem", "iam" or "jam", so v is read as u and j as i; æ, œ and ß
- * are read as the two letters they join.
+ * are read as the two letters they join. Devanagari is read in transcription, as some of the
+ * Sanskrit originals are, with the signs of ISO 15919 for ṃ and ḷ.
  */
 export function canonical(text: string): string {
   return (
-    text
+    romanizeSanskrit(text.normalize('NFKC'))
       .normalize('NFKC')
       .replace(/\(\d+(?:\.\d+)*\)/g, '')
       .toLowerCase()
@@ -55,6 +57,8 @@ export function canonical(text: string): string {
       .replace(/ۀ/g, 'ه')
       .replace(/v/g, 'u')
       .replace(/j/g, 'i')
+      .replace(/ṁ/g, 'ṃ')
+      .replace(/ḻ/g, 'ḷ')
       .replace(/æ/g, 'ae')
       .replace(/œ/g, 'oe')
       .replace(/ß/g, 'ss')
@@ -155,7 +159,8 @@ export class QuotesService {
       .split(/[\p{P}\p{S}\p{Z}\s]+/u);
     const spellings = runs.flatMap((r) => {
       const folded = canonical(r);
-      return [r, folded, folded.replace(/u/g, 'v')];
+      const latin = romanizeSanskrit(r);
+      return [r, latin, latin.replace(/ṁ/g, 'ṃ'), folded, folded.replace(/u/g, 'v')];
     });
     const segments = new Set(spellings.flatMap((r) => [...trigrams(r)]));
     if (segments.size) {

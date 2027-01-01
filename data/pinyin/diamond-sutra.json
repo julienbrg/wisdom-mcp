@@ -9,6 +9,14 @@
       "reviewed": "claude"
     },
     {
+      "pos": 16,
+      "char": "給",
+      "pinyin": "jǐ",
+      "source": "no 音義",
+      "note": "in 給孤獨, to provide for",
+      "reviewed": "claude"
+    },
+    {
       "pos": 21,
       "char": "與",
       "pinyin": "yǔ",
@@ -3497,6 +3505,14 @@
       "reviewed": "claude"
     },
     {
+      "pos": 315,
+      "char": "牟",
+      "pinyin": "móu",
+      "source": "no 音義",
+      "note": "in 釋迦牟尼",
+      "reviewed": "claude"
+    },
+    {
       "pos": 340,
       "char": "與",
       "pinyin": "yǔ",
@@ -3518,6 +3534,14 @@
       "pinyin": "dāng",
       "source": "no 音義",
       "note": "如字 (no note)",
+      "reviewed": "claude"
+    },
+    {
+      "pos": 362,
+      "char": "牟",
+      "pinyin": "móu",
+      "source": "no 音義",
+      "note": "in 釋迦牟尼",
       "reviewed": "claude"
     },
     {

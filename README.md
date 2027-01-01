@@ -1,4 +1,4 @@
-[![Corpus](https://img.shields.io/badge/corpus-132%20texts%20%C2%B7%20203%2C401%20passages-45a2f8?labelColor=8c1c84)](#corpus)
+[![Corpus](https://img.shields.io/badge/corpus-135%20texts%20%C2%B7%20205%2C479%20passages-45a2f8?labelColor=8c1c84)](#corpus)
 [![CI](https://github.com/julienbrg/wisdom-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/julienbrg/wisdom-mcp/actions/workflows/ci.yml)
 [![NestJS](https://img.shields.io/badge/NestJS-v12-E0234E?logo=nestjs)](https://nestjs.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript)](https://www.typescriptlang.org/)
@@ -52,7 +52,7 @@ Over either rate limit, `/mcp` answers 429 with a JSON-RPC error and a `Retry-Af
 pnpm corpus:import
 ```
 
-This imports the 132 pilot works from the Wisdom Context Window, with their original-language texts, and its concept graph: 208 concepts, each with a summary, key passages and links to parallel, opposing, related and broader concepts. Downloads are cached in `CORPUS_CACHE`, so later runs work offline, and each run replaces the works and concepts it imports.
+This imports the 135 pilot works from the Wisdom Context Window, with their original-language texts, and its concept graph: 208 concepts, each with a summary, key passages and links to parallel, opposing, related and broader concepts. Downloads are cached in `CORPUS_CACHE`, so later runs work offline, and each run replaces the works and concepts it imports.
 
 The cached Wisdom Context Window dump is never downloaded again on its own. To see what changed on the site first:
 
@@ -106,6 +106,9 @@ The corpus badge at the top of this README is static: after an import changes th
 | Bodhicaryavatara                     | L. D. Barnett (abridged)   | chapter.verses            | GRETIL                      |
 | Tibetan Book of the Dead             | Kazi Dawa-Samdup           | book.section              | Tibetan Wikipedia           |
 | Milarepa                             | Kazi Dawa-Samdup           | chapter.section           | Tibetan Wikipedia           |
+| The Gateless Gate                    | Senzaki and Reps           | case                      | CBETA                       |
+| Essays in Idleness                   | G. B. Sansom               | section                   | Japanese Wikisource         |
+| An Account of My Hut (Hōjōki)        | Donald Keene               | section.para              | Aozora Bunko                |
 | Enchiridion                          | Thomas Wentworth Higginson | section                   | Perseus                     |
 | Meditations                          | Meric Casaubon             | book.section              | Perseus, by section         |
 | Euthyphro                            | Benjamin Jowett            | Stephanus                 | Perseus (Burnet)            |
@@ -247,6 +250,12 @@ The Mahayana and Tibetan works are each read beside the text their translation w
 
 The Tibetan Book of the Dead and the life of Milarepa were translated from texts of which no open transcription was found. Their Tibetan is that of the same works on [Tibetan Wikipedia](https://bo.wikipedia.org) (CC BY-SA 4.0), at pinned revisions; it doesn't name its edition, and it differs from the translation in places. Their sections are numbered here, within each book (`1.35`, `Root 5`) or within Evans-Wentz's chapters (`4.2`, `Introduction 1`, `Colophon 2`), and a section of Milarepa can run over several paragraphs. Evans-Wentz's introductions, headings and notes are flagged `is_apparatus`, as are the prayers whose Tibetan was not found. The Lotus Sutra, the Bodhicaryavatara and these two are scans, corrected in `data/corrections/<work>.json` mostly by comparison with other scans of the same book; few corrections were checked against page images, so some misreadings remain.
 
+The Gateless Gate was written in Chinese by Wumen Huikai, and is read beside the Taishō text from CBETA (T2005, CC BY-NC-SA 4.0). It goes by case (`7`), with Wumen's comment and verse, and `49` for the one Amban added. Senzaki and Reps translate freely, so a case and its Chinese match as a whole, not line for line.
+
+The Essays in Idleness go by the section numbers of the edition on [Japanese Wikisource](https://ja.wikisource.org) (CC BY-SA 4.0), at a pinned revision, and the preface is part of `1`. Sansom leaves out sections 16, 34, 91, 118, 124, 144, 218-220 and 222-224, and the openings of 112 and 129. His numbers differ in 16-18 and in two paragraphs, and the reference is the Japanese edition's. His translation is a scan, corrected in `data/corrections/essays-in-idleness.json` from three readings of the same book and a fourth made from its page images; about 52 of its some 133 pages of text were then checked by eye, so some misreadings may remain. His notes are flagged `is_apparatus`.
+
+An Account of My Hut is read beside [Aozora Bunko](https://www.aozora.gr.jp)'s text (public domain), which has 16 sections; the paragraphs in each (`9.2`) are Keene's, numbered here. He doesn't name the text he used, and it differs from this one in a few places. Neither work has a Japanese transcription, because these editions give readings for only some of the words.
+
 The Persian works are read beside [Ganjoor](https://ganjoor.net)'s text, from a pinned commit of [ganjoor-data](https://github.com/ganjoor/ganjoor-data), without the vowel marks its readers add. Ganjoor's licence is CC BY-NC-SA 4.0, stored with each original, so a public server that serves these works must stay non-commercial. `data/divisions/<work>.json` gives each unit's path on Ganjoor, and `data/alignments/<work>.json` where it starts in the translation. Hafez goes by Ganjoor's numbers (`ghazal 134`, `attributed 86`), the Gulistan by chapter and story (`3.18`), the Alchemy of Happiness by part and section (`3.5`, `Rukn 4.71`, `Preface 2`), and the Masnavi by book and couplets (`1.1-34`). The Rubaiyat, in the first and fifth editions, goes by the quatrains Heron-Allen's study of 1899 names as FitzGerald's sources (`121`, `Hedayat 1.13`), a list when there are several (`19, 18`).
 
 These translations are free, so a passage and its original match in sense, not line for line. Field gives extracts, so each paragraph takes the whole section it is drawn from. FitzGerald's Bird Parliament condenses and rearranges Attar: each stretch takes the section it renders, by couplets counted over Ganjoor's whole text (`4205-4262`), and the numbers jump back and forth. The Wisdom Context Window sets both long poems a line or so per passage. What has no identifiable source on Ganjoor is flagged `is_apparatus`, such as 48 of the 176 quatrains of the Rubaiyat and a few lines of the two long poems, as are Whinfield's prose summaries, headings and notes.
@@ -270,6 +279,7 @@ Tagore put his own Bengali poems into English prose, choosing from several books
 | Middle English (`enm`)                      | None                                                                                             |
 | Judeo-Arabic (`jrb`)                        | None, in Hebrew script without vowel points                                                      |
 | Tibetan (`bod`)                             | None                                                                                             |
+| Classical Japanese (`ja`)                   | None, since the editions give only some readings                                                 |
 
 Pinyin libraries guess polyphones from modern usage, which is often wrong for classical texts: 不亦說乎 is _bù yì yuè hū_, not _shuō_. So every occurrence of a polyphone whose classical reading depends on its sense (說, 樂, 為, 好, 惡, 知, 行, 長, 見, 食…) takes its reading from `data/pinyin/<work>.json`, keyed by reference and character position. The import fails and lists every occurrence that has no reviewed reading.
 
@@ -327,7 +337,7 @@ pnpm eval
 
 This runs `search_passages` on each situation in `test/eval/situations.json` and reports Recall@10: the share of the passages judged relevant that appear in the first 10 hits, per situation and on average. It needs a built corpus and `MISTRAL_API_KEY`, so it is not part of CI. Run it before each launch; the target is 0.7.
 
-The set has 172 situations written as a person would ask them, each with 3 to 6 passages judged relevant by hand, at most 3 per work since search returns at most 3 hits per work. A hit counts only if it is the same passage, not another passage of the same reference.
+The set has 175 situations written as a person would ask them, each with 3 to 6 passages judged relevant by hand, at most 3 per work since search returns at most 3 hits per work. A hit counts only if it is the same passage, not another passage of the same reference.
 
 | Date       | Recall@10 | Situations |
 | ---------- | --------- | ---------- |
@@ -368,7 +378,7 @@ No IP address, client name or session id is stored. After 30 days, a job that ru
 ## Credits
 
 - [Kevin Owocki](https://github.com/owocki), for the [Wisdom Context Window](https://wisdom.owocki.com/): the corpus of texts, summaries and concept graph this server searches.
-- [Chinese](https://zh.wikisource.org/), [Latin](https://la.wikisource.org/), [Italian](https://it.wikisource.org/), [French](https://fr.wikisource.org/) and [Spanish Wikisource](https://es.wikisource.org/), [Project Gutenberg](https://www.gutenberg.org/), the [Internet Archive](https://archive.org/), [Søren Kierkegaards Skrifter](https://github.com/kb-dk/SKS_tei), [Perseus Digital Library](https://www.perseus.tufts.edu/), [SuttaCentral](https://suttacentral.net/), [Sefaria](https://www.sefaria.org/), [eBible.org](https://ebible.org/), [EEBO-TCP](https://textcreationpartnership.org/), the [gita/gita](https://github.com/gita/gita) dataset, [GRETIL](https://gretil.sub.uni-goettingen.de), [CBETA](https://www.cbeta.org) and [Tibetan Wikipedia](https://bo.wikipedia.org), for the original-language texts.
+- [Chinese](https://zh.wikisource.org/), [Latin](https://la.wikisource.org/), [Italian](https://it.wikisource.org/), [French](https://fr.wikisource.org/) and [Spanish Wikisource](https://es.wikisource.org/), [Project Gutenberg](https://www.gutenberg.org/), the [Internet Archive](https://archive.org/), [Søren Kierkegaards Skrifter](https://github.com/kb-dk/SKS_tei), [Perseus Digital Library](https://www.perseus.tufts.edu/), [SuttaCentral](https://suttacentral.net/), [Sefaria](https://www.sefaria.org/), [eBible.org](https://ebible.org/), [EEBO-TCP](https://textcreationpartnership.org/), the [gita/gita](https://github.com/gita/gita) dataset, [GRETIL](https://gretil.sub.uni-goettingen.de), [CBETA](https://www.cbeta.org), [Tibetan Wikipedia](https://bo.wikipedia.org), [Japanese Wikisource](https://ja.wikisource.org/) and [Aozora Bunko](https://www.aozora.gr.jp/) (Hōjōki, entered by 岡島昭浩 and proofread by 小林繁雄), for the original-language texts.
 - 陸德明《經典釋文》, 朱熹《四書章句集注》 and 殷敬順's 列子釋文 (四庫全書本), as transcribed on Chinese Wikisource, and [ytenx](https://github.com/BYVoid/ytenx) by BYVoid, for the 廣韻 sound classes behind the pinyin readings.
 - [pinyin-pro](https://github.com/zh-lx/pinyin-pro), for the base pinyin.
 - [sqlite-vec](https://github.com/asg017/sqlite-vec) by Alex Garcia, for vector search inside SQLite.

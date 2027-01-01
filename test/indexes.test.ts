@@ -4,6 +4,7 @@ import { existsSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { buildIndexes } from '../dist/corpus/indexes.js';
 import { openDatabase } from '../dist/database/database.module.js';
 
@@ -128,4 +129,49 @@ test('buildIndexes takes over the JSON caches of earlier versions', async () => 
     .get() as Buffer;
   assert.deepEqual(stored, Buffer.from(vector.buffer));
   assert.ok(existsSync(json));
+});
+
+function seedMany(count: number) {
+  const db = seed();
+  const insert = db.prepare(
+    `insert into passages (id, text_id, work_id, position, raw, body)
+     values (?, 'ecclesiastes:kjv', 'ecclesiastes', ?, ?, ?)`,
+  );
+  for (let i = 10; i < 10 + count; i++) insert.run(`ecclesiastes:${i}`, i, `v${i}`, `v${i}`);
+  return db;
+}
+
+test('buildIndexes sends at most 4 keyword batches at once', async () => {
+  const cache = mkdtempSync(join(tmpdir(), 'wisdom-index-'));
+  const { generators } = fakes();
+  const { keywords } = generators;
+  let running = 0;
+  let peak = 0;
+  generators.keywords = async (ps) => {
+    peak = Math.max(peak, ++running);
+    await sleep(5);
+    running--;
+    return keywords(ps);
+  };
+  const stats = await buildIndexes(seedMany(198), cache, generators);
+  assert.deepEqual(stats, { passages: 200, keywords: 200, embeddings: 200 });
+  assert.equal(peak, 4);
+});
+
+test('buildIndexes keeps the batches still running when one fails', async () => {
+  const cache = mkdtempSync(join(tmpdir(), 'wisdom-index-'));
+  const failing = fakes();
+  const { keywords } = failing.generators;
+  let requests = 0;
+  failing.generators.keywords = async (ps) => {
+    if (++requests === 1) throw new Error('Mistral /chat/completions: 503');
+    await sleep(5);
+    return keywords(ps);
+  };
+  await assert.rejects(buildIndexes(seedMany(198), cache, failing.generators), /503/);
+  assert.equal(requests, 4);
+
+  const { calls, generators } = fakes();
+  await buildIndexes(seedMany(198), cache, generators);
+  assert.equal(calls.keywords, 140);
 });

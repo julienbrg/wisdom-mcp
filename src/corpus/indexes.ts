@@ -20,6 +20,7 @@ export interface Generators {
 }
 
 const KEYWORD_BATCH = 20;
+const KEYWORD_REQUESTS = 4;
 const EMBED_BATCH = 32;
 const EMBED_BATCH_CHARS = 40_000;
 
@@ -66,13 +67,12 @@ async function fillIndexes(
   const keywords = new CacheStore<string>(cache, 'keywords', generators.keywordsModel);
   keywords.importJson(cacheDir, (line) => line);
   const missingKeywords = passages.filter((p) => !keywords.has(hash(p.body)));
-  for (let i = 0; i < missingKeywords.length; i += KEYWORD_BATCH) {
-    const batch = missingKeywords.slice(i, i + KEYWORD_BATCH);
+  await runConcurrently(keywordBatches(missingKeywords), KEYWORD_REQUESTS, async (batch) => {
     const lines = await generators.keywords(batch);
     keywords.save(
       batch.filter((p) => lines.has(p.id)).map((p) => [hash(p.body), lines.get(p.id)!]),
     );
-  }
+  });
 
   const vectors = new CacheStore<Buffer>(cache, 'embeddings', generators.embeddingModel);
   vectors.importJson(cacheDir, (vector) => Buffer.from(vector, 'base64'));
@@ -103,6 +103,34 @@ async function fillIndexes(
     db.exec(`insert into passages_fts (passages_fts) values ('rebuild')`);
     return { passages: passages.length, keywords: withKeywords, embeddings: withVectors };
   })();
+}
+
+/** After a failure, starts no new item but lets the running ones finish, so their work is kept. */
+async function runConcurrently<T>(
+  items: Iterable<T>,
+  limit: number,
+  run: (item: T) => Promise<void>,
+) {
+  const queue = [...items];
+  const worker = async () => {
+    for (let item = queue.shift(); item !== undefined; item = queue.shift()) {
+      try {
+        await run(item);
+      } catch (err) {
+        queue.length = 0;
+        throw err;
+      }
+    }
+  };
+  const results = await Promise.allSettled(Array.from({ length: limit }, worker));
+  const failed = results.find((r) => r.status === 'rejected');
+  if (failed) throw failed.reason;
+}
+
+function* keywordBatches(passages: PassageText[]) {
+  for (let i = 0; i < passages.length; i += KEYWORD_BATCH) {
+    yield passages.slice(i, i + KEYWORD_BATCH);
+  }
 }
 
 function* embedBatches(passages: PassageText[]) {

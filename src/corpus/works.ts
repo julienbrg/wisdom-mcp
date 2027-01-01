@@ -10,6 +10,7 @@ type OriginalSource =
   | 'scans'
   | 'sanskrit'
   | 'cbeta'
+  | 'tibetan'
   | 'english';
 
 export interface Work {
@@ -1517,5 +1518,17 @@ export const PILOT_WORKS: Work[] = [
     year: 1909,
     source: 'https://archive.org/details/pathoflight00santiala',
     original: 'sanskrit',
+  },
+  {
+    id: 'bardo-thodol',
+    author: 'Attributed to Padmasambhava',
+    title: 'The Tibetan Book of the Dead',
+    originalTitle: 'བར་དོ་ཐོས་གྲོལ་ཆེན་མོ',
+    originalLanguage: 'bod',
+    tradition: 'indian',
+    translator: 'Kazi Dawa-Samdup and W. Y. Evans-Wentz',
+    year: 1927,
+    source: 'https://archive.org/details/the-tibetan-book-of-the-dead_202401',
+    original: 'tibetan',
   },
 ];

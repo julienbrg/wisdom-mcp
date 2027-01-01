@@ -1124,6 +1124,18 @@ const ANCHORED: Record<string, Layout> = {
     corrected: true,
     alone: true,
   },
+  // A scan, with its page heads and footnotes left out by the anchors.
+  'bardo-thodol': {
+    start: /^To the Divine Body of Truth/,
+    clean: (raw) =>
+      raw
+        .replace(/(?<=[.,;:]['’]?\]?)(?:[!?*®°"'‘+}:_]|\d)+(?=\s|$)/g, '')
+        .replace(/ +(?=[;:!?](?:\s|$))/g, ''),
+    apparatus: () => false,
+    hyphenated: true,
+    corrected: true,
+    alone: true,
+  },
   'heart-sutra': {
     start: /^Adoration to the Omniscient/,
     clean: (raw) => raw.replace(/ +(?=[;:!?](?:\s|$))/g, ''),

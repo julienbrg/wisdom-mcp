@@ -13,6 +13,7 @@ import { sirachVerses } from './sirach.js';
 import { loadScans } from './scans.js';
 import type { SourceText } from './source.js';
 import { loadSuttaCentral } from './suttacentral.js';
+import { loadTibetan } from './tibetan.js';
 import { loadWikisource } from './wikisource.js';
 
 export interface Original {
@@ -45,6 +46,8 @@ export function loadSource(work: Work, cacheDir: string): Promise<SourceText> {
       return loadSanskrit(id, cacheDir);
     case 'cbeta':
       return loadCbeta(id, cacheDir);
+    case 'tibetan':
+      return loadTibetan(id, cacheDir);
     case 'gita':
       return loadGita(cacheDir);
     case 'edition':

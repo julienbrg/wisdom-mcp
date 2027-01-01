@@ -842,6 +842,28 @@ test('anchored: the path of light without its note marks', () => {
   );
 });
 
+test('anchored: the Tibetan Book of the Dead without its note marks', () => {
+  const blocks = Array.from({ length: 854 }, () => '');
+  blocks[852] = 'To the Divine Body of Truth,! the Incomprehensible, Bound-\nless Light ;';
+  blocks[853] =
+    'To the Divine Body of Perfect Endowment,? Who are the Lotus and the \nPeaceful and the Wrathful Deities ; 3';
+  assert.deepEqual(
+    anchored('bardo-thodol', blocks, [
+      ['1.1', 'To the Divine Body of Truth'],
+      ['1.1', 'To the Divine Body of Perfect'],
+    ])
+      .filter((s) => s.ref)
+      .map((s) => [s.ref, s.text.replace(/\s+/g, ' ')]),
+    [
+      ['1.1', 'To the Divine Body of Truth, the Incomprehensible, Boundless Light;'],
+      [
+        '1.1',
+        'To the Divine Body of Perfect Endowment, Who are the Lotus and the Peaceful and the Wrathful Deities;',
+      ],
+    ],
+  );
+});
+
 test('anchored: where only some blocks are quotable, each anchor is for its own', () => {
   const blocks = [
     'PREFACE',

@@ -267,6 +267,8 @@ const EDITIONS: Record<string, Edition> = {
     ),
     text: (raw) => wikisourceText(raw.replace(/<(h[1-6])\b.*?<\/\1>/g, '')),
   },
+  // Read from the pages of the Nuremberg print of 1541, with its abbreviations written out.
+  'emerald-tablet': archive('inhocvoluminede00garlgoog', 'emerald-tablet.txt'),
   'interior-castle': archive('lasmoradas00tereuoft', 'interior-castle.txt'),
   'dark-night-of-the-soul': archive('obrasdelmisticod02john', 'dark-night-of-the-soul.txt'),
   // Cressy's edition of 1670, from the Paris manuscript, without its marginal glosses.

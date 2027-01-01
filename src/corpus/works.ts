@@ -1605,4 +1605,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://gospels.net/thomas',
     original: 'coptic',
   },
+  {
+    id: 'emerald-tablet',
+    author: 'Hermes Trismegistus (attributed)',
+    title: 'The Emerald Tablet, with the Commentary of Hortulanus',
+    originalTitle: 'Tabula Smaragdina',
+    originalLanguage: 'lat',
+    tradition: 'hermetic-esoteric',
+    translator: 'Anonymous',
+    year: 1597,
+    source: 'https://archive.org/details/mirrorofalchimy00baco',
+    original: 'edition',
+  },
 ];

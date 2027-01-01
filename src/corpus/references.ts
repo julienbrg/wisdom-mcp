@@ -1156,6 +1156,12 @@ const ANCHORED: Record<string, Layout> = {
       (text.match(/\p{L}/gu)?.length ?? 0) < 3,
     corrected: true,
   },
+  // Titles are in italics and set in from the margin, but for one.
+  'emerald-tablet': {
+    start: /^The wordes of the secrets/,
+    clean: (raw) => raw.replace(/_/g, ''),
+    apparatus: (_, raw) => /^ |^_[^_]*_$/.test(raw),
+  },
   // The titles between its sections are Keene's.
   hojoki: {
     start: /^The flow of the river/,

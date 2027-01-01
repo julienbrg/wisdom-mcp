@@ -819,6 +819,24 @@ test('gospel of thomas: the prologue and the sayings, without their titles', () 
   );
 });
 
+test('anchored: the Emerald Tablet and its commentary, without their titles', () => {
+  const blocks = [
+    'The Smaragdine Table',
+    'The wordes of the secrets of _Hermes_',
+    '        CHAP. V.',
+    '_That the coniunction is called Conception._',
+    '_And as all things_ haue proceeded',
+    ' _That the Stone hath Father and Mother._',
+  ];
+  assert.deepEqual(
+    anchored('emerald-tablet', blocks, [
+      ['Tablet', 'The wordes'],
+      ['Commentary 3', 'And as'],
+    ]).map((s) => s.ref),
+    [null, 'Tablet', null, null, 'Commentary 3', null],
+  );
+});
+
 test('anchored: the sections of Hojoki, without its titles and notes', () => {
   const blocks = [
     'An introduction.',

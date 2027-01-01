@@ -271,6 +271,31 @@ const EDITIONS: Record<string, Edition> = {
   },
   // Read from the pages of the Nuremberg print of 1541, with its abbreviations written out.
   'emerald-tablet': archive('inhocvoluminede00garlgoog', 'emerald-tablet.txt'),
+  // The texts Mead translates: Parthey's of 1854 for II-XII and XIV, Reitzenstein's of 1904 for I,
+  // XIII and XVI-XVIII, and Hildebrand's Latin of the Asclepius. Read from the scans by OCR, and
+  // checked against their pages.
+  'corpus-hermeticum': {
+    license: 'Public domain (archive.org)',
+    pages: [
+      {
+        file: 'corpus-hermeticum-parthey.txt',
+        url: 'https://archive.org/details/MN40039ucmf_5',
+        kept: true,
+      },
+      {
+        file: 'corpus-hermeticum-reitzenstein.txt',
+        url: 'https://archive.org/details/poimandresstudie00reituoft',
+        kept: true,
+      },
+      {
+        file: 'corpus-hermeticum-hildebrand.txt',
+        url: 'https://archive.org/details/lapuleiimadaure00hildgoog',
+        kept: true,
+        language: 'lat',
+      },
+    ],
+    text: (raw) => raw,
+  },
   'interior-castle': archive('lasmoradas00tereuoft', 'interior-castle.txt'),
   'dark-night-of-the-soul': archive('obrasdelmisticod02john', 'dark-night-of-the-soul.txt'),
   // Cressy's edition of 1670, from the Paris manuscript, without its marginal glosses.

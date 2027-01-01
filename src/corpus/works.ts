@@ -1606,6 +1606,18 @@ export const PILOT_WORKS: Work[] = [
     original: 'coptic',
   },
   {
+    id: 'corpus-hermeticum',
+    author: 'Hermes Trismegistus (attributed)',
+    title: 'The Corpus Hermeticum and the Asclepius',
+    originalTitle: 'Ἑρμοῦ τοῦ Τρισμεγίστου Ποιμάνδρης',
+    originalLanguage: 'grc',
+    tradition: 'hermetic-esoteric',
+    translator: 'G. R. S. Mead',
+    year: 1906,
+    source: 'https://archive.org/details/thricegreatesthe02hermuoft',
+    original: 'edition',
+  },
+  {
     id: 'emerald-tablet',
     author: 'Hermes Trismegistus (attributed)',
     title: 'The Emerald Tablet, with the Commentary of Hortulanus',

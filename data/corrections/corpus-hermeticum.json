@@ -1,0 +1,660 @@
+{
+ "*": [
+  [
+   "Keason",
+   "Reason"
+  ],
+  [
+   "Kashness",
+   "Rashness"
+  ],
+  [
+   "Eashness",
+   "Rashness"
+  ],
+  [
+   "Eegard",
+   "Regard"
+  ],
+  [
+   "Eoot",
+   "Root"
+  ],
+  [
+   "Koot",
+   "Root"
+  ],
+  [
+   "Kuler",
+   "Ruler"
+  ],
+  [
+   "Euler",
+   "Ruler"
+  ],
+  [
+   "Kace",
+   "Race"
+  ],
+  [
+   "Kebirth",
+   "Rebirth"
+  ],
+  [
+   "Eebirth",
+   "Rebirth"
+  ],
+  [
+   "Eighteousness",
+   "Righteousness"
+  ],
+  [
+   "Keceive",
+   "Receive"
+  ],
+  [
+   "Eiver",
+   "River"
+  ],
+  [
+   "Kestorer",
+   "Restorer"
+  ],
+  [
+   "Eeason",
+   "Reason"
+  ],
+  [
+   "Arnmon",
+   "Ammon"
+  ],
+  [
+   "Bat",
+   "But"
+  ],
+  [
+   "Mou",
+   "Æon"
+  ],
+  [
+   "Mon",
+   "Æon"
+  ],
+  [
+   "Eon",
+   "Æon"
+  ],
+  [
+   "JEon",
+   "Æon"
+  ],
+  [
+   "ZEon",
+   "Æon"
+  ],
+  [
+   "jCon",
+   "Æon"
+  ],
+  [
+   "Miher",
+   "Æther"
+  ],
+  [
+   "gavesfc",
+   "gavest"
+  ],
+  [
+   "rnaketh",
+   "maketh"
+  ],
+  [
+   "seonian",
+   "æonian"
+  ],
+  [
+   "Cosmofc",
+   "Cosmos"
+  ],
+  [
+   "Tmmoveable",
+   "Immoveable"
+  ],
+  [
+   "Fecuiid",
+   "Fecund"
+  ],
+  [
+   "inind",
+   "mind"
+  ],
+  [
+   "arid",
+   "and"
+  ],
+  [
+   "theD",
+   "then"
+  ],
+  [
+   "isEon",
+   "is Æon"
+  ],
+  [
+   "makethEon",
+   "maketh Æon"
+  ],
+  [
+   "byEon",
+   "by Æon"
+  ],
+  [
+   "asEon",
+   "as Æon"
+  ],
+  [
+   "theEon",
+   "the Æon"
+  ],
+  [
+   "fillingEon",
+   "filling Æon"
+  ],
+  [
+   "IT",
+   "It"
+  ],
+  [
+   "THE",
+   "The"
+  ],
+  [
+   "WILL",
+   "will"
+  ],
+  [
+   "GAVE",
+   "gave"
+  ],
+  [
+   "GOOD",
+   "Good"
+  ],
+  [
+   "WHITHER",
+   "Whither"
+  ],
+  [
+   "SINCE",
+   "Since"
+  ],
+  [
+   "GREAT",
+   "Great"
+  ]
+ ],
+ "99": [
+  [
+   "the J generation",
+   "the generation"
+  ]
+ ],
+ "123": [
+  [
+   "Eight was",
+   "Right was"
+  ]
+ ],
+ "130": [
+  [
+   "them [only] happen st",
+   "thou [only] happen'st"
+  ]
+ ],
+ "131": [
+  [
+   "shall / come",
+   "shall I come"
+  ]
+ ],
+ "140": [
+  [
+   "Above .as",
+   "Above as"
+  ]
+ ],
+ "519": [
+  [
+   "animal l)",
+   "animal)"
+  ]
+ ],
+ "522": [
+  [
+   "surely 's",
+   "surely's"
+  ]
+ ],
+ "529": [
+  [
+   "' ' is-not \"'s",
+   "\"is-not\"'s"
+  ]
+ ],
+ "540": [
+  [
+   "\"four/'",
+   "\"four.\""
+  ]
+ ],
+ "699": [
+  [
+   "bat Mind",
+   "but Mind"
+  ]
+ ],
+ "702": [
+  [
+   "Her He tilled",
+   "Her. He filled"
+  ]
+ ],
+ "711": [
+  [
+   "thou ' canst",
+   "thou canst"
+  ]
+ ],
+ "726": [
+  [
+   "\"man/' it",
+   "\"man,\" it"
+  ]
+ ],
+ "729": [
+  [
+   "an end >",
+   "an end;"
+  ]
+ ],
+ "737": [
+  [
+   "Tis very",
+   "'Tis very"
+  ]
+ ],
+ "820": [
+  [
+   "making - manifest",
+   "making-manifest"
+  ]
+ ],
+ "825": [
+  [
+   "un manifest",
+   "unmanifest"
+  ]
+ ],
+ "828": [
+  [
+   "be-grudgeth",
+   "begrudgeth"
+  ]
+ ],
+ "917": [
+  [
+   "alone \\",
+   "alone?"
+  ]
+ ],
+ "1008": [
+  [
+   "ill' of",
+   "ill of"
+  ]
+ ],
+ "1014": [
+  [
+   "hearts eyes",
+   "hearts' eyes"
+  ]
+ ],
+ "1042": [
+  [
+   "\\Hermes.~]",
+   "[Hermes.]"
+  ]
+ ],
+ "1103": [
+  [
+   "it receive th them",
+   "it receiveth them"
+  ]
+ ],
+ "1108": [
+  [
+   "G-od-gnosis",
+   "God-gnosis"
+  ]
+ ],
+ "1237": [
+  [
+   "not jet strung",
+   "not yet strung"
+  ]
+ ],
+ "1332": [
+  [
+   "out-Cf. P. s. A., x. i.",
+   "out-"
+  ]
+ ],
+ "1344": [
+  [
+   "soul I",
+   "soul?"
+  ]
+ ],
+ "1369": [
+  [
+   "Her Dost",
+   "Her. Dost"
+  ]
+ ],
+ "1569": [
+  [
+   "(logos)? then",
+   "(logos), then"
+  ]
+ ],
+ "1583": [
+  [
+   "in .Æon",
+   "in Æon"
+  ]
+ ],
+ "1585": [
+  [
+   ".Æon's",
+   "Æon's"
+  ]
+ ],
+ "1598": [
+  [
+   "through .Æon",
+   "through Æon"
+  ]
+ ],
+ "1652": [
+  [
+   "cause -of",
+   "cause of"
+  ]
+ ],
+ "1831": [
+  [
+   "pre-possessed",
+   "prepossessed"
+  ]
+ ],
+ "1852": [
+  [
+   "Tat How",
+   "Tat. How"
+  ]
+ ],
+ "1875": [
+  [
+   "Incorporate are",
+   "Incorporals are"
+  ]
+ ],
+ "1880": [
+  [
+   "Incorporate moreover",
+   "Incorporals moreover"
+  ]
+ ],
+ "1894": [
+  [
+   "(Logos) B worth",
+   "(Logos) worth"
+  ]
+ ],
+ "1914": [
+  [
+   "a\"single",
+   "a single"
+  ]
+ ],
+ "2030": [
+  [
+   "con-versed",
+   "conversed"
+  ]
+ ],
+ "2056": [
+  [
+   "impossible, father",
+   "impossible, O father"
+  ]
+ ],
+ "2067": [
+  [
+   "vl see",
+   "do I see"
+  ]
+ ],
+ "2163": [
+  [
+   "(logos) \\",
+   "(logos)!"
+  ]
+ ],
+ "2172": [
+  [
+   "Self - control",
+   "Self-control"
+  ],
+  [
+   "praises f",
+   "praises!"
+  ]
+ ],
+ "2188": [
+  [
+   "sung,' O",
+   "sung, O"
+  ]
+ ],
+ "2481": [
+  [
+   "folio weth",
+   "followeth"
+  ]
+ ],
+ "2494": [
+  [
+   "im potency",
+   "impotency"
+  ]
+ ],
+ "2745": [
+  [
+   "images, King",
+   "images, O King"
+  ]
+ ],
+ "2764": [
+  [
+   "artist's j weakness",
+   "artist's] weakness"
+  ]
+ ],
+ "2831": [
+  [
+   "Tis fit",
+   "'Tis fit"
+  ]
+ ],
+ "2926": [
+  [
+   "I. \\_Trismegistus.']",
+   "[Trismegistus.]"
+  ]
+ ],
+ "2937": [
+  [
+   "[ Tris.~\\",
+   "[Tris.]"
+  ]
+ ],
+ "2950": [
+  [
+   "[TrisJ]",
+   "[Tris.]"
+  ]
+ ],
+ "2952": [
+  [
+   "fallen, Asclepius",
+   "fallen, O Asclepius"
+  ]
+ ],
+ "2987": [
+  [
+   "sub-divided",
+   "subdivided"
+  ]
+ ],
+ "3032": [
+  [
+   "sight. J",
+   "sight."
+  ]
+ ],
+ "3059": [
+  [
+   "similar, will",
+   "similar, I will"
+  ]
+ ],
+ "3071": [
+  [
+   "[Tris.~\\",
+   "[Tris.]"
+  ]
+ ],
+ "3099": [
+  [
+   "Tis in",
+   "'Tis in"
+  ]
+ ],
+ "3165": [
+  [
+   "Tis for",
+   "'Tis for"
+  ]
+ ],
+ "3178": [
+  [
+   "'Tisinthisway,Asclepius",
+   "'Tis in this way, Asclepius"
+  ]
+ ],
+ "3199": [
+  [
+   "in-generable",
+   "ingenerable"
+  ]
+ ],
+ "3255": [
+  [
+   "eideai?",
+   "eideai,"
+  ]
+ ],
+ "3340": [
+  [
+   "are. mean",
+   "are. I mean"
+  ]
+ ],
+ "3460": [
+  [
+   "thee, Asclepius",
+   "thee, O Asclepius"
+  ]
+ ],
+ "3481": [
+  [
+   "life - powers",
+   "life-powers"
+  ]
+ ],
+ "3582": [
+  [
+   "/ For",
+   "For"
+  ],
+  [
+   "how, \\ and",
+   "how, and"
+  ]
+ ],
+ "3594": [
+  [
+   "Tis",
+   "'Tis"
+  ]
+ ],
+ "3687": [
+  [
+   "bringingsforth",
+   "bringings-forth"
+  ]
+ ],
+ "3729": [
+  [
+   "Asclepius, pray",
+   "Asclepius, I pray"
+  ]
+ ],
+ "3755": [
+  [
+   "warp-andwoof",
+   "warp-and-woof"
+  ]
+ ],
+ "3777": [
+  [
+   "[Asc.~\\",
+   "[Asc.]"
+  ]
+ ],
+ "3779": [
+  [
+   "[Tris.~\\",
+   "[Tris.]"
+  ]
+ ],
+ "3788": [
+  [
+   "adored, Name",
+   "adored, O Name"
+  ]
+ ],
+ "1572": [
+  [
+   "God;Æon;",
+   "God; Æon;"
+  ]
+ ],
+ "1573": [
+  [
+   "Æon ;Æon,",
+   "Æon; Æon,"
+  ]
+ ]
+}

@@ -819,6 +819,27 @@ test('gospel of thomas: the prologue and the sayings, without their titles', () 
   );
 });
 
+test('anchored: the Corpus Hermeticum, without the notes and numbers of its page', () => {
+  const blocks = [
+    'CORPUS HERMETICUM I.',
+    '1. It chanced once on a time my mind was medi-\ntating on the things that are,1',
+    '1 A note of the translator.',
+    '5. [VII. M.] For thus the Demiurge—I mean',
+  ];
+  assert.deepEqual(
+    anchored('corpus-hermeticum', blocks, [
+      ['1.1', 'It chanced'],
+      ['16.5', 'For thus'],
+    ]).map((s) => [s.ref, s.text]),
+    [
+      [null, 'CORPUS HERMETICUM I.'],
+      ['1.1', 'It chanced once on a time my mind was meditating on the things that are,'],
+      [null, 'A note of the translator.'],
+      ['16.5', 'For thus the Demiurge—I mean'],
+    ],
+  );
+});
+
 test('anchored: the Emerald Tablet and its commentary, without their titles', () => {
   const blocks = [
     'The Smaragdine Table',

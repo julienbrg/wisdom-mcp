@@ -1156,6 +1156,32 @@ const ANCHORED: Record<string, Layout> = {
       (text.match(/\p{L}/gu)?.length ?? 0) < 3,
     corrected: true,
   },
+  // A scan, with its page heads, footnotes and Mead's commentary left out by the anchors, which also
+  // mark 16.5 and 16.19: he prints no number for them. Brackets hold his own additions, and the
+  // numbers of Ménard's chapters, which are dropped.
+  'corpus-hermeticum': {
+    start: /^It chanced once/,
+    clean: (raw) =>
+      raw
+        .replace(/[^\S\n]+/g, ' ')
+        .replace(/^\W?\d(?: ?\d)?\.? (?=\W*\p{Lu})/u, '')
+        .replace(/\[[IVXLM. ]+\d?\] ?/g, '')
+        .replace(/(?<![\p{L}\d'’])0(?= ?\[?\p{L})/gu, 'O')
+        .replace(/ l(?=[ ;:,.!?\n]|$)/g, '')
+        .replace(/ ?(?:(?<![\p{L}])\d+|(?<=\p{L}|[.,;:!?)\]"'])\d+|[*^•■])/gu, '')
+        .replace(/(?<=\p{L})- (?=\p{L})/gu, '-')
+        .replace(/ -(?=\p{L})/gu, '-')
+        .replace(/\s*—\s*/g, '—')
+        .replace(/ +(?=[;:!?,](?:\W|$)|(?<!\. )\.(?!\s*\.)(?:\s|$))/g, '')
+        .replace(
+          /([^"]*)"([^"]*)("|$)/g,
+          (_, before, quoted, end) => `${before}"${end ? quoted.trim() : quoted.trimStart()}${end}`,
+        ),
+    apparatus: () => false,
+    hyphenated: true,
+    corrected: true,
+    alone: true,
+  },
   // Titles are in italics and set in from the margin, but for one.
   'emerald-tablet': {
     start: /^The wordes of the secrets/,

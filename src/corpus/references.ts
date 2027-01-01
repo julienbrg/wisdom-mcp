@@ -1146,6 +1146,22 @@ const ANCHORED: Record<string, Layout> = {
     corrected: true,
     alone: true,
   },
+  // A scan, with its page heads and footnotes left out by the anchors.
+  milarepa: {
+    start: /^\[HEREIN\] I wish to narrate/,
+    clean: (raw) =>
+      raw
+        .replace(/^['‘]?\s*(?:\*+|[«“]+)+\s*(?=\S)/, (open) =>
+          /[«“]|\*\*|‘\s*\*/.test(open) ? '‘“' : '‘',
+        )
+        .replace(/(?<=(?:^|\s)[‘“]) +(?=\S)/g, '')
+        .replace(/(?<=[.,;:][’”]?\]?)(?:[!?*®°"'+}]|\d)+(?=\s|$)/g, '')
+        .replace(/ +(?=[;:!?](?:\s|$))/g, ''),
+    apparatus: () => false,
+    hyphenated: true,
+    corrected: true,
+    alone: true,
+  },
   'heart-sutra': {
     start: /^Adoration to the Omniscient/,
     clean: (raw) => raw.replace(/ +(?=[;:!?](?:\s|$))/g, ''),

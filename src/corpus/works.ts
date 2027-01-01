@@ -1543,4 +1543,16 @@ export const PILOT_WORKS: Work[] = [
     source: 'https://archive.org/details/the-tibetan-book-of-the-dead_202401',
     original: 'tibetan',
   },
+  {
+    id: 'milarepa',
+    author: 'Tsangnyön Heruka',
+    title: 'Tibet’s Great Yogi Milarepa',
+    originalTitle: 'རྗེ་བཙུན་མི་ལ་རས་པའི་རྣམ་ཐར',
+    originalLanguage: 'bod',
+    tradition: 'indian',
+    translator: 'Kazi Dawa-Samdup and W. Y. Evans-Wentz',
+    year: 1928,
+    source: 'https://archive.org/details/dli.ministry.06735',
+    original: 'tibetan',
+  },
 ];

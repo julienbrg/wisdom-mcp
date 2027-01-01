@@ -9,6 +9,7 @@ const PAGES: Record<string, { revision: number; units: RegExp }[]> = {
     { revision: 132544, units: /^2\./ },
     { revision: 132532, units: /^Root / },
   ],
+  milarepa: [{ revision: 136453, units: /./ }],
 };
 
 export async function loadTibetan(workId: string, cacheDir: string): Promise<SourceText> {

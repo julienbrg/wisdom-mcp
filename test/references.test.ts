@@ -883,6 +883,26 @@ test('anchored: the Tibetan Book of the Dead without its note marks', () => {
   );
 });
 
+test('anchored: the quote marks that open the verses of Milarepa', () => {
+  const blocks = [
+    '[HEREIN] I wish to narrate the history of a Great Yogi',
+    '‘«“ The price mine aunt brought for my field is things wrung \nout of avarice ;',
+    '* Tender-hearted folk spoke to Jetsiin of “ the \nland ”.? ',
+  ];
+  assert.deepEqual(
+    anchored('milarepa', blocks, [
+      ['Introduction 1', '[HEREIN] I'],
+      ['10.31', '‘“The price'],
+      ['2.5', '‘Tender-hearted folk'],
+    ]).map((s) => s.text.replace(/\s+/g, ' ').trim()),
+    [
+      '[HEREIN] I wish to narrate the history of a Great Yogi',
+      '‘“The price mine aunt brought for my field is things wrung out of avarice;',
+      '‘Tender-hearted folk spoke to Jetsün of “the land ”.',
+    ],
+  );
+});
+
 test('anchored: where only some blocks are quotable, each anchor is for its own', () => {
   const blocks = [
     'PREFACE',

@@ -121,7 +121,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `pnpm corpus:index` handles the full corpus: keywords and embeddings are cached in SQLite (`index.db` in `CORPUS_CACHE`) instead of JSON files that outgrew Node's maximum string length. Each batch is saved as it arrives, so a stopped run resumes where it left off, and existing JSON caches are imported once. Keyword batches are sent four at a time.
+- `pnpm corpus:index` handles the full corpus: keywords and embeddings are cached in SQLite (`index.db` in `CORPUS_CACHE`) instead of JSON files that outgrew Node's maximum string length. Each batch is saved as it arrives, so a stopped run resumes where it left off, and existing JSON caches are imported once. Keyword batches are sent four at a time, paced by the rate limit Mistral reports for the account.
 - `pnpm readings:draft` keeps reviewed readings of characters it doesn't draft itself; it dropped them from the Diamond Sutra's file.
 - A large, small or raised letter in a Sefaria verse no longer splits its word in two, as in Ecclesiastes 7:1 and 12:13 (`ט֥ וֹב`).
 - `pnpm readings:draft` placed every 音義 note after a character outside the Basic Multilingual Plane one character too far, which gave 65 Zhuangzi occurrences the wrong reading; they are redrafted.

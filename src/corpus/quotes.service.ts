@@ -45,8 +45,9 @@ export class QuoteError extends Error {}
  */
 export function canonical(text: string): string {
   return (
-    romanizeSanskrit(text.normalize('NFKC'))
+    text
       .normalize('NFKC')
+      .replace(/[\u0900-\u097f]+/g, (run) => romanizeSanskrit(run).normalize('NFKC'))
       .replace(/\(\d+(?:\.\d+)*\)/g, '')
       .toLowerCase()
       .replace(/[\p{P}\p{S}\p{Z}\s]/gu, '')

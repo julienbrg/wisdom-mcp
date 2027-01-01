@@ -342,13 +342,15 @@ test('sanskrit: units that end with their number', () => {
 test('sanskrit: the paragraphs of each chapter, between its numbered verses', () => {
   const tei =
     '<p>Saddhp_2: upāyakauśalyaparivartaḥ |</p><p>atha khalu <hi>bhagavān</hi> (<hi rend="bold">Vaidya 21</hi>)</p>' +
-    '<lg><l>aprameyā mahāvīrā /</l><l>loke // Saddhp_2.1 //</l></lg><p>punaḥ</p>';
+    '<lg><l>aprameyā mahāvīrā /</l><l>loke // Saddhp_2.1 //</l></lg><p>punaḥ</p>' +
+    '<p>Saddhp_21: dhāraṇīparivartaḥ |\natha khalu</p>';
   assert.deepEqual(
     [...paragraphs(tei)],
     [
       ['2 §1', 'atha khalu bhagavān'],
       ['2.1', 'aprameyā mahāvīrā |\nloke'],
       ['2 §2', 'punaḥ'],
+      ['21 §1', 'atha khalu'],
     ],
   );
 });

@@ -80,10 +80,14 @@ export function paragraphs(markup: string): Units {
   const units: [unit: string, body: string][] = [];
   for (const [, tag, body] of markup.matchAll(/<(p|lg)>([\s\S]*?)<\/\1>/g)) {
     const text = unpaged(body);
-    const title = text.match(/^Saddhp_(\d+): /);
+    const title = text.match(/^Saddhp_(\d+): [^|]*[|\s]*/);
     const number = text.match(/\/\/ Saddhp_([\d.]+) \/\/$/);
-    if (title) [chapter, n] = [title[1], 0];
-    else if (number) units.push([number[1], verse(text.slice(0, number.index))]);
+    if (title) {
+      [chapter, n] = [title[1], 0];
+      // The opening prose of chapter 21 stands in the same paragraph as its title.
+      const rest = text.slice(title[0].length);
+      if (rest) units.push([`${chapter} §${++n}`, verse(rest)]);
+    } else if (number) units.push([number[1], verse(text.slice(0, number.index))]);
     else if (tag === 'p') units.push([`${chapter} §${++n}`, verse(text)]);
   }
   return units;

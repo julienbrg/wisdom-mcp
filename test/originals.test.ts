@@ -7,6 +7,7 @@ import { cbetaText, koans } from '../dist/corpus/originals/cbeta.js';
 import { copticSayings } from '../dist/corpus/originals/coptic.js';
 import { parseChapter } from '../dist/corpus/originals/ebible.js';
 import { poemText } from '../dist/corpus/originals/ganjoor.js';
+import { tabletLines } from '../dist/corpus/originals/gilgamesh.js';
 import { verseUnits } from '../dist/corpus/originals/gita.js';
 import { gitaRange, gitaVerses } from '../dist/corpus/originals/gita-verses.js';
 import { aozoraText, tsurezuregusa } from '../dist/corpus/originals/japanese.js';
@@ -540,6 +541,25 @@ test('Thesaurus Linguae Aegyptiae: the lines of a papyrus, over its sentences', 
     [
       ['3.9', 'jmm ꜥnḫ=k sḏm'],
       ['3.10', 'jmm'],
+    ],
+  );
+});
+
+test('gilgamesh: the transliteration by tablet and line, without page numbers', () => {
+  const line = (n: number, words: string) =>
+    `<p class="line"><span class="linenum">${n}</span><span class="poetryline">${words}</span></p>`;
+  const html = ['Pennsylvania', 'Yale']
+    .map(
+      (tablet) => `<h2>${tablet} Tablet.</h2><h3>Transliteration.</h3>
+${line(24, '<sup>d</sup>Giš i-ta-mar<span class="pagenum">[<a href="#x">63</a>]</span>')}
+<h3>Translation.</h3>${line(24, 'He slept')}`,
+    )
+    .join('');
+  assert.deepEqual(
+    [...tabletLines(html)],
+    [
+      ['Pennsylvania 24', '{d}Giš i-ta-mar'],
+      ['Yale 24', '{d}Giš i-ta-mar'],
     ],
   );
 });

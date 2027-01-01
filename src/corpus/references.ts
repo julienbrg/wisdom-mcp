@@ -1535,11 +1535,63 @@ export function bilara(workId: string, blocks: string[], all: BilaraSegment[]): 
   return out;
 }
 
+// The printed number of the line each block of the translation starts at: the tablets are broken.
+const TABLETS = {
+  Pennsylvania: [1, 41, 81, 131, 171, 208],
+  Yale: [11, 40, 57, 72, 96, 136, 181, 210, 229, 281],
+};
+
+/**
+ * Jastrow and Clay's translation of the two tablets, line for line beside their transliteration,
+ * in passages of whole sentences of at least six lines. In Yale 16-24 it runs one line behind.
+ */
+export function gilgamesh(blocks: string[]): Segment[] {
+  const starts = Object.entries(TABLETS).flatMap(([tablet, lines]) =>
+    lines.map((line) => ({ tablet, line })),
+  );
+  let translation = false;
+  const segments = blocks.flatMap((raw, n): Segment[] => {
+    if (/^[A-Z ]+\.$/.test(raw.trim())) translation = raw.trim() === 'TRANSLATION.';
+    const none = { n, part: 0, raw, text: raw, ref: null, refUnit: null, apparatus: true };
+    if (!translation || !starts.length || !/^\t/.test(raw)) return [none];
+    const { tablet, line } = starts.shift()!;
+    const shifted = (k: number) => (tablet === 'Yale' && k > 15 && k < 24 ? k + 1 : k);
+    const lines = raw.split('\n');
+    const pieces: string[][] = [[]];
+    lines.forEach((l, i) => {
+      const piece = pieces[pieces.length - 1];
+      piece.push(l);
+      if (piece.length > 5 && /[^.][.!?]["')\]]*(?: \[\d+\])?$/.test(l) && lines.length - i > 6)
+        pieces.push([]);
+    });
+    let at = line;
+    return pieces.map((piece, part) => {
+      const from = shifted(at);
+      at += piece.length;
+      const ref = `${tablet} ${from}-${shifted(at - 1)}`;
+      const text = piece.map((l) => l.replace(/ \[\d+\]/g, '').trim()).join('\n');
+      return {
+        n,
+        part,
+        raw: piece.join('\n'),
+        text,
+        ref,
+        refUnit: ref,
+        apparatus: false,
+        verse: true,
+      };
+    });
+  });
+  if (starts.length) throw new Error(`no translation of ${starts[0].tablet} ${starts[0].line}`);
+  return segments;
+}
+
 export function segment(
   workId: string,
   blocks: string[],
   source?: Pick<SourceText, 'units' | 'segments'>,
 ): Segment[] {
+  if (workId === 'gilgamesh-old-babylonian') return gilgamesh(blocks);
   if (ENGLISH[workId]) return english(workId, blocks, ENGLISH[workId]());
   if (ANCHORED[workId]) return anchored(workId, blocks, loadAnchors(workId));
   if (source?.segments) return bilara(workId, blocks, source.segments);

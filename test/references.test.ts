@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
+  gilgamesh,
   anchored,
   artOfWarUnit,
   avotUnit,
@@ -919,6 +920,47 @@ test("anchored: the Instruction of Amenemope, without Budge's numbers, headings 
       [null, 'THE TEACHING OF AMEN-EM-APT 159'],
       ['13.17-19, 14.1', 'Make not thy mind to be divided \nBe weighty (i.e., dignified) \nPut'],
       ['7.8', 'Shall say, “Great is Ra.” '],
+    ],
+  );
+});
+
+test('gilgamesh: whole sentences of the translation, by the lines of the two tablets', () => {
+  const lines = (n: number, last = 'the end') =>
+    Array.from({ length: n }, (_, i) => `\t${i === n - 1 ? last : 'word'}`).join('\n');
+  const blocks = [
+    'TRANSLITERATION.',
+    lines(40),
+    'TRANSLATION.',
+    `${lines(6, 'its feet." [142]')}\n${lines(34)}`,
+    ...[39, 37, 31, 30, 36].map((n) => lines(n)),
+    'COMMENTARY ON THE PENNSYLVANIA TABLET.',
+    '\t"Huwawa heard"',
+    'TRANSLATION.',
+    ...[13, 6, 11, 20, 40, 45, 24, 17, 49, 12].map((n) => lines(n)),
+  ];
+  const segments = gilgamesh(blocks);
+  assert.deepEqual(
+    segments.slice(0, 6).map((s) => [s.n, s.part, s.ref]),
+    [
+      [0, 0, null],
+      [1, 0, null],
+      [2, 0, null],
+      [3, 0, 'Pennsylvania 1-6'],
+      [3, 1, 'Pennsylvania 7-40'],
+      [4, 0, 'Pennsylvania 41-79'],
+    ],
+  );
+  assert.equal(segments[3].text, 'word\nword\nword\nword\nword\nits feet."');
+  assert.deepEqual(
+    segments.slice(-12).map((s) => s.ref),
+    [
+      null,
+      null,
+      ...['11-24', '40-45', '57-67', '72-91', '96-135', '136-180', '181-204', '210-226'].map(
+        (l) => `Yale ${l}`,
+      ),
+      'Yale 229-277',
+      'Yale 281-292',
     ],
   );
 });

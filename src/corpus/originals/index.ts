@@ -4,6 +4,7 @@ import { loadCoptic } from './coptic.js';
 import { loadEbible } from './ebible.js';
 import { loadEdition } from './editions.js';
 import { loadGanjoor } from './ganjoor.js';
+import { loadGilgamesh } from './gilgamesh.js';
 import { loadGita } from './gita.js';
 import { gitaVerses } from './gita-verses.js';
 import { loadJapanese } from './japanese.js';
@@ -59,6 +60,8 @@ export function loadSource(work: Work, cacheDir: string): Promise<SourceText> {
       return loadCoptic(cacheDir);
     case 'tla':
       return loadTla(id, cacheDir);
+    case 'gilgamesh':
+      return loadGilgamesh(cacheDir);
     case 'gita':
       return loadGita(cacheDir);
     case 'edition':

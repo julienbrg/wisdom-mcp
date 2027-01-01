@@ -14,6 +14,7 @@ type OriginalSource =
   | 'japanese'
   | 'coptic'
   | 'tla'
+  | 'gilgamesh'
   | 'english';
 
 export interface Work {
@@ -1653,6 +1654,18 @@ export const PILOT_WORKS: Work[] = [
     year: 1924,
     source: 'https://archive.org/details/teachingofamenem0000vari_i4b8',
     original: 'tla',
+  },
+  {
+    id: 'gilgamesh-old-babylonian',
+    author: 'Anonymous',
+    title: 'The Old Babylonian Gilgamesh (Pennsylvania and Yale Tablets)',
+    originalTitle: 'Šūtur eli šarrī',
+    originalLanguage: 'akk',
+    tradition: 'ancient-near-east',
+    translator: 'Morris Jastrow and Albert T. Clay',
+    year: 1920,
+    source: 'https://www.gutenberg.org/ebooks/11000',
+    original: 'gilgamesh',
   },
   {
     id: 'havamal',

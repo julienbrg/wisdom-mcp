@@ -34,6 +34,19 @@ export function loadReadings(workId: string): Readings {
   return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf-8')) as Readings) : {};
 }
 
+/** A draft with the reviewed readings kept, even of characters it doesn't cover, if still in place. */
+export function keepReviewed(drafted: Readings, old: Readings, bodies: Map<string, string>) {
+  const merged: Readings = {};
+  for (const ref of new Set([...Object.keys(drafted), ...Object.keys(old)])) {
+    const chars = [...(bodies.get(ref) ?? '')];
+    const kept = (old[ref] ?? []).filter((e) => e.reviewed && chars[e.pos] === e.char);
+    const positions = new Set(kept.map((e) => e.pos));
+    const list = [...kept, ...(drafted[ref] ?? []).filter((e) => !positions.has(e.pos))];
+    if (list.length) merged[ref] = list.sort((a, b) => a.pos - b.pos);
+  }
+  return merged;
+}
+
 const PUNCTUATION: Record<string, string> = {
   '，': ',',
   '、': ',',

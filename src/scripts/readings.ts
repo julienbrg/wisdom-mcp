@@ -12,7 +12,12 @@ import {
   loadJizhu,
   VOLUMES as JIZHU,
 } from '../corpus/transcription/jizhu.js';
-import { loadReadings, readingsFile, type Readings } from '../corpus/transcription/pinyin.js';
+import {
+  keepReviewed,
+  loadReadings,
+  readingsFile,
+  type Readings,
+} from '../corpus/transcription/pinyin.js';
 import {
   draft,
   draftPlain,
@@ -81,14 +86,11 @@ try {
       [notes, commentary] = [clauses.length, drafted.unmatched.length];
     }
 
-    const old = loadReadings(work.id);
-    const merged: Readings = {};
-    for (const [ref, list] of Object.entries(readings)) {
-      merged[ref] = list.map((e) => {
-        const kept = old[ref]?.find((o) => o.pos === e.pos && o.char === e.char && o.reviewed);
-        return kept ?? e;
-      });
-    }
+    const merged = keepReviewed(
+      readings,
+      loadReadings(work.id),
+      new Map(originals.map((o) => [o.refUnit, o.body])),
+    );
     writeFileSync(readingsFile(work.id), JSON.stringify(merged, null, 2) + '\n');
 
     const all = Object.values(merged).flat();

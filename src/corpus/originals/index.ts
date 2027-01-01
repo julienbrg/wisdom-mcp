@@ -1,5 +1,6 @@
 import type { Work } from '../works.js';
 import { loadCbeta } from './cbeta.js';
+import { loadCoptic } from './coptic.js';
 import { loadEbible } from './ebible.js';
 import { loadEdition } from './editions.js';
 import { loadGanjoor } from './ganjoor.js';
@@ -51,6 +52,8 @@ export function loadSource(work: Work, cacheDir: string): Promise<SourceText> {
       return loadTibetan(id, cacheDir);
     case 'japanese':
       return loadJapanese(id, cacheDir);
+    case 'coptic':
+      return loadCoptic(cacheDir);
     case 'gita':
       return loadGita(cacheDir);
     case 'edition':

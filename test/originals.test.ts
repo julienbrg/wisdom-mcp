@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { cbetaText, koans } from '../dist/corpus/originals/cbeta.js';
+import { copticSayings } from '../dist/corpus/originals/coptic.js';
 import { parseChapter } from '../dist/corpus/originals/ebible.js';
 import { poemText } from '../dist/corpus/originals/ganjoor.js';
 import { verseUnits } from '../dist/corpus/originals/gita.js';
@@ -481,6 +482,40 @@ test('wikisource: Tsurezuregusa by section, without its readings and notes', () 
     [
       ['1', 'つれ〲なるまゝに、硯にむかひて'],
       ['2', 'いにしへの聖の'],
+    ],
+  );
+});
+
+test('Coptic Scriptorium sayings: bound groups joined, and the closing title left out', () => {
+  const tei = `<teiHeader>x</teiHeader><body><pb/><div1 n="76"><p n="1"><s>
+<phr>
+<w type="PREP" lemma="ⲛⲥⲁ">
+ⲛ̄
+<lb n="20"/>
+ⲥⲁ
+</w>
+<w type="PPOS">
+ⲡⲉ
+{ϥ}
+</w>
+<w><hi rend="superscript">
+\\bⲉ/
+</hi>
+ϩⲟ
+</w>
+</phr>
+<phr>
+<w>
+ⲥⲛo
+</w>
+</phr>
+</s></p></div1><div1 n="114"><p n="1"><phr><w>ⲁ</w></phr></p><p n="2"><phr><w>ⲃ</w></phr></p>
+<p n="1"><phr><w>ⲡⲉⲩⲁⲅⲅⲉⲗⲓⲟⲛ</w></phr></p></div1></body>`;
+  assert.deepEqual(
+    [...copticSayings(tei)],
+    [
+      ['76', 'ⲛ̄ⲥⲁⲡⲉ{ϥ}ⲃⲉϩⲟ ⲥⲛⲟ'],
+      ['114', 'ⲁ ⲃ'],
     ],
   );
 });

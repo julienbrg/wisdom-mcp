@@ -801,6 +801,24 @@ test('mumonkan: cases by the Chinese number, the 37th and 38th exchanged, notes 
   ]);
 });
 
+test('gospel of thomas: the prologue and the sayings, without their titles', () => {
+  const blocks = [
+    'Symbols\n[ ] Gap in the text',
+    'Prologue',
+    'These are the hidden sayings',
+    'Saying 1: True Meaning',
+    'And he said',
+    'Saying 47: The Parables of Divided Loyalties,\nNew Wine in Old Wineskins',
+    'Jesus said',
+    '"No one drinks old wine',
+    'The Gospel\nAccording to Thomas',
+  ];
+  assert.deepEqual(
+    refs('gospel-of-thomas', blocks).map(([ref]) => ref),
+    [null, null, 'Prologue', null, '1', null, '47', '47', null],
+  );
+});
+
 test('anchored: the sections of Hojoki, without its titles and notes', () => {
   const blocks = [
     'An introduction.',

@@ -552,7 +552,24 @@ function mumonkan(): Scheme {
   };
 }
 
+// Mattison heads each saying with its number and a title of his own.
+function gospelOfThomas(): Scheme {
+  let unit = '';
+  return {
+    start: /^Prologue$/,
+    end: /^The Gospel\n/,
+    read(piece) {
+      const head = piece.match(/^(?:(Prologue)$|Saying (\d+): )/);
+      if (!head) return { text: piece };
+      unit = head[1] ?? head[2];
+      return { heading: true };
+    },
+    ref: () => ({ ref: unit, refUnit: unit }),
+  };
+}
+
 const SCHEMES: Record<string, () => Scheme> = {
+  'gospel-of-thomas': gospelOfThomas,
   mumonkan,
   'diamond-sutra': diamondSutra,
   upanishads,

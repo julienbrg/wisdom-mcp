@@ -12,6 +12,7 @@ type OriginalSource =
   | 'cbeta'
   | 'tibetan'
   | 'japanese'
+  | 'coptic'
   | 'english';
 
 export interface Work {
@@ -1591,5 +1592,17 @@ export const PILOT_WORKS: Work[] = [
     year: 1955,
     source: 'https://en.wikisource.org/wiki/Anthology_of_Japanese_Literature/An_Account_of_My_Hut',
     original: 'japanese',
+  },
+  {
+    id: 'gospel-of-thomas',
+    author: 'Anonymous',
+    title: 'The Gospel of Thomas',
+    originalTitle: 'ⲡⲉⲩⲁⲅⲅⲉⲗⲓⲟⲛ ⲡⲕⲁⲧⲁ ⲑⲱⲙⲁⲥ',
+    originalLanguage: 'cop',
+    tradition: 'hermetic-esoteric',
+    translator: 'Mark M. Mattison',
+    year: 2015,
+    source: 'https://gospels.net/thomas',
+    original: 'coptic',
   },
 ];
